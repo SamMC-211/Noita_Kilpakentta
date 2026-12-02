@@ -1,0 +1,23 @@
+{
+  "id": "crumbling_caverns",
+  "name": "Crumbling Caverns",
+  "author": "Claude",
+  "description": "Two-screen procedural cave (cellular automata), a guaranteed central tunnel, a hard floor and a small lava pocket.",
+  "size": "L",
+  "seed": 3,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "ops": [
+    { "op": "noise", "material": "rock_static", "region": [8, 8, 420, 440], "density": 0.45, "smooth": 5, "cell": 7, "seed": 42 },
+    { "op": "clear", "shape": "rect", "x": 8, "y": 200, "w": 420, "h": 44 },
+    { "op": "clear", "shape": "ellipse", "cx": 424, "cy": 222, "rx": 70, "ry": 60 },
+    { "op": "rect", "x": 0, "y": 440, "w": 848, "h": 40, "material": "rock_hard" },
+    { "op": "platform", "x": 120, "y": 243, "w": 90, "h": 5, "material": "wood_static" },
+    { "op": "pool", "x": 300, "y": 432, "w": 40, "h": 8, "material": "lava", "rim": 4, "rim_material": "rock_hard" }
+  ],
+  "spawns": { "auto": true, "count": 4 },
+  "tags": ["L", "caves", "lava", "procedural"],
+  "players": [2, 4],
+  "notes": "Change the noise seed/density for variations. Auto spawns pick spread-out standable spots."
+}

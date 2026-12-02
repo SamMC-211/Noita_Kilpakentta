@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "sumneko.lua",
+    "redhat.vscode-xml",
+    "ms-python.python",
+    "editorconfig.editorconfig"
+  ]
+}

@@ -1,0 +1,13 @@
+<Mod
+	name="Noita Kilpakenttä (dev)"
+	description="Round-based PvP arena mode.\nDraft spells, perks and wand cards between rounds.\nMultiplayer requires Entangled Worlds (quant.ew).\nWithout it, only the solo dev tools run."
+	request_no_api_restrictions="0"
+	is_game_mode="0"
+>
+</Mod>
+<!--
+  Safe mod on purpose (request_no_api_restrictions="0"): no require/io/os/ffi. Networking comes from
+  Entangled Worlds, which is the unsafe part. This keeps Noita Kilpakenttä Workshop-eligible.
+  is_game_mode stays "0" until IMPLEMENTATION_PLAN spike S3 decides between "EW normal world" and
+  "custom game mode with an empty biome map".
+-->

@@ -1,0 +1,21 @@
+{
+  "id": "proving_grounds",
+  "name": "Proving Grounds",
+  "author": "Claude",
+  "description": "Single-screen test arena: flat diggable floor, two wooden ledges, a hard mound in the middle.",
+  "size": "S",
+  "seed": 1,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "ops": [
+    { "op": "rect", "x": 0, "y": 200, "w": 420, "h": 40, "material": "rock_static" },
+    { "op": "ellipse", "cx": 210, "cy": 204, "rx": 44, "ry": 18, "material": "rock_hard" },
+    { "op": "platform", "x": 62, "y": 150, "w": 72, "h": 5, "material": "wood_static" },
+    { "op": "rect", "x": 0, "y": 0, "w": 420, "h": 14, "material": "rock_static" }
+  ],
+  "spawns": [[36, 199], [98, 149]],
+  "tags": ["S", "flat", "test"],
+  "players": [2, 4],
+  "notes": "Mirror_x: only the left half of ops/spawns matters; the right half is generated."
+}

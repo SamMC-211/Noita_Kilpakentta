@@ -1,0 +1,48 @@
+<Materials>
+  <!--
+    Noita Kilpakentta custom materials. Registered in init.lua via ModMaterialsFileAdd().
+    wang_color values must be unique across ALL materials (vanilla + every enabled mod):
+    run  .venv\Scripts\python tools\arena\palette.py  after any change - it fails on collisions.
+    Entangled Worlds syncs material ids by position, so every peer must run the same mod set.
+  -->
+
+  <!-- Unbreakable arena border: a rock_static child with absurd durability/hp (vanilla max durability is 14). -->
+  <CellDataChild
+    _parent="rock_static"
+    _inherit_reactions="0"
+    name="nk_arena_wall"
+    ui_name="Arena wall"
+    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list]"
+    wang_color="ff2a1f3d"
+    durability="120000"
+    hp="2000000"
+    burnable="0"
+    show_in_creative_mode="1"
+    >
+    <Graphics
+      texture_file="data/materials_gfx/templebrick.png"
+      color="ff4a4060"
+      >
+    </Graphics>
+  </CellDataChild>
+
+  <!-- Same strength, plain dark-rock look (for interior pillars that must never break). -->
+  <CellDataChild
+    _parent="rock_static"
+    _inherit_reactions="0"
+    name="nk_arena_wall_dark"
+    ui_name="Arena rock"
+    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list]"
+    wang_color="ff1d2a33"
+    durability="120000"
+    hp="2000000"
+    burnable="0"
+    show_in_creative_mode="1"
+    >
+    <Graphics
+      texture_file="data/materials_gfx/rock.png"
+      color="ff202a30"
+      >
+    </Graphics>
+  </CellDataChild>
+</Materials>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "LuaJIT",
+  "runtime.path": ["?", "?.lua"],
+  "runtime.special": { "dofile_once": "require", "dofile": "require" },
+  "workspace.library": ["vendor/luals", "tools/api/stubs", "vendor/noita-data"],
+  "workspace.ignoreDir": [".venv", "vendor", "dist", "arenas_src", "research_notes", "reports", "docs"],
+  "workspace.checkThirdParty": false,
+  "workspace.maxPreload": 20000,
+  "workspace.preloadFileSize": 2000,
+  "diagnostics.globals": [
+    "OnModPreInit", "OnModInit", "OnModPostInit", "OnPlayerSpawned", "OnPlayerDied", "OnWorldInitialized",
+    "OnWorldPreUpdate", "OnWorldPostUpdate", "OnBiomeConfigLoaded", "OnMagicNumbersAndWorldSeedInitialized",
+    "OnPausedChanged", "OnModSettingsChanged", "OnPausePreUpdate", "OnCountSecrets",
+    "ModSettingsUpdate", "ModSettingsGuiCount", "ModSettingsGui", "mod_settings", "mod_settings_version",
+    "ctx", "net", "np", "player_fns", "actions", "perk_list", "c", "extra_modifiers"
+  ],
+  "diagnostics.disable": ["lowercase-global"],
+  "completion.callSnippet": "Replace"
+}

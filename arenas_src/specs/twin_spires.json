@@ -1,0 +1,52 @@
+{
+  "id": "twin_spires",
+  "name": "Twin Spires",
+  "author": "Claude",
+  "description": "Two unbreakable spires with wooden crowns, a floating island each side and a central water pit.",
+  "size": "M",
+  "seed": 2,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "ops": [
+    {
+      "op": "ascii", "x": 0, "y": 0, "cell": [16, 12],
+      "legend": { "#": "rock_static", "X": "nk_arena_wall_dark", "=": "wood_static", "~": "water", ".": "air", "S": "spawn" },
+      "rows": [
+        "####################",
+        "####################",
+        "###......########...",
+        "##........####......",
+        "#..........##.......",
+        "#...................",
+        "#...................",
+        "#...................",
+        "#...S...............",
+        "#.======............",
+        "#...XX..............",
+        "#...XX..............",
+        "#..#XX#.............",
+        "#..#XX#.............",
+        "#..#XX#....#####....",
+        "#..#XX#.....###.....",
+        "#..#XX#.............",
+        "#..#XX#.............",
+        "#..#XX#........==...",
+        "#..#XX#.............",
+        "#..#XX#.............",
+        "#..#XX#.............",
+        "#..#XX#.............",
+        "#..#XX##............",
+        "#..#XX###...........",
+        "#S.#XX####..........",
+        "##########.....##~~~",
+        "###########...###~~~",
+        "####################",
+        "####################"
+      ]
+    }
+  ],
+  "tags": ["M", "vertical", "water"],
+  "players": [2, 4],
+  "notes": "ASCII cells are 16x12 px; 20 columns = left half (mirror_x builds the right half). 'S' cells become air + a spawn at the cell's bottom-centre."
+}

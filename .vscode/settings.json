@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "files.exclude": { "**/__pycache__": true },
+  "search.exclude": { "vendor/noita-data": true, ".venv": true, "dist": true },
+  "files.associations": { "*.plz": "plaintext", "*.gpl": "plaintext" },
+  "[lua]": { "editor.insertSpaces": false, "editor.tabSize": 4 },
+  "[python]": { "editor.insertSpaces": true, "editor.tabSize": 4 },
+  "xml.validation.enabled": false
+}

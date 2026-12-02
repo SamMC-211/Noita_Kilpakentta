@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "NK: check environment", "type": "shell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/setup/check_env.ps1", "problemMatcher": [] },
+    { "label": "NK: extract data.wak", "type": "shell", "command": ".venv/Scripts/python tools/wak/wak_extract.py", "problemMatcher": [] },
+    { "label": "NK: build palette", "type": "shell", "command": ".venv/Scripts/python tools/arena/palette.py", "problemMatcher": [] },
+    { "label": "NK: generate LuaLS stubs", "type": "shell", "command": ".venv/Scripts/python tools/api/gen_luals_stubs.py", "problemMatcher": [] },
+    { "label": "NK: build spell/perk catalogs", "type": "shell", "command": ".venv/Scripts/python tools/data/build_catalogs.py", "problemMatcher": [] },
+    { "label": "NK: generate all arenas", "type": "shell", "command": ".venv/Scripts/python tools/arena/generate.py --all", "problemMatcher": [] },
+    { "label": "NK: validate arenas (+previews)", "type": "shell", "command": ".venv/Scripts/python tools/arena/validate.py --preview", "problemMatcher": [] },
+    { "label": "NK: lint Lua", "type": "shell", "command": ".venv/Scripts/python tools/lint/check_lua.py", "problemMatcher": [], "group": "test" },
+    { "label": "NK: launch noita_dev.exe", "type": "shell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/setup/launch_noita.ps1", "problemMatcher": [] },
+    { "label": "NK: package mod (zip)", "type": "shell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/setup/package_mod.ps1", "problemMatcher": [] }
+  ]
+}

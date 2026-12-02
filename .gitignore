@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Derived from Nolla Games' data.wak / install - local only, never commit or redistribute (Modding Agreement)
+vendor/
+
+# Build output and regenerable previews
+dist/
+arenas_src/previews/
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+*.swp

@@ -1,0 +1,50 @@
+{
+  "_doc": [
+    "Curated materials for arena painting, in palette order. Edit freely; run tools\\arena\\palette.py afterwards.",
+    "'role' drives validation: wall = unbreakable border material; solid = diggable terrain; liquid/powder/gas = hazards & interactables;",
+    "box2d materials turn into physics bodies, which Entangled Worlds does NOT sync as terrain -> avoid them in PvP arenas.",
+    "Pixel scenes match colours on RGB only. Vanilla has RGB-ambiguous pairs (honey/slime = E8BD5A, the two hp-regeneration",
+    "materials = A1F18C); never put either member of such a pair in this palette (palette.py fails if you do)."
+  ],
+  "markers": {
+    "spawn": { "rgb": "FF00FF", "desc": "Player spawn point (1 pixel; the player's feet stand here). Converted to air + metadata by the importer." }
+  },
+  "reserved": {
+    "000000": "keep whatever terrain is already there (never use inside arenas - paint air instead)",
+    "FFFFFF": "fill with the current biome's material (never use inside arenas)"
+  },
+  "groups": [
+    { "group": "Special", "materials": [
+      { "name": "air", "role": "air", "note": "explicit empty space - paint ALL empty space with this" } ] },
+    { "group": "Unbreakable (mod)", "materials": [
+      { "name": "nk_arena_wall", "role": "wall", "note": "border/roof/floor ring; durability 120000 (mod material)" },
+      { "name": "nk_arena_wall_dark", "role": "wall", "note": "unbreakable, dark rock look (mod material)" } ] },
+    { "group": "Solid terrain (diggable)", "materials": [
+      { "name": "rock_static", "role": "solid" }, { "name": "rock_hard", "role": "solid" },
+      { "name": "rock_hard_border", "role": "solid", "note": "durability 12 - very hard but still breakable" },
+      { "name": "templebrick_static", "role": "solid", "note": "durability 14 - strongest vanilla" },
+      { "name": "templebrick_noedge_static", "role": "solid" }, { "name": "templerock_static", "role": "solid" },
+      { "name": "wizardstone", "role": "solid" }, { "name": "steel_static", "role": "solid" },
+      { "name": "steel_static_unmeltable", "role": "solid" }, { "name": "concrete_static", "role": "solid" },
+      { "name": "glass_static", "role": "solid", "note": "see-through cover" }, { "name": "wood_static", "role": "solid", "note": "burns" },
+      { "name": "sand_static", "role": "solid" }, { "name": "coal_static", "role": "solid", "note": "burns" },
+      { "name": "ice_static", "role": "solid", "note": "melts" }, { "name": "snow_static", "role": "solid" },
+      { "name": "lavarock_static", "role": "solid" }, { "name": "gold_static", "role": "solid" } ] },
+    { "group": "Powders", "materials": [
+      { "name": "sand", "role": "powder" }, { "name": "soil", "role": "powder" }, { "name": "gunpowder", "role": "powder", "note": "explodes when lit" },
+      { "name": "gunpowder_explosive", "role": "powder", "note": "very explosive" }, { "name": "coal", "role": "powder" },
+      { "name": "snow", "role": "powder" } ] },
+    { "group": "Liquids", "materials": [
+      { "name": "water", "role": "liquid", "note": "puts out fire; keep pools small" }, { "name": "water_static", "role": "liquid", "note": "non-flowing water (cheap)" },
+      { "name": "lava", "role": "liquid", "note": "deadly; burns" }, { "name": "oil", "role": "liquid", "note": "flammable" },
+      { "name": "acid", "role": "liquid", "note": "melts diggable terrain" }, { "name": "blood", "role": "liquid" },
+      { "name": "poison", "role": "liquid" }, { "name": "radioactive_liquid", "role": "liquid", "note": "toxic sludge" },
+      { "name": "alcohol", "role": "liquid" }, { "name": "swamp", "role": "liquid" } ] },
+    { "group": "Gases & fire", "materials": [
+      { "name": "fire", "role": "gas" }, { "name": "steam", "role": "gas" }, { "name": "smoke", "role": "gas" },
+      { "name": "acid_gas", "role": "gas", "note": "flammable gas" } ] },
+    { "group": "Physics bodies (avoid: not synced by Entangled Worlds)", "materials": [
+      { "name": "wood", "role": "box2d" }, { "name": "rock_box2d", "role": "box2d" }, { "name": "brick", "role": "box2d" },
+      { "name": "glass", "role": "box2d" }, { "name": "tnt_static", "role": "box2d", "note": "explosive crate" } ] }
+  ]
+}
