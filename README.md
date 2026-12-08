@@ -1,5 +1,9 @@
 # Noita Kilpakenttä
 
+## A Prenote
+---
+Admittedly this entire project is clankered slop but it is my clankered slop and I like it.
+---
 A round-based PvP arena mode for Noita, built as an add-on to **Noita Entangled Worlds**. You draft spells, perks
 and upgrades between rounds (an orb of a few fight wins, 4 by default). The structure is inspired by ROUNDS.
 
