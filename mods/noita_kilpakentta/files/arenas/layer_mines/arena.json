@@ -1,0 +1,158 @@
+{
+  "id": "layer_mines",
+  "name": "Mines",
+  "author": "Claude",
+  "description": "Kaivos: soil-and-rock caves shored up with wooden mine supports, coal seams with pockets of explosive gunpowder, oil pits on both flanks and a toxic sludge sump in the middle. Explosive boxes and oil barrels lie around, like in the real Mines.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      329,
+      434
+    ],
+    [
+      44,
+      150
+    ],
+    [
+      518,
+      434
+    ],
+    [
+      803,
+      150
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "mines",
+    "oil",
+    "toxic",
+    "explosive"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_mines.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Hazards as in the vanilla Mines (coalmine wang tiles + spawn lists): oil, toxic sludge, gunpowder_explosive, explosive boxes, oil barrels.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 63,
+      "y": 132
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 173,
+      "y": 40
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 399,
+      "y": 171
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 784,
+      "y": 132
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 674,
+      "y": 40
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 448,
+      "y": 171
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_coalmine.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 236,
+      "y": 433
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 611,
+      "y": 433
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 29,
+      "y": 338
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 818,
+      "y": 338
+    }
+  ],
+  "build_stats": {
+    "beams#7": {
+      "beams": 3
+    },
+    "flood#9": {
+      "pixels": 498
+    },
+    "flood#10": {
+      "pixels": 841
+    },
+    "naturalize#11": {
+      "top": 8133,
+      "moss": 119,
+      "roots": 628,
+      "plants": 107,
+      "patch": 48963
+    }
+  },
+  "lights": [
+    [
+      334,
+      382
+    ],
+    [
+      46,
+      130
+    ],
+    [
+      514,
+      382
+    ],
+    [
+      790,
+      142
+    ],
+    [
+      562,
+      178
+    ],
+    [
+      694,
+      286
+    ],
+    [
+      154,
+      274
+    ],
+    [
+      286,
+      154
+    ]
+  ]
+}

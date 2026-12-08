@@ -1,8 +1,9 @@
 # Perk catalog (generated)
 
-Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `tools/data/perk_rules.json`.
+Generated 2026-12-07 by `tools/data/build_catalogs.py` from `perk_list.lua` + `tools/data/perk_rules.json`.
 
-- Perks parsed: **106**; offered: **57**; banned: **46**; excluded (not in vanilla pool): **3**.
+- Perks parsed: **106**; offered: **54**; off by default: **3**; banned: **46**; excluded (not in vanilla pool): **3**.
+- The host can switch any perk in or out of the draft in the pool editor (Perks tab); these are the defaults.
 
 ## Offered
 
@@ -14,7 +15,6 @@ Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `t
 | `BLEED_OIL` | Oil Blood | no |  |
 | `BLEED_SLIME` | Slime Blood | yes |  |
 | `BOUNCE` | Bouncing Spells | no |  |
-| `BREATH_UNDERWATER` | Breathless | yes |  |
 | `CONTACT_DAMAGE` | Contact Damage | no | review |
 | `CRITICAL_HIT` | Critical Hit + | yes | review |
 | `DISSOLVE_POWDERS` | Dissolve Powders | no |  |
@@ -29,7 +29,6 @@ Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `t
 | `FAST_PROJECTILES` | Faster Projectiles | no |  |
 | `FIRE_GAS` | Gas fire | no | review |
 | `FREEZE_FIELD` | Freeze Field | no | review |
-| `GLASS_CANNON` | Glass Cannon | yes | review |
 | `HOVER_BOOST` | Strong Levitation | yes | review |
 | `LASER_AIM` | Pinpointer | yes | review |
 | `LEVITATION_TRAIL` | Levitation Trail | yes | review |
@@ -43,7 +42,6 @@ Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `t
 | `ORBIT` | Phasing | yes | review |
 | `PERSONAL_LASER` | Personal Plasma Beam | yes | review |
 | `PROJECTILE_EATER_SECTOR` | Projectile Eater | no | review |
-| `PROJECTILE_HOMING` | Homing Shots | no | review |
 | `PROJECTILE_HOMING_SHOOTER` | Boomerang Spells | no |  |
 | `PROJECTILE_REPULSION` | Projectile Repulsion Field | yes | review |
 | `PROJECTILE_REPULSION_SECTOR` | Projectile Repulsion Sector | yes | review |
@@ -66,6 +64,14 @@ Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `t
 | `VAMPIRISM` | Vampirism | no | review |
 | `WAND_EXPERIMENTER` | Wand Experimenter | yes | review |
 
+## Off by default (switch on in the pool editor)
+
+| ID | Name | Reason |
+|---|---|---|
+| `BREATH_UNDERWATER` | Breathless | out of the default draft pool (user 2026-12-07): the mod's own water perk (Child of the Deep) replaces it - switch it on in the pool editor |
+| `GLASS_CANNON` | Glass Cannon | out of the default draft pool (user 2026-12-06) - switch it on in the pool editor |
+| `PROJECTILE_HOMING` | Homing Shots | out of the default draft pool (user 2026-12-06: every cast homing) - switch it on in the pool editor |
+
 ## Banned
 
 | ID | Name | Reason |
@@ -77,7 +83,7 @@ Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `t
 | `ATTRACT_ITEMS` | Attract Gold | PvE/economy |
 | `CORDYCEPS` | Cordyceps | fungal spread |
 | `DEATH_GHOST` | Mournful Spirit | companion (entity sync risk) |
-| `EDIT_WANDS_EVERYWHERE` | Tinker With Wands Everywhere | wand editing is limited to the edit window |
+| `EDIT_WANDS_EVERYWHERE` | Tinker With Wands Everywhere | every player can edit wands anywhere already (0.3.19, Mod Settings > Match & fights > Wand editing) |
 | `EXPLODING_CORPSES` | Exploding Corpses | PvE only |
 | `EXPLODING_GOLD` | Exploding Gold | no economy |
 | `EXTRA_MONEY` | Greed | no economy |
@@ -100,7 +106,7 @@ Generated 2026-12-02 by `tools/data/build_catalogs.py` from `perk_list.lua` + `t
 | `LUKKI_MINION` | Lukki Minion | companion (entity sync risk) |
 | `MEGA_BEAM_STONE` | Summon Sädekivi (One-off) | spawns an item |
 | `MOLD` | Fungal Colony | PvE only |
-| `NO_WAND_EDITING` | No Wand Tinkering | breaks the edit window |
+| `NO_WAND_EDITING` | No Wand Tinkering | takes away wand editing, which every player has at all times (0.3.19) |
 | `PEACE_WITH_GODS` | Peace with Gods | PvE only |
 | `PERKS_LOTTERY` | Perk Lottery | breaks fixed pick counts |
 | `PLAGUE_RATS` | Plague Rats | creature summons (entity sync risk) |

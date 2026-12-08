@@ -1,0 +1,89 @@
+{
+  "id": "frozen_hollow",
+  "name": "Frozen Hollow",
+  "author": "Claude",
+  "description": "Snowy Depths style ice cave: snow-capped rock, icicles, ice ledges and a frozen pond, icy back wall.",
+  "width": 640,
+  "height": 360,
+  "spawns": [
+    [
+      197,
+      268
+    ],
+    [
+      251,
+      118
+    ],
+    [
+      442,
+      268
+    ],
+    [
+      388,
+      118
+    ]
+  ],
+  "tags": [
+    "M",
+    "natural",
+    "ice",
+    "caves"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\frozen_hollow.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Ice melts with fire spells - the arena changes as the fight goes on.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_snowcave.png",
+    "w": 512,
+    "h": 512
+  },
+  "build_stats": {
+    "naturalize#7": {
+      "top": 4786,
+      "moss": 0,
+      "roots": 0,
+      "plants": 0,
+      "patch": 28875
+    }
+  },
+  "lights": [
+    [
+      202,
+      214
+    ],
+    [
+      274,
+      58
+    ],
+    [
+      442,
+      214
+    ],
+    [
+      70,
+      46
+    ],
+    [
+      586,
+      46
+    ],
+    [
+      34,
+      262
+    ],
+    [
+      598,
+      298
+    ]
+  ]
+}

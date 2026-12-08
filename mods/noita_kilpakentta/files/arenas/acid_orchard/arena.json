@@ -1,0 +1,258 @@
+{
+  "id": "acid_orchard",
+  "name": "Acid Orchard",
+  "author": "Claude",
+  "description": "A wide open jungle hollow where glass orbs of acid hang from the canopy roots, perch on spires and nest in the cliffs. Shoot one above your rival and it bursts, eating away the ground under their feet.",
+  "width": 896,
+  "height": 480,
+  "spawns": [
+    [
+      85,
+      297
+    ],
+    [
+      190,
+      165
+    ],
+    [
+      810,
+      297
+    ],
+    [
+      705,
+      165
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "jungle",
+    "open",
+    "acid",
+    "orbs"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\acid_orchard.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Hazard orbs (op 'orb', glass nk_orb_glass): the first hole shatters the whole orb in game (scripts/arena/orbs.lua). Acid keeps eating corrodible ground until it reaches the unbreakable border.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 375,
+      "y": 297
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 263,
+      "y": 193
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 133,
+      "y": 41
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 435,
+      "y": 187
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 415,
+      "y": 94
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 261,
+      "y": 52
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 143,
+      "y": 251
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 520,
+      "y": 297
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 632,
+      "y": 193
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 762,
+      "y": 41
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 460,
+      "y": 187
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 480,
+      "y": 94
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 634,
+      "y": 52
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 752,
+      "y": 251
+    }
+  ],
+  "orbs": [
+    {
+      "x": 330,
+      "y": 92,
+      "r": 9,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 140,
+      "y": 118,
+      "r": 7,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 250,
+      "y": 394,
+      "r": 7,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 232,
+      "y": 212,
+      "r": 6,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 57,
+      "y": 230,
+      "r": 8,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 565,
+      "y": 92,
+      "r": 9,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 755,
+      "y": 118,
+      "r": 7,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 645,
+      "y": 394,
+      "r": 7,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 663,
+      "y": 212,
+      "r": 6,
+      "t": 2,
+      "liquid": "acid"
+    },
+    {
+      "x": 838,
+      "y": 230,
+      "r": 8,
+      "t": 2,
+      "liquid": "acid"
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_rainforest.png",
+    "w": 512,
+    "h": 256
+  },
+  "build_stats": {
+    "naturalize#9": {
+      "top": 12612,
+      "moss": 802,
+      "roots": 1752,
+      "plants": 212,
+      "patch": 42956
+    },
+    "orb#12": {
+      "liquid_px": 293,
+      "stem": 0
+    },
+    "orb#13": {
+      "liquid_px": 177,
+      "stem": 70
+    },
+    "orb#14": {
+      "liquid_px": 177,
+      "stem": 0
+    },
+    "orb#15": {
+      "liquid_px": 137,
+      "stem": 9
+    },
+    "orb#16": {
+      "liquid_px": 225,
+      "stem": 0
+    }
+  },
+  "lights": [
+    [
+      82,
+      250
+    ],
+    [
+      190,
+      118
+    ],
+    [
+      814,
+      250
+    ],
+    [
+      706,
+      118
+    ],
+    [
+      514,
+      406
+    ],
+    [
+      274,
+      298
+    ],
+    [
+      502,
+      118
+    ],
+    [
+      646,
+      286
+    ]
+  ]
+}

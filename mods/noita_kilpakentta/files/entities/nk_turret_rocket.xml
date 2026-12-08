@@ -1,0 +1,8 @@
+<Entity>
+  <!-- Arena turret rocket (scripts/match/turrets.lua): the game's own IT-Tankki rocket, taken by reference from
+       data/entities/projectiles/rocket_tank.xml (homing, explodes, digs terrain), with a ~5 s flight instead of
+       ~1.7 s, so it hunts its target across the arena until it hits something. -->
+  <Base file="data/entities/projectiles/rocket_tank.xml">
+    <ProjectileComponent lifetime="300" />
+  </Base>
+</Entity>

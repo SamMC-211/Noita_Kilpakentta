@@ -74,6 +74,8 @@ def parse_gun_actions(path: Path) -> list[dict]:
             "spawn_probability": probs,
             "price": _num_field(header, "price"),
             "mana": _num_field(header, "mana"),
+            # trigger kinds the action adds to its projectile (hit_world | timer | death): the "Combo" column
+            "triggers": sorted(set(re.findall(r"add_projectile_trigger_(\w+)", block))),
             "max_uses": _num_field(header, "max_uses"),
             "never_unlimited": bool(re.search(r"\bnever_unlimited\s*=\s*true", header)),
             "spawn_requires_flag": _str_field(header, "spawn_requires_flag"),

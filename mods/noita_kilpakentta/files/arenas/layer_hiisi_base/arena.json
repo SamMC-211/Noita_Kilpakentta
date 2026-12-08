@@ -1,0 +1,135 @@
+{
+  "id": "layer_hiisi_base",
+  "name": "Hiisi Base",
+  "author": "Claude",
+  "description": "Hiidenkivi: a steel-walled Hiisi outpost dug into snowy rock - a central hall with catwalks over a toxic sludge vat, side wings, a crawlspace below and a TNT store. Propane tanks and explosive boxes everywhere.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      311,
+      334
+    ],
+    [
+      290,
+      110
+    ],
+    [
+      536,
+      334
+    ],
+    [
+      557,
+      110
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "hiisi_base",
+    "structures",
+    "toxic",
+    "explosive"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_hiisi_base.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Hiisi Base (snowcastle): steel, snow, toxic sludge, gunpowder_tnt; propane tanks and explosive boxes from its spawn lists.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_snowcastle.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 179,
+      "y": 328
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 668,
+      "y": 328
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 146,
+      "y": 193
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 701,
+      "y": 193
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 110,
+      "y": 397
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 737,
+      "y": 397
+    }
+  ],
+  "build_stats": {
+    "flood#12": {
+      "pixels": 1900
+    },
+    "naturalize#13": {
+      "top": 5558,
+      "moss": 0,
+      "roots": 0,
+      "plants": 0,
+      "patch": 47682
+    }
+  },
+  "lights": [
+    [
+      310,
+      286
+    ],
+    [
+      286,
+      58
+    ],
+    [
+      538,
+      286
+    ],
+    [
+      562,
+      58
+    ],
+    [
+      778,
+      358
+    ],
+    [
+      82,
+      178
+    ],
+    [
+      406,
+      442
+    ],
+    [
+      142,
+      358
+    ],
+    [
+      754,
+      58
+    ]
+  ]
+}

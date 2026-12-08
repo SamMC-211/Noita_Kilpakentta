@@ -1,0 +1,5 @@
+<MagicNumbers
+  DEBUG_LOG_NEVER_VISIBLE="1"
+  DEBUG_LUA_DONT_REPEAT_ERRORS="1"
+  >
+</MagicNumbers>

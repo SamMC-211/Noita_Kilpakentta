@@ -5,10 +5,13 @@ A ROUNDS-inspired, round-based PvP arena mode for **Noita**, built as a safe add
 
 ## Read first, in this order
 
+0. `CHANGE_REQUESTS.md`: the user's open items from testing. Work through them first (ask if one is unclear or
+   conflicts with the design), then move each to **Done** with a note of what changed and what to re-test.
 1. `docs/IMPLEMENTATION_PLAN.md`: the Status table (§0.1) and the current phase. **Execute phases in order.**
 2. `docs/GAME_DESIGN.md`: the rules. The design changes before the code does.
 3. `docs/ARENA_TOOLING.md`: before any arena work.
 4. `docs/DECISIONS.md`: what's decided and which spikes are pending.
+5. `TESTING.md`: the test scripts and in-game tools. Add a test script whenever you add something testable.
 
 Background: `reports/Noita Kilpakentta PvP arena mod.md` and `research_notes/Noita Kilpakentta PvP arena mod/*.md`.
 
@@ -43,10 +46,14 @@ powershell -ExecutionPolicy Bypass -File tools\setup\check_env.ps1     # environ
 .venv\Scripts\python tools\lint\check_lua.py                           # Lua syntax + sandbox + prefix checks
 .venv\Scripts\python tools\arena\generate.py --all                     # build arenas from arenas_src\specs
 .venv\Scripts\python tools\arena\validate.py --preview                 # validate built arenas, refresh previews
+.venv\Scripts\python tools\arena\check_spawns.py                       # every spawn point and hazard orb, as the game stamps them
+.venv\Scripts\python tools\arena\wang_samples.py arenas_src\specs\X.json   # sample sheet of the game's own generation for a spec's "wang" op
+.venv\Scripts\python tools\world\build_world.py                        # arena world: biome map, wild zones, waiting room layout
 .venv\Scripts\python tools\data\build_catalogs.py                      # spell/perk catalogs from tools\data\*_rules.json
+.venv\Scripts\python tools\ui\make_orb_gfx.py                          # round-orb sprite XMLs + mask images
 .venv\Scripts\python tools\wak\wak_extract.py                          # re-extract game data after a Noita update
 .venv\Scripts\python tools\api\gen_luals_stubs.py                      # regenerate LuaLS API stubs
-powershell -ExecutionPolicy Bypass -File tools\setup\package_mod.ps1   # zip for friends -> dist\
+powershell -ExecutionPolicy Bypass -File tools\setup\package_mod.ps1   # friend test zip (mod + README_FIRST.txt, build-stamped) -> dist\
 ```
 
 Before handing over a build, run `check_lua.py` and `validate.py`; both must pass.

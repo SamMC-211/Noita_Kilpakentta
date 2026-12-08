@@ -1,0 +1,209 @@
+{
+  "id": "wardens_bowl",
+  "name": "The Warden's Bowl",
+  "author": "Claude",
+  "description": "A Hiisi rocket turret - the Warden - squats on an unbreakable plinth at the bottom of a quarry bowl and hunts everyone with homing rockets while you fight on the ring of ledges around it. Duck behind rock, bait its rockets into your rival, mind the propane tanks.",
+  "width": 1120,
+  "height": 640,
+  "spawns": [
+    [
+      200,
+      468
+    ],
+    [
+      400,
+      228
+    ],
+    [
+      919,
+      468
+    ],
+    [
+      719,
+      228
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "turret",
+    "gimmick",
+    "explosive"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\wardens_bowl.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Gimmick arena: the Warden (op 'turret': the game's IT-Tankki, pinned and immune, homing rockets every 2 s; scripts/match/turrets.lua) on an unbreakable plinth at the bottom centre; spawns on an arc of ledges around it. The service tunnel under the plinth is the floor route.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 89,
+      "y": 169
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 45,
+      "y": 256
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 175,
+      "y": 119
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 369,
+      "y": 112
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 9,
+      "y": 334
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 439,
+      "y": 407
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 1030,
+      "y": 169
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 1074,
+      "y": 256
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 944,
+      "y": 119
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 750,
+      "y": 112
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 1110,
+      "y": 334
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 680,
+      "y": 407
+    }
+  ],
+  "turrets": [
+    {
+      "x": 560,
+      "y": 439,
+      "file": "data/entities/animals/tank_rocket.xml"
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_excavationsite.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 221,
+      "y": 573
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 898,
+      "y": 573
+    }
+  ],
+  "build_stats": {
+    "naturalize#10": {
+      "top": 5087,
+      "moss": 0,
+      "roots": 303,
+      "plants": 0,
+      "patch": 62228
+    },
+    "beams#11": {
+      "beams": 0
+    }
+  },
+  "lights": [
+    [
+      202,
+      418
+    ],
+    [
+      394,
+      178
+    ],
+    [
+      922,
+      418
+    ],
+    [
+      718,
+      178
+    ],
+    [
+      382,
+      382
+    ],
+    [
+      502,
+      562
+    ],
+    [
+      706,
+      526
+    ],
+    [
+      898,
+      118
+    ],
+    [
+      94,
+      250
+    ],
+    [
+      574,
+      394
+    ],
+    [
+      1066,
+      526
+    ],
+    [
+      310,
+      550
+    ],
+    [
+      226,
+      118
+    ],
+    [
+      1042,
+      262
+    ],
+    [
+      754,
+      358
+    ],
+    [
+      58,
+      514
+    ]
+  ]
+}

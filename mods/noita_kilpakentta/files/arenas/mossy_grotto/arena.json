@@ -1,0 +1,104 @@
+{
+  "id": "mossy_grotto",
+  "name": "Mossy Grotto",
+  "author": "Claude",
+  "description": "Natural cave in the style of the Mines: flowing rock, grassy soil tops, moss, hanging roots and vines, stalactites, a cave back wall and a small spring at the bottom.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      326,
+      352
+    ],
+    [
+      47,
+      312
+    ],
+    [
+      521,
+      352
+    ],
+    [
+      800,
+      312
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "caves",
+    "water"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\mossy_grotto.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Natural-style showcase (tools/arena/natural.py). Tweak terrain density/scale/open areas for variations.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 249,
+      "y": 50
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 598,
+      "y": 50
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_coalmine.png",
+    "w": 512,
+    "h": 256
+  },
+  "build_stats": {
+    "naturalize#8": {
+      "top": 8378,
+      "moss": 82,
+      "roots": 523,
+      "plants": 94,
+      "patch": 53843
+    }
+  },
+  "lights": [
+    [
+      322,
+      298
+    ],
+    [
+      46,
+      262
+    ],
+    [
+      526,
+      298
+    ],
+    [
+      802,
+      262
+    ],
+    [
+      670,
+      142
+    ],
+    [
+      46,
+      46
+    ],
+    [
+      214,
+      166
+    ],
+    [
+      478,
+      118
+    ]
+  ]
+}

@@ -8,6 +8,8 @@ Paint these RGB values **exactly** (opaque, no anti-aliasing). The `.gpl/.hex/.t
 | Special | `air` | air | `#000042` | - | explicit empty space - paint ALL empty space with this |
 | Unbreakable (mod) | `nk_arena_wall` | Arena wall | `#2A1F3D` | 120000 | border/roof/floor ring; durability 120000 (mod material) |
 | Unbreakable (mod) | `nk_arena_wall_dark` | Arena rock | `#1D2A33` | 120000 | unbreakable, dark rock look (mod material) |
+| Unbreakable (mod) | `nk_temple_wall` | Temple wall | `#786C4B` | 120000 | unbreakable Holy Mountain brick (waiting room; mod material) |
+| Hazard orbs (mod) | `nk_orb_glass` | Brittle glass | `#9EDCF0` | 2 | brittle tank glass of the hazard orbs (op 'orb'): any shot that touches terrain cracks it and the mod shatters the whole shell; acid can't corrode it, lava can't melt it (mod material) |
 | Solid terrain (diggable) | `rock_static` | rock | `#353923` | 10 |  |
 | Solid terrain (diggable) | `rock_hard` | dense rock | `#003344` | 10 |  |
 | Solid terrain (diggable) | `rock_hard_border` | extremely dense rock | `#104344` | 12 | durability 12 - very hard but still breakable |
@@ -26,12 +28,45 @@ Paint these RGB values **exactly** (opaque, no anti-aliasing). The `.gpl/.hex/.t
 | Solid terrain (diggable) | `snow_static` | packed snow | `#EBEBEC` | - |  |
 | Solid terrain (diggable) | `lavarock_static` | volcanic rock | `#5F2621` | - |  |
 | Solid terrain (diggable) | `gold_static` | gold vein | `#4AAF41` | 10 |  |
+| Solid terrain (diggable) | `rock_static_wet` | damp rock | `#103344` | 10 | darker rock (tone patches) |
+| Solid terrain (diggable) | `snowrock_static` | frozen rock | `#DBDBDC` | - | snowy rock |
+| Solid terrain (diggable) | `templebrick_moss_static` | mossy brickwork | `#786C45` | 14 | mossy temple brick (ruins) |
+| Solid terrain (diggable) | `templebrick_static_broken` | brickwork | `#9E8438` | 9 | cracked temple brick (ruins) |
+| Solid terrain (diggable) | `bluefungi_static` | blue fungus | `#435495` | - | blue fungal rock; burns |
+| Solid terrain (diggable) | `steelmoss_static` | rusted steel | `#787A55` | 11 | mossy rusted steel (Vault) |
+| Solid terrain (diggable) | `steel_rusted_no_holes` | rusted steel | `#904F3A` | 11 | rusted steel panels (Vault) |
+| Solid terrain (diggable) | `steel_grey_static` | dense steel | `#9B4A3F` | 13 | grey steel (Power Plant) |
+| Solid terrain (diggable) | `rock_vault` | vault rock | `#003349` | 10 | vault rock |
+| Solid terrain (diggable) | `templebrick_thick_static` | brickwork | `#646C58` | 14 | thick temple brick (Temple of the Art) |
+| Solid terrain (diggable) | `templebrickdark_static` | brickwork | `#5B5047` | 10 | dark temple brick |
+| Solid terrain (diggable) | `rock_static_grey` | grey rock | `#1244A4` | 10 | grey rock (Coal Pits) |
+| Solid terrain (diggable) | `rock_static_fungal` | fungal soil | `#00A244` | 10 | fungal rock (Overgrown Cavern) |
+| Solid terrain (diggable) | `skullrock` | hell rock | `#00A344` | 14 | skull rock (Hell) |
+| Solid terrain (diggable) | `the_end` | hell rock | `#026C05` | 14 | hell rock (The Work) |
+| Solid terrain (diggable) | `endslime` | hell slime | `#8AFF80` | - | static end slime (Hell) |
+| Solid terrain (diggable) | `wood_static_vertical` | wood | `#413F3A` | 10 | vertical wooden beam; burns |
+| Solid terrain (diggable) | `sand_static_rainforest` | lush ground | `#524F00` | 10 | jungle earth (Underground Jungle) |
+| Solid terrain (diggable) | `sand_static_rainforest_dark` | lush ground | `#261F26` | 10 | dark jungle earth |
+| Natural dressing (plants, used by the 'naturalize' op) | `grass` | grass | `#3ABB30` | - | grass blades on top surfaces; burns; falls if undermined |
+| Natural dressing (plants, used by the 'naturalize' op) | `moss` | moss | `#33B828` | - | moss on walls/ceilings (sticks to ceilings); burns |
+| Natural dressing (plants, used by the 'naturalize' op) | `root` | vine | `#2A724A` | - | static hanging roots; burns |
+| Natural dressing (plants, used by the 'naturalize' op) | `plant_material` | plant material | `#33B838` | - | bushes/leaves; burns |
+| Natural dressing (plants, used by the 'naturalize' op) | `ceiling_plant_material` | seed | `#33B848` | - | the game grows hanging plants on it; burns |
+| Natural dressing (plants, used by the 'naturalize' op) | `fungi` | weird fungus | `#3ABB32` | - | glowing fungus; burns |
+| Natural dressing (plants, used by the 'naturalize' op) | `soil_lush` | soil | `#008040` | 10 | dark jungle soil (powder) |
+| Natural dressing (plants, used by the 'naturalize' op) | `plant_material_red` | seed | `#AA2818` | - | red plants (Coal Pits, Hell); burns |
+| Natural dressing (plants, used by the 'naturalize' op) | `grass_dark` | grass | `#7F506D` | - | dark grass (dark jungle); burns |
 | Powders | `sand` | sand | `#EBCD00` | 4 |  |
 | Powders | `soil` | soil | `#36311E` | 10 |  |
 | Powders | `gunpowder` | gunpowder | `#232324` | - | explodes when lit |
 | Powders | `gunpowder_explosive` | gunpowder | `#F7BB43` | - | very explosive |
 | Powders | `coal` | coal | `#505052` | 8 |  |
 | Powders | `snow` | snow | `#F4F4F3` | - |  |
+| Powders | `gunpowder_tnt` | gunpowder | `#F7BF43` | - | TNT powder (Coal Pits, Hiisi Base) - explodes violently |
+| Powders | `sand_blue` | blue sand | `#008240` | 4 | blue sand (Overgrown Cavern) |
+| Powders | `soil_dead` | barren soil | `#708040` | 10 | dead soil (Jungle) |
+| Powders | `mud` | mud | `#363E21` | - | mud |
+| Powders | `fungisoil` | fungal soil | `#36312E` | - | fungal soil (Fungal Caverns) |
 | Liquids | `water` | Water | `#2F554C` | - | puts out fire; keep pools small |
 | Liquids | `water_static` | Water | `#2F554D` | - | non-flowing water (cheap) |
 | Liquids | `lava` | lava | `#FF6000` | - | deadly; burns |
@@ -46,6 +81,7 @@ Paint these RGB values **exactly** (opaque, no anti-aliasing). The `.gpl/.hex/.t
 | Gases & fire | `steam` | steam | `#C5C5FF` | - |  |
 | Gases & fire | `smoke` | smoke | `#848485` | - |  |
 | Gases & fire | `acid_gas` | flammable gas | `#4EB815` | - | flammable gas |
+| Gases & fire | `acid_gas_static` | flammable gas | `#4EB817` | - | static acid gas cloud (Fungal Caverns): corrodes, flammable |
 | Physics bodies (avoid: not synced by Entangled Worlds) | `wood` | wood | `#613E00` | 9 |  |
 | Physics bodies (avoid: not synced by Entangled Worlds) | `rock_box2d` | rock | `#2E2DFF` | - |  |
 | Physics bodies (avoid: not synced by Entangled Worlds) | `brick` | brick wall | `#B80900` | - |  |

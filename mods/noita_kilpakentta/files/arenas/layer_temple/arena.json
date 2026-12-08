@@ -1,0 +1,128 @@
+{
+  "id": "layer_temple",
+  "name": "Temple of the Art",
+  "author": "Claude",
+  "description": "Taiteen temppeli: vast halls of temple brick with thick pillars and broken arches, drifts of loose sand, wooden walkways and a channel of lava along the floor. Torch stands burn in the halls.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      266,
+      224
+    ],
+    [
+      35,
+      100
+    ],
+    [
+      581,
+      224
+    ],
+    [
+      812,
+      100
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "temple",
+    "lava",
+    "structures"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_temple.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Temple of the Art (crypt): temple brick (normal, broken, thick, dark), sand, lava, wood; torch stands from its spawn lists.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_crypt.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_torch_stand.xml",
+      "x": 152,
+      "y": 224
+    },
+    {
+      "file": "data/entities/props/physics_torch_stand.xml",
+      "x": 695,
+      "y": 224
+    },
+    {
+      "file": "data/entities/props/physics_torch_stand.xml",
+      "x": 332,
+      "y": 211
+    },
+    {
+      "file": "data/entities/props/physics_torch_stand.xml",
+      "x": 515,
+      "y": 211
+    }
+  ],
+  "build_stats": {
+    "flood#18": {
+      "pixels": 3238
+    },
+    "naturalize#19": {
+      "top": 5417,
+      "moss": 0,
+      "roots": 380,
+      "plants": 98,
+      "patch": 55456
+    }
+  },
+  "lights": [
+    [
+      262,
+      178
+    ],
+    [
+      46,
+      70
+    ],
+    [
+      586,
+      178
+    ],
+    [
+      802,
+      70
+    ],
+    [
+      58,
+      262
+    ],
+    [
+      418,
+      310
+    ],
+    [
+      790,
+      262
+    ],
+    [
+      598,
+      358
+    ],
+    [
+      418,
+      106
+    ],
+    [
+      214,
+      358
+    ]
+  ]
+}

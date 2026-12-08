@@ -1,0 +1,135 @@
+{
+  "id": "layer_vault",
+  "name": "The Vault",
+  "author": "Claude",
+  "description": "Holvi: rusted and moss-grown steel chambers sunk into vault rock, pipes, glass windows, a toxic sludge reservoir below and a cracked glass tank of acid. Pressure tanks, propane tanks and toxic barrels stand around.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      308,
+      408
+    ],
+    [
+      56,
+      224
+    ],
+    [
+      539,
+      408
+    ],
+    [
+      791,
+      224
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "vault",
+    "structures",
+    "toxic",
+    "acid",
+    "explosive"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_vault.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "The Vault: mossy/rusted steel, vault rock, toxic sludge; acid stands in for its suspended acid tanks (glass holds acid). Pressure/propane tanks and toxic barrels from its spawn lists.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_vault.png",
+    "w": 512,
+    "h": 512
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_pressure_tank.xml",
+      "x": 83,
+      "y": 399
+    },
+    {
+      "file": "data/entities/props/physics_pressure_tank.xml",
+      "x": 764,
+      "y": 399
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 206,
+      "y": 171
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 641,
+      "y": 171
+    },
+    {
+      "file": "data/entities/props/physics_barrel_radioactive.xml",
+      "x": 188,
+      "y": 399
+    },
+    {
+      "file": "data/entities/props/physics_barrel_radioactive.xml",
+      "x": 659,
+      "y": 399
+    }
+  ],
+  "build_stats": {
+    "flood#15": {
+      "pixels": 6014
+    },
+    "flood#16": {
+      "pixels": 650
+    },
+    "naturalize#17": {
+      "top": 0,
+      "moss": 7,
+      "roots": 173,
+      "plants": 142,
+      "patch": 38657
+    }
+  },
+  "lights": [
+    [
+      286,
+      370
+    ],
+    [
+      46,
+      166
+    ],
+    [
+      550,
+      370
+    ],
+    [
+      790,
+      202
+    ],
+    [
+      334,
+      142
+    ],
+    [
+      58,
+      382
+    ],
+    [
+      526,
+      130
+    ],
+    [
+      778,
+      394
+    ]
+  ]
+}

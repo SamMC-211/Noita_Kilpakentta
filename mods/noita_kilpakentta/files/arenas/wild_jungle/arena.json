@@ -1,0 +1,152 @@
+{
+  "id": "wild_jungle",
+  "name": "Wild: Underground Jungle",
+  "author": "Claude",
+  "description": "Frame around real Underground Jungle / Overgrown Cavern terrain: lush plants, mud, water, roots.",
+  "width": 768,
+  "height": 448,
+  "spawns": [
+    [
+      150,
+      330
+    ],
+    [
+      270,
+      170
+    ],
+    [
+      617,
+      330
+    ],
+    [
+      497,
+      170
+    ]
+  ],
+  "tags": [
+    "M",
+    "wild",
+    "jungle"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\wild_jungle.json",
+  "built_at": "2026-12-05 18:51",
+  "notes": "EXPERIMENTAL. Black = keep the game's own terrain. Pods guarantee safe spawns; the cavern/tunnels guarantee some room. The host picks a site per fight; enemies and loose items inside the frame are removed.",
+  "kind": "wild",
+  "edge_textures": true,
+  "decor": [],
+  "spectator": [
+    384,
+    34
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "sites": [
+    {
+      "x": -3552,
+      "y": 7488,
+      "biome": "rainforest_dark"
+    },
+    {
+      "x": -3552,
+      "y": 8640,
+      "biome": "rainforest_dark"
+    },
+    {
+      "x": -4576,
+      "y": 8000,
+      "biome": "rainforest_dark"
+    },
+    {
+      "x": -4576,
+      "y": 9152,
+      "biome": "rainforest_dark"
+    },
+    {
+      "x": 12768,
+      "y": 2368,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 13792,
+      "y": 1856,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 12768,
+      "y": 3520,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 13792,
+      "y": 3008,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 14880,
+      "y": 2048,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 12768,
+      "y": 4672,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 13792,
+      "y": 4160,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 14880,
+      "y": 3200,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 14880,
+      "y": 4352,
+      "biome": "fungiforest"
+    },
+    {
+      "x": 12768,
+      "y": 12096,
+      "biome": "fungiforest"
+    }
+  ],
+  "site_biomes": [
+    "@jungle"
+  ],
+  "void_sites": [
+    {
+      "x": 3232,
+      "y": 2448,
+      "biome": "rainforest"
+    }
+  ],
+  "lights": [
+    [
+      154,
+      310
+    ],
+    [
+      274,
+      154
+    ],
+    [
+      586,
+      310
+    ],
+    [
+      502,
+      154
+    ],
+    [
+      382,
+      22
+    ]
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "bouncing_saw_prism",
+  "name": "Bouncing Saw Prism",
+  "author": "user sketch, built by Claude",
+  "description": "A diamond hall of Holy Mountain brick around a stone prism. Giga discs bounce off every wall for the whole fight - one at FIGHT!, one more every 30 seconds. Only black holes, the Luminous drill and the biggest blasts break the brick.",
+  "width": 720,
+  "height": 720,
+  "spawns": [
+    [
+      360,
+      145
+    ],
+    [
+      136,
+      361
+    ],
+    [
+      583,
+      361
+    ],
+    [
+      360,
+      609
+    ]
+  ],
+  "tags": [
+    "L",
+    "temple",
+    "gimmick",
+    "saws"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\bouncing_saw_prism.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Layout from the user's sketch arenas_src/drawn_arena_mockups/Bouncing Saw Prism.png (2026-12-05), made exactly symmetric: a diamond hall of templebrick_static (durability 14: black holes, white holes, the Luminous drill, Giga nuke and holy giga bomb break it), an inner box with open corners, four fins from the hall's walls towards the box corners, the prism in the middle, a spawn ledge in each tip. Op 'saw' (scripts/arena/saws.lua): the host launches the game's Giga disc from the sketch's saw spot at FIGHT! and one more every 30 s; every disc bounces for the whole fight at 250 px/s. Geometry: tools/arena/sketches/bouncing_saw_prism.py (R 322, box 112, fins 0.67-0.86 of the edge midpoint).",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "saws": [
+    {
+      "x": 291,
+      "y": 285,
+      "every": 30.0,
+      "first": 1.0
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_crypt.png",
+    "w": 512,
+    "h": 256
+  },
+  "lights": [
+    [
+      358,
+      94
+    ],
+    [
+      130,
+      310
+    ],
+    [
+      586,
+      310
+    ],
+    [
+      358,
+      562
+    ],
+    [
+      406,
+      358
+    ],
+    [
+      538,
+      478
+    ],
+    [
+      202,
+      466
+    ]
+  ]
+}

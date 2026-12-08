@@ -1,8 +1,8 @@
 """Create a starter canvas for hand-drawing an arena (unbreakable ring, air inside, a floor, spawn markers).
 
 Usage (project root):
-  .venv\\Scripts\\python tools\\arena\\new_canvas.py my_arena --size M --spawns 4
-  -> arenas_src/hand/my_arena.png   (open it in Aseprite/LibreSprite/GIMP/Paint.NET with vendor/palette/noita_arena.*)
+  .venv\\Scripts\\python tools\\arena\\new_canvas.py my_map --size M --spawns 4
+  -> arenas_src/hand/my_map.png   (open it in Aseprite/LibreSprite/GIMP/Paint.NET with vendor/palette/noita_arena.*)
 
 Sizes: S=420x240 (~1 screen), M=640x360 (~1.5 screens), L=848x480 (~2 screens) or --wh 700 400.
 """

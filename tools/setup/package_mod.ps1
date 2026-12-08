@@ -1,32 +1,186 @@
 <#
 .SYNOPSIS
-  Zip the mod for friends: dist\noita_kilpakentta-<version>.zip containing a single "noita_kilpakentta" folder.
-  Recipients extract it into <Noita>\mods\ (and need Entangled Worlds for multiplayer).
-  Version comes from MOD_VERSION in mods\noita_kilpakentta\files\scripts\core\config.lua.
+  Build the test package for a friend: dist\noita_kilpakentta-<version>-<yyyyMMdd-HHmm>.zip containing
+
+    README_FIRST.txt      what they need, where the mod goes, first-time settings, how to join a session,
+                          what to send back (filled in from tools\setup\friend_readme.txt)
+    noita_kilpakentta\    the mod folder - it goes into <Noita>\mods\
+
+  Run it again after any change and send the new zip; your friend deletes the old mod folder and copies in the
+  new one (the README says so). Every package gets a build stamp (date + time): it is written into the mod
+  (files\scripts\core\build.lua), shown in game ("Noita Kilpakentta 0.3.5-dev build 2026-12-03 15:42 active")
+  and compared between players, so someone on an older zip gets a version-mismatch warning. Packaging a mod that
+  hasn't changed since keeps the stamp (0.3.18: a content hash decides), so a -NoMusic zip made after the normal
+  one is the same build. Your own game reads the mod straight from this project: restart Noita after packaging so it
+  carries the same build.
+
+  Before packaging it runs the Lua lint and the arena checks; if one fails, nothing is packaged or stamped.
+  Older noita_kilpakentta-*.zip files in dist\ are deleted (dist\ is build output only).
+
+.PARAMETER SkipChecks  skip the Lua lint and the arena checks (not for builds you hand out)
+.PARAMETER KeepOld     keep the older noita_kilpakentta-*.zip files in dist\
+.PARAMETER Open        open dist\ in Explorer with the new zip selected
+.PARAMETER NoMusic     leave the arena music out (files\audio: the bank built by tools\audio\build_music.py). The zip
+                       is named ...-nomusic.zip; a player on it hears no arena music, everything else is the same.
+                       Older zips are tidied per kind, so one with and one without music can sit side by side.
+
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File tools\setup\package_mod.ps1 -Open
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File tools\setup\package_mod.ps1 -NoMusic
 #>
-param([switch]$SkipChecks)
+param([switch]$SkipChecks, [switch]$KeepOld, [switch]$Open, [switch]$NoMusic)
 $ErrorActionPreference = "Stop"
 . "$PSScriptRoot\common.ps1"
 
 $cfg = Get-Content (Join-Path $ModSource "files\scripts\core\config.lua") -Raw
 if ($cfg -notmatch 'MOD_VERSION\s*=\s*"([^"]+)"') { throw "MOD_VERSION not found in config.lua" }
 $version = $Matches[1]
+$template = Join-Path $PSScriptRoot "friend_readme.txt"
+if (-not (Test-Path $template)) { throw "README template missing: $template" }
 
+# ---------------------------------------------------------------- checks (nothing is packaged if one fails)
 if (-not $SkipChecks) {
     $py = Get-VenvPython
     if (-not $py) { throw "Python venv missing (or pass -SkipChecks)" }
-    & $py (Join-Path $RepoRoot "tools\lint\check_lua.py"); if ($LASTEXITCODE -ne 0) { throw "Lua checks failed" }
-    & $py (Join-Path $RepoRoot "tools\arena\validate.py"); if ($LASTEXITCODE -ne 0) { throw "Arena validation failed" }
+    foreach ($tool in @("tools\lint\check_lua.py", "tools\arena\validate.py", "tools\arena\check_spawns.py")) {
+        Write-Output "== $tool"
+        & $py (Join-Path $RepoRoot $tool)
+        if ($LASTEXITCODE -ne 0) { throw "$tool failed - nothing was packaged" }
+    }
 }
 
+# ---------------------------------------------------------------- build stamp (written into the mod itself)
+# 0.3.18: the stamp follows the mod's content. Packaging the same mod again - e.g. the -NoMusic zip right after the
+# normal one - keeps the stamp, so players on either zip count as the same build (a different stamp means a version
+# mismatch and a blocked start). Any change to the mod gets a new stamp. The music bank itself is not part of the
+# content check (the -NoMusic zip leaves it out); the song list is.
+$buildFile = Join-Path $ModSource "files\scripts\core\build.lua"
+$sb = New-Object System.Text.StringBuilder
+Get-ChildItem $ModSource -Recurse -File -Force |
+    Where-Object { $_.FullName -ne $buildFile -and $_.FullName -notlike "*\files\audio\nk_music.bank" } |
+    Sort-Object FullName | ForEach-Object {
+        [void]$sb.Append($_.FullName.Substring($ModSource.Length)).Append("=").Append((Get-FileHash $_.FullName -Algorithm SHA256).Hash).Append(";")
+    }
+$hashStream = New-Object System.IO.MemoryStream (, [System.Text.Encoding]::UTF8.GetBytes($sb.ToString()))
+$contentHash = (Get-FileHash -InputStream $hashStream -Algorithm SHA256).Hash.Substring(0, 16)
+$oldBuild = if (Test-Path $buildFile) { Get-Content $buildFile -Raw } else { "" }
+$sameBuild = $false
+if ($oldBuild -match "-- content ([0-9A-F]{16})" -and $Matches[1] -eq $contentHash -and $oldBuild -match 'return "(\d{4}-\d\d-\d\d \d\d:\d\d)"') {
+    $build = $Matches[1]
+    $buildTag = ([datetime]::ParseExact($build, "yyyy-MM-dd HH:mm", $null)).ToString("yyyyMMdd-HHmm")
+    $sameBuild = $true
+} else {
+    $now = Get-Date
+    $build = $now.ToString("yyyy-MM-dd HH:mm")
+    $buildTag = $now.ToString("yyyyMMdd-HHmm")
+    $noBom = New-Object System.Text.UTF8Encoding $false
+    $buildLua = "-- GENERATED by tools/setup/package_mod.ps1 - do not edit. When the last zip for other players was made (`"dev`" =`n" +
+                "-- never packaged). The mod shows it with the version and compares it between players (config.VERSION_LABEL).`n" +
+                "-- content $contentHash`n" +
+                "return `"$build`"`n"
+    [System.IO.File]::WriteAllText($buildFile, $buildLua, $noBom)
+}
+
+# ---------------------------------------------------------------- Entangled Worlds version (for the README)
+$ewVersion = "the same version as your host"
+try {
+    $verFile = Join-Path (Get-NoitaDir) "mods\quant.ew\files\version.lua"
+    $verText = (Get-Content $verFile -ErrorAction Stop) -join ""
+    if ($verText -match '"([0-9.]+)"') { $ewVersion = $Matches[1] }
+} catch { Write-Output "(Entangled Worlds version not found - the README says 'the same version as your host')" }
+
+# ---------------------------------------------------------------- arena music (0.3.18: tools\audio\build_music.py)
+$audioDir = Join-Path $ModSource "files\audio"
+$bank = Join-Path $audioDir "nk_music.bank"
+$playlist = Join-Path $audioDir "nk_music_playlist.lua"
+$songs = 0
+if ((Test-Path $bank) -and (Test-Path $playlist)) {
+    $songs = @(Select-String -Path $playlist -Pattern '\{ id = "' -SimpleMatch:$false).Count
+}
+$bankMB = if (Test-Path $bank) { "{0:N1} MB" -f ((Get-Item $bank).Length / 1MB) } else { "" }
+if ($NoMusic) {
+    $musicLine = "This build has no arena music."
+} elseif ($songs -gt 0) {
+    $musicLine = "This build has $songs song(s) of arena music: everyone hears the same song in a fight.`n  Mod Settings > Noita Kilpakentta > Audio > Music volume turns it down or off (0 %)."
+} else {
+    $musicLine = "This build has no arena music."
+}
+
+# ---------------------------------------------------------------- stage: README + mod folder
 $dist = Join-Path $RepoRoot "dist"
-$stage = Join-Path $dist "stage\$ModId"
-if (Test-Path (Join-Path $dist "stage")) { Remove-Item (Join-Path $dist "stage") -Recurse -Force }
-New-Item -ItemType Directory -Force $stage | Out-Null
-Copy-Item (Join-Path $ModSource "*") $stage -Recurse -Force
-Get-ChildItem $stage -Recurse -Force -Include ".gitkeep", "*.md", "*.psd", "*.ase", "*.aseprite" | Remove-Item -Force
-$zip = Join-Path $dist "$ModId-$version.zip"
+$name = "$ModId-$version-$buildTag" + ($(if ($NoMusic) { "-nomusic" } else { "" }))
+$stageRoot = Join-Path $dist "stage"
+$stage = Join-Path $stageRoot $name
+if (Test-Path $stageRoot) { Remove-Item $stageRoot -Recurse -Force }
+$modStage = Join-Path $stage $ModId
+New-Item -ItemType Directory -Force $modStage | Out-Null
+Copy-Item (Join-Path $ModSource "*") $modStage -Recurse -Force
+Get-ChildItem $modStage -Recurse -Force -Include ".gitkeep", "*.md", "*.psd", "*.ase", "*.aseprite" | Remove-Item -Force
+if ($NoMusic) {
+    $stagedAudio = Join-Path $modStage "files\audio"
+    if (Test-Path $stagedAudio) { Remove-Item $stagedAudio -Recurse -Force }
+}
+
+$readme = [System.IO.File]::ReadAllText($template, [System.Text.Encoding]::UTF8)
+$readme = $readme.Replace("{{VERSION}}", $version).Replace("{{BUILD}}", $build).Replace("{{EW_VERSION}}", $ewVersion).Replace("{{ZIP}}", "$name.zip").Replace("{{MUSIC}}", $musicLine)
+$readme = $readme -replace "`r?`n", "`r`n"                                   # Notepad-friendly line ends
+[System.IO.File]::WriteAllText((Join-Path $stage "README_FIRST.txt"), $readme, (New-Object System.Text.UTF8Encoding $true))
+
+# ---------------------------------------------------------------- zip: every entry named with "/" by hand (Windows
+# PowerShell 5.1's Compress-Archive - and, depending on the .NET target, ZipFile.CreateFromDirectory - write "\" paths
+# that some unzip tools turn into odd file names)
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = Join-Path $dist "$name.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
-Compress-Archive -Path $stage -DestinationPath $zip
-Remove-Item (Join-Path $dist "stage") -Recurse -Force
-Write-Output "Packaged $zip"
+$base = (Get-Item $stage).FullName.TrimEnd('\') + '\'
+$stream = [System.IO.File]::Open($zip, [System.IO.FileMode]::CreateNew)
+$writer = New-Object System.IO.Compression.ZipArchive($stream, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem $stage -Recurse -File -Force | ForEach-Object {
+        $entry = $_.FullName.Substring($base.Length).Replace('\', '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($writer, $_.FullName, $entry,
+            [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+} finally {
+    $writer.Dispose()
+    $stream.Dispose()
+}
+Remove-Item $stageRoot -Recurse -Force
+
+# sanity check: the README at the top, mod.xml exactly one folder down
+$archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+try {
+    $entries = @($archive.Entries | ForEach-Object { $_.FullName })
+} finally { $archive.Dispose() }
+if (-not ($entries -contains "README_FIRST.txt") -or -not ($entries -contains "$ModId/mod.xml")) {
+    throw "The zip does not have README_FIRST.txt + $ModId/mod.xml at the expected places: $zip"
+}
+
+# ---------------------------------------------------------------- tidy dist\ (only the newest package stays)
+if (-not $KeepOld) {
+    # per kind: a -NoMusic zip replaces only older -nomusic zips, a normal one only older normal ones
+    Get-ChildItem -Path $dist -Filter "$ModId-*.zip" |
+        Where-Object { $_.FullName -ne $zip -and (($_.Name -like "*-nomusic.zip") -eq [bool]$NoMusic) } |
+        ForEach-Object {
+            Remove-Item $_.FullName -Force
+            Write-Output "removed the older package $($_.Name)"
+        }
+}
+
+$size = "{0:N1} MB" -f ((Get-Item $zip).Length / 1MB)
+Write-Output ""
+Write-Output "Packaged $zip  ($size, $($entries.Count) files)"
+Write-Output "  version $version build $build - Entangled Worlds $ewVersion"
+if ($sameBuild) { Write-Output "  the same build as the last package (nothing in the mod changed since) - zips of either kind work together" }
+if ($NoMusic) {
+    Write-Output "  without the arena music (-NoMusic)"
+} elseif ($songs -gt 0) {
+    Write-Output "  with $songs song(s) of arena music ($bankMB bank)"
+} else {
+    Write-Output "  no arena music built yet (music\README.txt: tools\audio\build_music.py)"
+}
+Write-Output "  Send this zip; README_FIRST.txt inside tells your friend how to install it and join a session."
+Write-Output "  Restart your own Noita so it carries the same build (a friend on an older zip then gets a mismatch warning)."
+if ($Open) { Start-Process explorer.exe -ArgumentList "/select,`"$zip`"" }

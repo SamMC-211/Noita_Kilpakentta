@@ -1,0 +1,155 @@
+{
+  "id": "overgrown_ruins",
+  "name": "Overgrown Ruins",
+  "author": "Claude",
+  "description": "Crumbling temple brickwork reclaimed by the cave: broken towers, a collapsed bridge and an arch, mossy bricks, grass, hanging roots and vines, brick back wall.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      290,
+      424
+    ],
+    [
+      128,
+      142
+    ],
+    [
+      557,
+      424
+    ],
+    [
+      719,
+      142
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "ruins",
+    "structures"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\overgrown_ruins.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Brick structures are templebrick_static (strongest vanilla brick); crumble carves the ruined holes.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 357,
+      "y": 100
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 339,
+      "y": 227
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 115,
+      "y": 104
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 245,
+      "y": 104
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 351,
+      "y": 43
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 490,
+      "y": 100
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 508,
+      "y": 227
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 732,
+      "y": 104
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 602,
+      "y": 104
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 496,
+      "y": 43
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_crypt.png",
+    "w": 512,
+    "h": 256
+  },
+  "build_stats": {
+    "naturalize#14": {
+      "top": 8276,
+      "moss": 116,
+      "roots": 566,
+      "plants": 107,
+      "patch": 44864
+    },
+    "naturalize#15": {
+      "top": 712,
+      "moss": 39,
+      "roots": 281,
+      "plants": 28,
+      "patch": 5866
+    }
+  },
+  "lights": [
+    [
+      286,
+      370
+    ],
+    [
+      130,
+      118
+    ],
+    [
+      562,
+      370
+    ],
+    [
+      718,
+      118
+    ],
+    [
+      82,
+      286
+    ],
+    [
+      454,
+      238
+    ],
+    [
+      538,
+      70
+    ],
+    [
+      754,
+      298
+    ],
+    [
+      298,
+      166
+    ]
+  ]
+}

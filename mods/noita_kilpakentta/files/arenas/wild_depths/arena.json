@@ -1,0 +1,212 @@
+{
+  "id": "wild_depths",
+  "name": "Wild: Deep Biomes",
+  "author": "Claude",
+  "description": "Frame around real Vault / Temple of the Art / fungal cave / sand cave terrain (strange materials possible).",
+  "width": 768,
+  "height": 448,
+  "spawns": [
+    [
+      150,
+      330
+    ],
+    [
+      270,
+      170
+    ],
+    [
+      617,
+      330
+    ],
+    [
+      497,
+      170
+    ]
+  ],
+  "tags": [
+    "M",
+    "wild",
+    "deep"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\wild_depths.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "EXPERIMENTAL. Black = keep the game's own terrain. Pods guarantee safe spawns; the cavern/tunnels guarantee some room. The host picks a site per fight; enemies and loose items inside the frame are removed.",
+  "kind": "wild",
+  "edge_textures": true,
+  "decor": [],
+  "spectator": [
+    384,
+    34
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "sites": [
+    {
+      "x": -2528,
+      "y": 1856,
+      "biome": "fungicave"
+    },
+    {
+      "x": -32,
+      "y": 9024,
+      "biome": "vault"
+    },
+    {
+      "x": 8672,
+      "y": 832,
+      "biome": "sandcave"
+    },
+    {
+      "x": 1120,
+      "y": 9024,
+      "biome": "vault"
+    },
+    {
+      "x": -1184,
+      "y": 9024,
+      "biome": "vault"
+    },
+    {
+      "x": 9824,
+      "y": 832,
+      "biome": "sandcave"
+    },
+    {
+      "x": 8672,
+      "y": 1984,
+      "biome": "sandcave"
+    },
+    {
+      "x": -32,
+      "y": 11072,
+      "biome": "crypt"
+    },
+    {
+      "x": -2336,
+      "y": 9024,
+      "biome": "vault"
+    },
+    {
+      "x": 2080,
+      "y": 9600,
+      "biome": "vault"
+    },
+    {
+      "x": 10976,
+      "y": 832,
+      "biome": "sandcave"
+    },
+    {
+      "x": 9824,
+      "y": 1984,
+      "biome": "sandcave"
+    },
+    {
+      "x": 1120,
+      "y": 11072,
+      "biome": "crypt"
+    },
+    {
+      "x": -1184,
+      "y": 11072,
+      "biome": "crypt"
+    },
+    {
+      "x": -32,
+      "y": 12224,
+      "biome": "crypt"
+    },
+    {
+      "x": 10976,
+      "y": 1984,
+      "biome": "sandcave"
+    },
+    {
+      "x": -2336,
+      "y": 11072,
+      "biome": "crypt"
+    },
+    {
+      "x": -1184,
+      "y": 12224,
+      "biome": "crypt"
+    },
+    {
+      "x": 1056,
+      "y": 12416,
+      "biome": "crypt"
+    },
+    {
+      "x": 2080,
+      "y": 11648,
+      "biome": "crypt"
+    },
+    {
+      "x": -2336,
+      "y": 12224,
+      "biome": "crypt"
+    },
+    {
+      "x": 12768,
+      "y": 5952,
+      "biome": "sandcave"
+    },
+    {
+      "x": 7648,
+      "y": 11584,
+      "biome": "wandcave"
+    },
+    {
+      "x": 13920,
+      "y": 5952,
+      "biome": "sandcave"
+    }
+  ],
+  "site_biomes": [
+    "@deep"
+  ],
+  "void_sites": [
+    {
+      "x": 5280,
+      "y": 2448,
+      "biome": "vault"
+    },
+    {
+      "x": 7328,
+      "y": 2448,
+      "biome": "crypt"
+    },
+    {
+      "x": 9376,
+      "y": 2448,
+      "biome": "fungicave"
+    }
+  ],
+  "lights": [
+    [
+      154,
+      310
+    ],
+    [
+      274,
+      154
+    ],
+    [
+      586,
+      310
+    ],
+    [
+      502,
+      154
+    ],
+    [
+      382,
+      22
+    ]
+  ]
+}

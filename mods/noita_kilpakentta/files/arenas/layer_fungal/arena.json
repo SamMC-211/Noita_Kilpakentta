@@ -1,0 +1,169 @@
+{
+  "id": "layer_fungal",
+  "name": "Fungal Caverns",
+  "author": "Claude",
+  "description": "Sienimets\u00e4: glowing caverns of fungal soil and blue fungus rock, roots everywhere, clouds of static acid gas hanging in the upper hollows and acid mushrooms on the floor. Flammable, corrosive and beautiful.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      212,
+      354
+    ],
+    [
+      362,
+      178
+    ],
+    [
+      635,
+      354
+    ],
+    [
+      485,
+      178
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "fungal",
+    "acid",
+    "water"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_fungal.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Fungal Caverns (fungicave): fungal soil, blue fungus rock, roots, water, static acid gas; acid mushrooms (EW-synced props). Glowing fungi moss lights the caves.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 273,
+      "y": 77
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 407,
+      "y": 111
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 333,
+      "y": 190
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 33,
+      "y": 270
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 574,
+      "y": 77
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 440,
+      "y": 111
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 514,
+      "y": 190
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 814,
+      "y": 270
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_fungicave_01.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_fungus_acid_small.xml",
+      "x": 185,
+      "y": 437
+    },
+    {
+      "file": "data/entities/props/physics_fungus_acid_small.xml",
+      "x": 662,
+      "y": 437
+    },
+    {
+      "file": "data/entities/props/physics_fungus_acid.xml",
+      "x": 128,
+      "y": 207
+    },
+    {
+      "file": "data/entities/props/physics_fungus_acid.xml",
+      "x": 719,
+      "y": 207
+    }
+  ],
+  "build_stats": {
+    "flood#7": {
+      "pixels": 1598
+    },
+    "naturalize#8": {
+      "top": 6954,
+      "moss": 164,
+      "roots": 720,
+      "plants": 180,
+      "patch": 93951
+    }
+  },
+  "lights": [
+    [
+      214,
+      298
+    ],
+    [
+      358,
+      166
+    ],
+    [
+      634,
+      298
+    ],
+    [
+      490,
+      166
+    ],
+    [
+      94,
+      166
+    ],
+    [
+      418,
+      394
+    ],
+    [
+      742,
+      142
+    ],
+    [
+      22,
+      322
+    ],
+    [
+      814,
+      322
+    ],
+    [
+      226,
+      58
+    ]
+  ]
+}

@@ -1,5 +1,5 @@
 -- Initial wand-stat cards (GAME_DESIGN.md §6.3). Pure data; applied by card_registry.apply() (Phase 8).
--- A card makes a SMALL change to ONE of the player's two wands (the player chooses which wand).
+-- A card makes a SMALL change to EVERY wand the player carries (user 2026-12-04; was: one wand of the player's choice).
 -- stat keys -> AbilityComponent fields:
 --   cast_delay  = gunaction_config.fire_rate_wait (frames)   recharge  = gun_config.reload_time (frames)
 --   mana_max    = mana_max                               mana_charge = mana_charge_speed

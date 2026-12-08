@@ -1,0 +1,29 @@
+{
+  "id": "frozen_hollow",
+  "name": "Frozen Hollow",
+  "author": "Claude",
+  "description": "Snowy Depths style ice cave: snow-capped rock, icicles, ice ledges and a frozen pond, icy back wall.",
+  "size": "M",
+  "seed": 41,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "backdrop": "data/weather_gfx/background_snowcave.png",
+  "edge_textures": true,
+  "ops": [
+    { "op": "terrain", "material": "snowrock_static", "region": [8, 8, 624, 344], "density": 0.42, "scale": 58, "seed": 42,
+      "edge_solid": 0.6, "edge_width": 40, "floor": 0.5, "ceiling": 0.3,
+      "open": [[320, 170, 150, 80, 1.0], [130, 230, 70, 46, 0.8], [150, 100, 60, 34, 0.6]] },
+    { "op": "tunnel", "points": [[24, 250], [130, 240], [250, 214], [320, 210]], "radius": 13, "seed": 43 },
+    { "op": "ledge", "x": 80, "y": 160, "w": 80, "thickness": 7, "material": "ice_static", "seed": 44 },
+    { "op": "ledge", "x": 230, "y": 120, "w": 60, "thickness": 7, "material": "snowrock_static", "seed": 45 },
+    { "op": "ledge", "x": 270, "y": 236, "w": 50, "thickness": 12, "material": "snowrock_static", "taper": 0.9, "seed": 46 },
+    { "op": "spikes", "material": "ice_static", "down": 0.05, "up": 0.006, "down_len": [6, 26], "seed": 47 },
+    { "op": "rect", "x": 280, "y": 318, "w": 80, "h": 8, "material": "ice_static" },
+    { "op": "naturalize", "preset": "frost", "seed": 48 }
+  ],
+  "spawns": { "auto": true, "count": 4 },
+  "tags": ["M", "natural", "ice", "caves"],
+  "players": [2, 4],
+  "notes": "Ice melts with fire spells - the arena changes as the fight goes on."
+}

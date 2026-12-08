@@ -20,20 +20,22 @@ Companion docs:
 | Phase | Title | Status | Notes |
 |---|---|---|---|
 | — | Research, design Q&A, skeleton + tools | **done** (2026-12-02) | 3 sample arenas; spell/perk catalogs generated; renamed to Noita Kilpakenttä; EW 1.6.8, unsafe mods and mod link done |
-| 0 | Setup & spikes (de-risking) | not started | needs the user + a 2nd client |
-| 1 | Core framework (net, player control, elimination) | not started | |
-| 2 | Arena system (placement, zone, cleanup) | not started | |
-| 3 | Match controller, scoring, HUD | not started | |
-| 4 | Starting loadout | not started | |
-| 5 | Progression framework (rooms, timers, UI kit) | not started | |
-| 6 | Spell draft (+ freeze, tiers, loser bonus) | not started | |
-| 7 | Perk pick | not started | |
-| 8 | Wand-stat cards | not started | |
-| 9 | Edit & test window | not started | |
+| 0 | Setup & spikes (de-risking) | **tooling done** (2026-12-02) | setup done; solo smoke test T0 pending; spikes S1–S8 need a 2nd player (TESTING.md M1–M8) |
+| 1 | Core framework (net, player control, elimination) | **implemented, untested** (2026-12-02) | solo path ready (TESTING.md T0–T5); multiplayer path needs M1–M4 |
+| 2 | Arena system (placement, zone, cleanup) | **implemented, untested** (2026-12-02) | sky-slot placement, zone + sudden death, lamps, 9 layer + 5 natural + 5 experimental wild arenas (classic maps archived), time-of-day lock (TESTING.md T3, T6–T8, T10–T12). 0.2.0-dev first test: fight start crashed (fixed in 0.2.1-dev, CR-001). 0.3.4-dev: hazard orbs (glass orbs of acid / lava that shatter when shot) + 2 wide maps, Acid Orchard and Lava Lanterns (T24). 0.3.6-dev: size class XL (1272×720), Drowned Colosseum + Worldroot, sky slots 2048 px apart (T27). 0.3.7-dev: arena turrets (host-spawned enemy emplacements) + The Warden's Bowl (T28). 0.3.8-dev: the HUD never blocks casting, the dev panel folds in fights, *new match on this map* keeps inventories (T29); heal fountains + The Healing Nexus (T30). 0.3.10-dev: a fresh spot every fight + clean-up stamps on loading in (EW world sync painted old terrain over reused slots), lethal guard after the hit (immunities), empty arena world (D71-D74; TESTING.md M14, M15); normal matches always shuffle, homing spells seek players (D75, D76; M16). 0.3.12-dev: props placed after the clean-up stamps (no more explosions on loading in), no sealed spawns (new hard tool rule: every spawn reaches every other one; 6 maps fixed), sparring spawn points streamed in from the countdown, turrets run in every game with the host firing (D82-D85; T32, M17). 0.3.13-dev: Bouncing Saw Prism (the user's sketch, temple brick) + saw spawners (endless bouncing Giga discs, host-launched and synced), heal fountains rain whenever the camera is near, `[indestructible]` walls (D86-D88; T33, M18). 0.3.14-dev: Flooding Grounds (the user's sketch, 1400×1000: jungle bottom, temple pipes and platforms, a hanging mine with an oil tank) + liquid inflows (a chaotic polymorphine flood), hanging sea mines, polymorph allowed per arena, size cap raised to one fight spot (D89-D92; T34, M19). 0.3.15-dev: Flooding Grounds reworked (narrow pipes, lowered bank, the mine generated like the Mines from a cell map, the game's own Mines back wall painted in at mod start, timber frames in the back wall) + fight time limit 3 min everywhere (D93-D95; T35). 0.3.16-dev: the arena tools use the game's own terrain generation (op wang: a biome's wang tiles laid out with Noita's herringbone algorithm, baked into arenas; wang_samples.py contact sheets to pick a seed) - Flooding Grounds' mine is now real Mines generation (D96; T35). 0.3.17-dev: Flooding Grounds back to the 0.3.15 mine (user preferred it; the 0.3.16 one archived, CR-049) |
+| 2b | Arena world (empty world + lobby + maps) | **implemented, untested** (2026-12-02) | void biome + biome map + 7 wild zones, the full Holy Mountain as waiting room (3 vanilla cells, temple-brick seal + ring, exit shaft blocked; statues, refilling tanks, no damage, wand editing), World setting + peer check; fast readiness near the arrival spot (0.3.1-dev); TESTING.md T15, T19. 0.3.9-dev: the arena world is the only world (D67), runs checked on the ground, old saves refused; host authority + setup checklist + no EW ghost (D68-D70; TESTING.md M9-M13) |
+| 3 | Match controller, scoring, HUD | **implemented, untested** (2026-12-02) | ready-up (the host needn't) + host Start Match, solo matches vs sparring (one per free spawn), straight to the next arena between fights, scoreboard, standings + rematch, test shortcuts (draft now / win round); TESTING.md T16, T18. 0.3.5-dev: round orbs (HUD rows, orb board, orbs over the lobby statues), fades hide teleports, new-match-on-a-map shortcut (T25, T26). 0.3.11-dev: an orb is 4 fight wins and fills in quarters (D77, D78; T31) 0.3.17-dev: at the match end the host chooses Continue (+2 orbs, everything kept) or New game (D100; T36, M20). 0.3.18-dev: the host's fight wins per orb in the waiting room (1-6, orbs in up to 6 pieces); the orb rows only at a fight's start, a Tab scoreboard; HUD overlaps fixed (D109, D110; T37, M22). |
+| 4 | Starting loadout | **implemented, untested** (2026-12-02) | match start: wipe inventory, the preset wands (same random starter for all), empty flask, HP; T16 step 3. 0.3.11-dev: a third wand, the Reservoir; every wand full of mana at each fight start (D79; T31) 0.3.17-dev: every match start is a new game - perks and player upgrades removed first; max HP set only at the match start, fights heal (D97, D100; T36).; **0.3.20:** the fight kit - every fight start a water flask, a starting-list flask and the drafted items (D119; T42) |
+| 5 | Progression framework (rooms, timers, UI kit) | **implemented, untested** (2026-12-02) | shared waiting room; spells → perk → card → test window; frozen while picking; basic real offers (random spells/perks, 7 simple wand cards - on every wand since 0.3.11, D80) until Phases 6-8; T17, T31. 0.3.18-dev: a UI kit in the game's style (`ui/widgets.lua`); the waiting room and the dev panel rebuilt with it (D111; T37); **0.3.20:** the item pick after the upgrade pick, with the swap step (D120; T42); **0.3.21:** the picks run per player, one after another on their own timers; your test window starts when you are done; a chime and a 5-second countdown before it ends; items are the spell draft's last column (D125-D127; T42, T45) |
+| 6 | Spell draft (+ freeze, tiers, loser bonus) | **implemented, untested** (0.3.1-dev; pool editor 0.3.2-dev; Combo column 0.3.3-dev) | 5 categories x 2 (10 spells), pick 2 (+1 for round losers), freeze 1 -> next offer -2, tiers by phase, vanilla weights, inventory-style cards; draft settings in Mod Settings; TESTING.md T17 0.3.17-dev: a player's first draft takes 3 spells; limited-use spells also refill in the waiting room, the game's way (D103, D104; T36). |
+| 7 | Perk pick | **partly implemented** (0.3.17-dev, untested) | the perk pool editor (Perks tab), the host's perk pool travels with the pick, the game's stacking rules, Glass Cannon out by default, EW's shared perks off in PvP, a new game removes perks (D99, D100, D103; T36, M20). 0.3.18-dev: Homing Shots out by default (D108; T37). Open: 7.1 (EW's list of perks that don't work properly); **0.3.20:** three of the mod's own perks - Monstrous Return, Child of the Deep, Mending Sigil - in a Modded perks row with settings windows; Breathless off by default (D122; T43, M23); **0.3.23:** the comeback works (polymorph protection removed at once), polymorphed players move like players and flyers fly (D129), 3 s grace after a comeback (D130; T43, T46); **0.3.24:** a fourth perk, Divine Intervention: a holy bomb where you fall, and its kill brings you back (D131; T47); **0.3.25:** Monstrous Return no longer lost to blows during the swap (D132), the bomb's fuse 2 s, a fifth perk "Duck you!" (D133; T48); **0.3.29:** a sixth, "Acid Reflux" (D136; T51); **0.3.26:** the comeback runs like Try - healed, untouchable body, delayed load from Try's file, retries, on-screen reasons (D134; T49) |
+| 8 | Wand-stat cards | **partly implemented** (0.3.17-dev, untested) | the upgrade pick: 7 wand upgrades (every wand) + 6 player upgrades (HP, speed, levitation, shield), stacking, the Upgrades tab of the pool editor, spread out by default (D98, D99; T36). 0.3.18-dev: shield 0.75 s / 3 s, +0.6 s Duration picks, cooldown picks that shrink by 2/3, a maxed upgrade not offered (D107; T37). Open: the named rarity cards of `card_defs.lua` |
+| 9 | Edit & test window | **changed** (0.3.19-dev, untested) | the test window runs in the progression phase (Phase 5); since 0.3.19 wand editing is not limited to it: every player can edit wands anywhere, at any time (host setting: or only in the waiting room), and closing the inventory sends the wands at once (D113; T39, M8) |
 | 10 | Lobby & settings | not started | |
-| 11 | PvP hardening & balance | not started | |
-| 12 | Content & polish | not started | |
-| 13 | Release (friends → Workshop) | not started | |
+| 11 | PvP hardening & balance | **started** (0.3.17-dev, untested) | the developer side is the host's: guests get a read-only Info view, a trimmed Mod Settings menu and the host's looks; a different lighting shader is on the host's checklist (D105; M21). 0.3.18-dev: Developer tools off for everyone once, guests leave it off (D112; M22); **0.3.20:** the pool editor is the host's (guests: read-only view, D121); the spectator camera claims the free camera every frame (D114); **0.3.23:** 3 s grace with a shield bubble after FIGHT! (D130; T46); **0.3.27/0.3.28:** the shield on Q by default, every player's own key, right click throws again (D135; T50); **0.3.30:** only the block takes shots over - the game's own shields keep a bounced shot's shooter (D137; T52) |
+| 12 | Content & polish | **started** (0.3.18-dev, untested) | arena music: songs in `music/` built into an FMOD bank (`tools/audio/build_music.py`, FMOD Studio 2.01.05), the host's song each fight for everyone, each player's volume (D106; T38, M22); **0.3.20:** water pools in 15 arenas (overlay, D123; T44); HUD and panels clear of the open inventory, the dev panel under the shield tile, a foldable waiting room panel (D115-D117; T40) |
+| 13 | Release (friends → Workshop) | friend test package **done** (2026-12-03) | `package_mod.ps1`: mod + `README_FIRST.txt`, build-stamped (D61); `-NoMusic` leaves the arena music out (0.3.18); Workshop not started |
+| 14 | Tailored Entangled Worlds fork | **planned** (user, 2026-12-04) | fork EW (credited in any release) so an arena re-stamped over a used spot stays fresh; maybe more tailoring later. Until then: a fresh spot every fight (D71; its 140-spot list loops - the user keeps it capped for now, remind them: CHANGE_REQUESTS.md *Parked*). D81 |
 
 ### 0.2 Working rules
 
@@ -127,6 +129,7 @@ It broadcasts each decision as a message (`protocol.lua`).
 | `files/scripts/net/{ew_adapter,net_local,protocol}.lua` | transport and message kinds; ONLY place for EW internals | 1 |
 | `files/scripts/player/{player_util,death,loadout}.lua` | local player control, elimination, starting wands | 1, 4 |
 | `files/scripts/arena/{arena_registry,arena_loader,death_zone}.lua` | arena data, stamping, out-of-bounds and sudden death | 2 |
+| `files/scripts/match/{fight_controller,fight_client}.lua` | ONE fight: host side (arena, spawns, alive, sparring, winner, auto-next) + client side (stamp, countdown pin, zone, spectate) | 1–2 (built) |
 | `files/scripts/match/{match_controller,scoring}.lua` | host state machine, scoring | 3 |
 | `files/scripts/phases/{progression,edit_window}.lua` | progression orchestration, edit window | 5, 9 |
 | `files/scripts/draft/{spell_pool,spell_draft}.lua` | spell catalog, offers, picks, freeze | 6 |
@@ -134,7 +137,9 @@ It broadcasts each decision as a message (`protocol.lua`).
 | `files/scripts/cards/{card_registry,card_defs}.lua` | wand-stat cards | 8 |
 | `files/scripts/lobby/lobby.lua` | lobby UI, presets, settings broadcast | 10 |
 | `files/scripts/ui/gui.lua` | shared GUI widgets | 5+ |
-| `files/scripts/dev/arena_preview.lua` | dev panel (arena preview; later: kill-me, give-test-wand, start-test-fight) | 0+ |
+| `files/scripts/dev/{dev_panel,dev_tools,arena_preview}.lua` | dev panel tabs (Fight / Arenas / Player / Info), training dummy, sparring, spike helpers | 0–2 (built) |
+| `files/scripts/player/damage_hook.lua`, `files/scripts/ui/hud.lua` | damage multiplier + last attacker (LuaComponent); fight HUD + kill feed | 1–2 (built) |
+| `settings.lua` (Mod Settings) | **tuning UI**: wands, spells, health, fight rules, sparring, lighting | 0–2 (built) |
 | `files/data/{spell,perk}_catalog.lua` | **generated** by `tools/data/build_catalogs.py` | — |
 | `files/arenas/<id>/…`, `files/arenas/index.lua` | **generated** by `tools/arena/*` | — |
 | `files/materials/materials.xml` | unbreakable arena wall materials | — |
@@ -221,7 +226,7 @@ record the outcome in `DECISIONS.md`.
   - If this fails, the fallback is EW *local health* mode without `pvp`. We then handle hostility (herds) and
     death ourselves (S5).
 - **S3 World strategy** (the biggest decision). Test three variants.
-  - **(a) Normal EW world:** stamp `twin_spires` at the same far-away coordinates on both clients (e.g. a fixed
+  - **(a) Normal EW world:** stamp `mossy_grotto` at the same far-away coordinates on both clients (e.g. a fixed
     point high in the sky, or `x = ±BiomeMapGetSize()*512*k` parallel-world offsets). Dig on A: does B see it?
   - **(b) Re-stamp:** after digging, both clients re-stamp with `load_even_if_duplicate=true`. Is the terrain
     identical again on both?
@@ -289,7 +294,7 @@ spectator mode:
 
 - *Kill me* (inflict lethal damage);
 - *Heal*;
-- *Start test fight (host)*: stamp `proving_grounds`, assign slots, teleport everyone, 3-s countdown, fight until
+- *Start test fight (host)*: stamp an arena, assign slots, teleport everyone, 3-s countdown, fight until
   ≤1 alive, print the winner.
 
 **1.5 Training dummy** `files/entities/nk_dummy.xml`:
@@ -345,6 +350,36 @@ spectator mode:
 - anyone who escapes the rect dies to the zone;
 - sudden death ends a stalled fight within ~150 s;
 - peers agree on the arena and spawns (log both).
+
+### Phase 2b — Arena world (the user's target for S3; decided 2026-12-02, D29)
+
+**Goal:** a run with the mod's world option on is a **single empty world** that contains only the between-game
+lobby (at the player start) and the fighting maps, with our own backgrounds. No vanilla biomes, enemies, temples
+or loot. (Switching whole worlds per map with `BiomeMapLoad_KeepPlayer` is possible but reloads every chunk on every
+client mid-session; too risky with EW world sync, so one world holds everything.)
+
+**Tasks**
+
+- **2b.1 Void biome.** Our own `nk_void` biome XML (all air, sky background, a biome script with no spawns),
+  registered by appending to `data/biome/_biomes_all.xml` (`ModTextFileSetContent` in init). Vanilla `_EMPTY_` is
+  noise terrain and `the_sky` spawns end-game content, so neither is a clean void.
+- **2b.2 Biome map.** Mod Setting *World*: Normal / Arena world (new game + restart). Arena world adds magic numbers
+  `BIOME_MAP` → `files/world/biome_map.lua` (`BiomeMapSetSize`, `BiomeMapSetPixel` with the void colour everywhere)
+  and the player start position → the lobby.
+- **2b.3 Lobby.** A pixel scene (materials + visual + background) registered in the world's pixel-scene list
+  (`data/biome/_pixel_scenes.xml` append) so it exists before the player spawns; later the Phase 10 lobby UI lives
+  there.
+- **2b.4 Map placement.** Designed arenas keep the slot/rotation logic, now in empty space (no sky-slot height
+  needed). Optional **wild zones**: small rectangles of real biomes (`BiomeMapSetPixel` with vanilla biome colours,
+  e.g. 3×2 cells of Mines, Jungle, Snowy Depths) embedded in the void near the lobby; `world_sites.py` reads the
+  same zone table, so wild arenas get close-by sites that load fast.
+- **2b.5 Multiplayer.** Spike: does EW connect, spawn everyone in the lobby and sync terrain with a custom biome
+  map? The world option must match for all players (send it in `hello`, refuse to start fights on mismatch).
+- **2b.6 Fallback.** ~~With *World = Normal* everything keeps working as now~~ - dropped 2026-12-03 (D67): the
+  arena world is the only world; a game that isn't it is refused.
+
+**Acceptance:** new game with *Arena world*: player spawns in the lobby; no vanilla terrain or enemies in sight;
+fights on designed and wild-zone arenas work solo and with 2 EW players.
 
 ### Phase 3 — Match controller, scoring and HUD
 
@@ -470,8 +505,9 @@ opponent where relevant (S6).
   - `offer()` uses rarity weights, no duplicates, and the `requires` filter against the player's wands;
   - `apply(card, wand)` maps stats to fields (see the `card_defs.lua` header), clamps min/max, then calls
     `force_update_inventory()`.
-- **8.2** UI: 5 cards → pick 1 → choose Wand 1 or 2, with a live before → after preview of the numbers.
-- **8.3** Broadcast `picked {kind="card", ids={card}, wand=n}` for the summary.
+- **8.2** UI: 5 cards → pick 1; it applies to every wand the player carries (D80), with a live before → after
+  preview of the numbers per wand.
+- **8.3** Broadcast `picked {kind="card", ids={card}}` for the summary.
 
 **Acceptance:** each card's effect is visible in the vanilla wand tooltip on the owner's and the opponent's
 client (S4 rules); rarity frequencies look right over 200 simulated offers.
@@ -487,7 +523,7 @@ client (S4 rules); rarity frequencies look right over 200 simulated offers.
   teleport to the fight.
 
 **Acceptance:** players can rearrange spells between wands, test-fire safely without hurting each other, and
-can't edit wands during fights.
+can't edit wands during fights. *(Superseded 2026-12-06, D113: wand editing is allowed everywhere, at any time.)*
 
 ### Phase 10 — Lobby and settings
 
@@ -545,7 +581,65 @@ versions block the start with a clear message.
   - a 16:9 `workshop_preview_image.png`;
   - upload with `noita_dev.exe -workshop_upload` (user-run; it needs their Steam account), and keep
     `workshop_id.txt`;
-  - `CREDITS.md` with EW attribution if any EW code was adapted.
+  - `CREDITS.md` with EW attribution if any EW code was adapted or the EW fork is used (Phase 14).
+
+### Phase 14 — A tailored Entangled Worlds fork (planned)
+
+**Planned by the user (2026-12-04, D81); not started.** The user plans to fork Entangled Worlds' code and change it
+so that an arena stamped fresh over a used spot stays fresh. EW may also be tailored further to this mod later.
+
+**Why.** EW's world sync keeps the host's stored copy of every 128-px chunk as the truth, and writes that copy over a
+game whenever the game takes charge of the chunk or starts following it. Only the game in charge of a chunk can change
+the stored copy, and no message a mod can send resets a region. (Traced in EW's source:
+`research_notes/Noita Kilpakentta PvP arena mod/noita_custom_maps_arenas.md`, end of §6.) So a re-stamped arena gets
+the previous fight's wreckage painted back over it, as players load its chunks (CR-041). Until the fork exists, every
+fight goes to a spot nobody has fought in yet (D71). That is a workaround, not a fix.
+
+**Rules for the fork**
+- **Credit EW** in anything released: its name, its authors (IntQuant and the EW contributors), a link to the original
+  repository and its license. Keep EW's license files and copyright notices in the fork, say that it is a modified
+  version, and list it in our `CREDITS.md`. Our notes say EW is MIT/Apache-2.0: check the exact terms in the repository
+  when forking, including the bundled parts (NoitaPatcher, `ewext`, third-party crates).
+- **Ask the user first** before creating the fork on GitHub, pushing, publishing a build, or installing a fork build
+  into the Noita install (CLAUDE.md).
+- **Keep it small:** base it on the EW release the players use, keep the changes few and clearly marked, and offer the
+  generic ones upstream as pull requests (a region reset is useful to other mods too), so EW updates can still be
+  merged in.
+- **Everyone in a lobby runs the same fork build** (the app, the `quant.ew` mod and its DLLs). The friend package
+  (`package_mod.ps1`, D61) has to ship it or point to it, and the setup checklist (D70) reports a player on another
+  build.
+- **The mod still talks to EW only through `ew_adapter.lua`.** It detects the fork's features there and falls back to
+  fresh spots (D71) on official EW.
+
+**Tasks (first goal: a re-stamp that sticks)**
+
+- **14.1** Fork, build and run it: the proxy (`noita_proxy/`, Rust) and the in-game mod (`quant.ew` with `ewext`), with
+  a version name that tells the fork apart (e.g. `1.6.8-nk.1`).
+- **14.2** A region reset in the proxy, roughly:
+  - the host's game sends "forget x1 y1 x2 y2";
+  - the host drops its stored copy and the authority entries for those chunks;
+  - it tells every peer to drop its cached copy and chunk state for them;
+  - so the next game to load such a chunk is granted it with no stored copy, and its fresh stamp becomes the truth.
+
+  Stale messages still in flight (a late `UpdateStorage` or `RelinquishAuthority` carrying the old wreck) must be
+  ignored, e.g. with a per-region counter like EW's `world_num`.
+- **14.3** Mod side: `ew_adapter.reset_region(rect)`. At a fight start the host resets the arena's rectangle (border
+  included), waits until every peer has confirmed, and only then sends the fight start; everyone stamps. Placement can
+  then go back to a fixed set of spots, with D71 as the fallback.
+- **14.4** Test: the same spot for 10+ fights with digging and explosions; XL arenas, where players load new chunks
+  mid-fight; a player joining mid-fight. Expect: never the old terrain.
+
+**Possible tailoring later (ideas, none decided):** the EW behaviour this mod works around today.
+- The game mode, friendly fire and the other lobby options are read only when Noita starts (D70's checklist). A
+  Kilpakenttä preset in the EW app could set them all.
+- EW's own PvP flow, which `ew_adapter.lua` takes over.
+- EW's death handling (the ghost, "notplayer"), which the lethal guard keeps away (D68, D73).
+- Homing at players (`home_on_players`, D76) and the player tether (must be range 0, D70).
+- Terrain-sync priority or bandwidth for arena areas.
+
+**Acceptance (first goal):** with the fork, an arena re-stamped over a used spot shows fresh terrain on every
+player's screen, from the countdown to the end and in every part of the arena (TESTING.md M14 with placement
+*Re-stamp one spot*).
 
 ---
 
@@ -580,7 +674,7 @@ Send back: [noita_kilpakentta] console lines (or logger.txt), screenshot of <x>,
 |---|---|---|---|---|
 | R1 | EW internals change (PvP takeover, `ctx` fields) | mode breaks after an EW update | all access in `ew_adapter.lua`; spikes rerun on update; propose an upstream "round controller" capability (`ctx.cap`) PR to EW | 0, 11 |
 | R2 | Players can't damage each other / herds | no PvP | S1; fallback: set herds ourselves (`GenomeDataComponent.herd_id`) on remote avatars | 0, 1 |
-| R3 | Terrain desync on custom arenas | unfair fights | S3; explicit air in PNGs; fresh copy per fight; avoid box2d | 0, 2 |
+| R3 | Terrain desync on custom arenas | unfair fights | S3; explicit air in PNGs; a fresh spot every fight (D71: EW's stored chunk copies overwrite re-stamps); the EW fork's region reset (Phase 14); avoid box2d | 0, 2, 14 |
 | R4 | Spell/perk effects not replicated | ghost hits / misses | the replication rule (§1.2); S4/S6 | 0, 6–8 |
 | R5 | Real player death → Game Over | session over | S5; `wait_for_kill_flag_on_death`; never kill the player entity | 0, 1 |
 | R6 | Matches too long / fights too slow (vanilla damage) | boredom | timers, sudden death, Quick preset, HP knob | 11 |
@@ -589,6 +683,7 @@ Send back: [noita_kilpakentta] console lines (or logger.txt), screenshot of <x>,
 | R9 | Host leaves | match lost | detect, show a message; nothing else is possible with EW | 11 |
 | R10 | Game update changes data | catalogs stale | `check_env` compares the version hash; re-extract + rebuild | any |
 | R11 | Naming/trademark and Modding Agreement | takedown / legal | original public name; free, non-commercial; no game assets redistributed | 13 |
+| R12 | The EW fork drifts from upstream EW, or players run different EW builds | can't take EW updates / sync breaks | small fork based on an EW release, changes marked, generic parts offered upstream; the setup checklist compares builds; fresh spots (D71) on official EW | 14 |
 
 ---
 

@@ -9,8 +9,22 @@ vendor/
 # Build output and regenerable previews
 dist/
 arenas_src/previews/
+arenas_src/archive/previews/
 
 # OS / editor noise
 Thumbs.db
 .DS_Store
 *.swp
+
+# Arena music (0.3.18): the songs you add, the FMOD project made from them and the bank built into the mod stay local
+music/*
+!music/README.txt
+!music/song_settings.txt
+build/
+mods/noita_kilpakentta/files/audio/
+
+# Local only, never committed (user 2026-12-07: no temporary or archived files in commits)
+debugging/
+arenas_src/archive/
+arenas_src/samples/
+FORME.txt

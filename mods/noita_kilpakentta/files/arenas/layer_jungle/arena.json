@@ -1,0 +1,188 @@
+{
+  "id": "layer_jungle",
+  "name": "Underground Jungle",
+  "author": "Claude",
+  "description": "Maanalainen viidakko: overgrown caves full of lush soil, thick grass and bushes, mossy walls, curtains of roots and vines, and still water pools. Oil barrels and explosive boxes hide in the undergrowth - everything here burns.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      74,
+      388
+    ],
+    [
+      338,
+      164
+    ],
+    [
+      773,
+      388
+    ],
+    [
+      509,
+      164
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "jungle",
+    "water",
+    "explosive"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_jungle.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Underground Jungle (rainforest): lush soil, water, dense plants; oil barrels and explosive boxes from its spawn lists.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 351,
+      "y": 113
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 291,
+      "y": 37
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 113,
+      "y": 153
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 371,
+      "y": 401
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 391,
+      "y": 112
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 229,
+      "y": 400
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 496,
+      "y": 113
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 556,
+      "y": 37
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 734,
+      "y": 153
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 476,
+      "y": 401
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 456,
+      "y": 112
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 618,
+      "y": 400
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_rainforest.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 212,
+      "y": 179
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 635,
+      "y": 179
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 239,
+      "y": 346
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 608,
+      "y": 346
+    }
+  ],
+  "build_stats": {
+    "flood#9": {
+      "pixels": 2507
+    },
+    "flood#10": {
+      "pixels": 1672
+    },
+    "naturalize#11": {
+      "top": 14200,
+      "moss": 1073,
+      "roots": 2484,
+      "plants": 264,
+      "patch": 27633
+    }
+  },
+  "lights": [
+    [
+      70,
+      334
+    ],
+    [
+      346,
+      130
+    ],
+    [
+      778,
+      334
+    ],
+    [
+      514,
+      130
+    ],
+    [
+      706,
+      130
+    ],
+    [
+      130,
+      70
+    ],
+    [
+      310,
+      334
+    ],
+    [
+      502,
+      418
+    ],
+    [
+      610,
+      286
+    ]
+  ]
+}

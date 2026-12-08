@@ -1,0 +1,12 @@
+<Entity name="sea mine" tags="hittable,teleportable_NOT,prop,prop_physics,mortal">
+  <!-- 0.3.14 (CR-046, Flooding Grounds): the game's own hanging sea mine (Merimiina on its chain, as in the Mines),
+       inherited by reference - nothing copied. One change: a sturdier chain (the game's script reads
+       chain_strength_multiplier, as its suspended electricity trap does), because here the mines are also stepping
+       stones that players stand on. Placed and removed by scripts/arena/seamines.lua: every game hangs its own copy;
+       a blast in any game sets off that mine in every game. -->
+  <Base file="data/entities/props/suspended_seamine.xml" />
+  <VariableStorageComponent
+    name="chain_strength_multiplier"
+    value_float="3" >
+  </VariableStorageComponent>
+</Entity>

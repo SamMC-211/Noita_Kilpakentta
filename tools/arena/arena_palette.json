@@ -7,44 +7,443 @@
     "materials = A1F18C); never put either member of such a pair in this palette (palette.py fails if you do)."
   ],
   "markers": {
-    "spawn": { "rgb": "FF00FF", "desc": "Player spawn point (1 pixel; the player's feet stand here). Converted to air + metadata by the importer." }
+    "spawn": {
+      "rgb": "FF00FF",
+      "desc": "Player spawn point (1 pixel; the player's feet stand here). Converted to air + metadata by the importer."
+    }
   },
   "reserved": {
     "000000": "keep whatever terrain is already there (never use inside arenas - paint air instead)",
     "FFFFFF": "fill with the current biome's material (never use inside arenas)"
   },
   "groups": [
-    { "group": "Special", "materials": [
-      { "name": "air", "role": "air", "note": "explicit empty space - paint ALL empty space with this" } ] },
-    { "group": "Unbreakable (mod)", "materials": [
-      { "name": "nk_arena_wall", "role": "wall", "note": "border/roof/floor ring; durability 120000 (mod material)" },
-      { "name": "nk_arena_wall_dark", "role": "wall", "note": "unbreakable, dark rock look (mod material)" } ] },
-    { "group": "Solid terrain (diggable)", "materials": [
-      { "name": "rock_static", "role": "solid" }, { "name": "rock_hard", "role": "solid" },
-      { "name": "rock_hard_border", "role": "solid", "note": "durability 12 - very hard but still breakable" },
-      { "name": "templebrick_static", "role": "solid", "note": "durability 14 - strongest vanilla" },
-      { "name": "templebrick_noedge_static", "role": "solid" }, { "name": "templerock_static", "role": "solid" },
-      { "name": "wizardstone", "role": "solid" }, { "name": "steel_static", "role": "solid" },
-      { "name": "steel_static_unmeltable", "role": "solid" }, { "name": "concrete_static", "role": "solid" },
-      { "name": "glass_static", "role": "solid", "note": "see-through cover" }, { "name": "wood_static", "role": "solid", "note": "burns" },
-      { "name": "sand_static", "role": "solid" }, { "name": "coal_static", "role": "solid", "note": "burns" },
-      { "name": "ice_static", "role": "solid", "note": "melts" }, { "name": "snow_static", "role": "solid" },
-      { "name": "lavarock_static", "role": "solid" }, { "name": "gold_static", "role": "solid" } ] },
-    { "group": "Powders", "materials": [
-      { "name": "sand", "role": "powder" }, { "name": "soil", "role": "powder" }, { "name": "gunpowder", "role": "powder", "note": "explodes when lit" },
-      { "name": "gunpowder_explosive", "role": "powder", "note": "very explosive" }, { "name": "coal", "role": "powder" },
-      { "name": "snow", "role": "powder" } ] },
-    { "group": "Liquids", "materials": [
-      { "name": "water", "role": "liquid", "note": "puts out fire; keep pools small" }, { "name": "water_static", "role": "liquid", "note": "non-flowing water (cheap)" },
-      { "name": "lava", "role": "liquid", "note": "deadly; burns" }, { "name": "oil", "role": "liquid", "note": "flammable" },
-      { "name": "acid", "role": "liquid", "note": "melts diggable terrain" }, { "name": "blood", "role": "liquid" },
-      { "name": "poison", "role": "liquid" }, { "name": "radioactive_liquid", "role": "liquid", "note": "toxic sludge" },
-      { "name": "alcohol", "role": "liquid" }, { "name": "swamp", "role": "liquid" } ] },
-    { "group": "Gases & fire", "materials": [
-      { "name": "fire", "role": "gas" }, { "name": "steam", "role": "gas" }, { "name": "smoke", "role": "gas" },
-      { "name": "acid_gas", "role": "gas", "note": "flammable gas" } ] },
-    { "group": "Physics bodies (avoid: not synced by Entangled Worlds)", "materials": [
-      { "name": "wood", "role": "box2d" }, { "name": "rock_box2d", "role": "box2d" }, { "name": "brick", "role": "box2d" },
-      { "name": "glass", "role": "box2d" }, { "name": "tnt_static", "role": "box2d", "note": "explosive crate" } ] }
+    {
+      "group": "Special",
+      "materials": [
+        {
+          "name": "air",
+          "role": "air",
+          "note": "explicit empty space - paint ALL empty space with this"
+        }
+      ]
+    },
+    {
+      "group": "Unbreakable (mod)",
+      "materials": [
+        {
+          "name": "nk_arena_wall",
+          "role": "wall",
+          "note": "border/roof/floor ring; durability 120000 (mod material)"
+        },
+        {
+          "name": "nk_arena_wall_dark",
+          "role": "wall",
+          "note": "unbreakable, dark rock look (mod material)"
+        },
+        {
+          "name": "nk_temple_wall",
+          "role": "wall",
+          "note": "unbreakable Holy Mountain brick (waiting room; mod material)"
+        }
+      ]
+    },
+    {
+      "group": "Hazard orbs (mod)",
+      "materials": [
+        {
+          "name": "nk_orb_glass",
+          "role": "solid",
+          "note": "brittle tank glass of the hazard orbs (op 'orb'): any shot that touches terrain cracks it and the mod shatters the whole shell; acid can't corrode it, lava can't melt it (mod material)"
+        }
+      ]
+    },
+    {
+      "group": "Solid terrain (diggable)",
+      "materials": [
+        {
+          "name": "rock_static",
+          "role": "solid"
+        },
+        {
+          "name": "rock_hard",
+          "role": "solid"
+        },
+        {
+          "name": "rock_hard_border",
+          "role": "solid",
+          "note": "durability 12 - very hard but still breakable"
+        },
+        {
+          "name": "templebrick_static",
+          "role": "solid",
+          "note": "durability 14 - strongest vanilla"
+        },
+        {
+          "name": "templebrick_noedge_static",
+          "role": "solid"
+        },
+        {
+          "name": "templerock_static",
+          "role": "solid"
+        },
+        {
+          "name": "wizardstone",
+          "role": "solid"
+        },
+        {
+          "name": "steel_static",
+          "role": "solid"
+        },
+        {
+          "name": "steel_static_unmeltable",
+          "role": "solid"
+        },
+        {
+          "name": "concrete_static",
+          "role": "solid"
+        },
+        {
+          "name": "glass_static",
+          "role": "solid",
+          "note": "see-through cover"
+        },
+        {
+          "name": "wood_static",
+          "role": "solid",
+          "note": "burns"
+        },
+        {
+          "name": "sand_static",
+          "role": "solid"
+        },
+        {
+          "name": "coal_static",
+          "role": "solid",
+          "note": "burns"
+        },
+        {
+          "name": "ice_static",
+          "role": "solid",
+          "note": "melts"
+        },
+        {
+          "name": "snow_static",
+          "role": "solid"
+        },
+        {
+          "name": "lavarock_static",
+          "role": "solid"
+        },
+        {
+          "name": "gold_static",
+          "role": "solid"
+        },
+        {
+          "name": "rock_static_wet",
+          "role": "solid",
+          "note": "darker rock (tone patches)"
+        },
+        {
+          "name": "snowrock_static",
+          "role": "solid",
+          "note": "snowy rock"
+        },
+        {
+          "name": "templebrick_moss_static",
+          "role": "solid",
+          "note": "mossy temple brick (ruins)"
+        },
+        {
+          "name": "templebrick_static_broken",
+          "role": "solid",
+          "note": "cracked temple brick (ruins)"
+        },
+        {
+          "name": "bluefungi_static",
+          "role": "solid",
+          "note": "blue fungal rock; burns"
+        },
+        {
+          "name": "steelmoss_static",
+          "role": "solid",
+          "note": "mossy rusted steel (Vault)"
+        },
+        {
+          "name": "steel_rusted_no_holes",
+          "role": "solid",
+          "note": "rusted steel panels (Vault)"
+        },
+        {
+          "name": "steel_grey_static",
+          "role": "solid",
+          "note": "grey steel (Power Plant)"
+        },
+        {
+          "name": "rock_vault",
+          "role": "solid",
+          "note": "vault rock"
+        },
+        {
+          "name": "templebrick_thick_static",
+          "role": "solid",
+          "note": "thick temple brick (Temple of the Art)"
+        },
+        {
+          "name": "templebrickdark_static",
+          "role": "solid",
+          "note": "dark temple brick"
+        },
+        {
+          "name": "rock_static_grey",
+          "role": "solid",
+          "note": "grey rock (Coal Pits)"
+        },
+        {
+          "name": "rock_static_fungal",
+          "role": "solid",
+          "note": "fungal rock (Overgrown Cavern)"
+        },
+        {
+          "name": "skullrock",
+          "role": "solid",
+          "note": "skull rock (Hell)"
+        },
+        {
+          "name": "the_end",
+          "role": "solid",
+          "note": "hell rock (The Work)"
+        },
+        {
+          "name": "endslime",
+          "role": "solid",
+          "note": "static end slime (Hell)"
+        },
+        {
+          "name": "wood_static_vertical",
+          "role": "solid",
+          "note": "vertical wooden beam; burns"
+        },
+        {
+          "name": "sand_static_rainforest",
+          "role": "solid",
+          "note": "jungle earth (Underground Jungle)"
+        },
+        {
+          "name": "sand_static_rainforest_dark",
+          "role": "solid",
+          "note": "dark jungle earth"
+        }
+      ]
+    },
+    {
+      "group": "Natural dressing (plants, used by the 'naturalize' op)",
+      "materials": [
+        {
+          "name": "grass",
+          "role": "solid",
+          "note": "grass blades on top surfaces; burns; falls if undermined"
+        },
+        {
+          "name": "moss",
+          "role": "solid",
+          "note": "moss on walls/ceilings (sticks to ceilings); burns"
+        },
+        {
+          "name": "root",
+          "role": "solid",
+          "note": "static hanging roots; burns"
+        },
+        {
+          "name": "plant_material",
+          "role": "solid",
+          "note": "bushes/leaves; burns"
+        },
+        {
+          "name": "ceiling_plant_material",
+          "role": "solid",
+          "note": "the game grows hanging plants on it; burns"
+        },
+        {
+          "name": "fungi",
+          "role": "solid",
+          "note": "glowing fungus; burns"
+        },
+        {
+          "name": "soil_lush",
+          "role": "powder",
+          "note": "dark jungle soil (powder)"
+        },
+        {
+          "name": "plant_material_red",
+          "role": "solid",
+          "note": "red plants (Coal Pits, Hell); burns"
+        },
+        {
+          "name": "grass_dark",
+          "role": "solid",
+          "note": "dark grass (dark jungle); burns"
+        }
+      ]
+    },
+    {
+      "group": "Powders",
+      "materials": [
+        {
+          "name": "sand",
+          "role": "powder"
+        },
+        {
+          "name": "soil",
+          "role": "powder"
+        },
+        {
+          "name": "gunpowder",
+          "role": "powder",
+          "note": "explodes when lit"
+        },
+        {
+          "name": "gunpowder_explosive",
+          "role": "powder",
+          "note": "very explosive"
+        },
+        {
+          "name": "coal",
+          "role": "powder"
+        },
+        {
+          "name": "snow",
+          "role": "powder"
+        },
+        {
+          "name": "gunpowder_tnt",
+          "role": "powder",
+          "note": "TNT powder (Coal Pits, Hiisi Base) - explodes violently"
+        },
+        {
+          "name": "sand_blue",
+          "role": "powder",
+          "note": "blue sand (Overgrown Cavern)"
+        },
+        {
+          "name": "soil_dead",
+          "role": "powder",
+          "note": "dead soil (Jungle)"
+        },
+        {
+          "name": "mud",
+          "role": "powder",
+          "note": "mud"
+        },
+        {
+          "name": "fungisoil",
+          "role": "powder",
+          "note": "fungal soil (Fungal Caverns)"
+        }
+      ]
+    },
+    {
+      "group": "Liquids",
+      "materials": [
+        {
+          "name": "water",
+          "role": "liquid",
+          "note": "puts out fire; keep pools small"
+        },
+        {
+          "name": "water_static",
+          "role": "liquid",
+          "note": "non-flowing water (cheap)"
+        },
+        {
+          "name": "lava",
+          "role": "liquid",
+          "note": "deadly; burns"
+        },
+        {
+          "name": "oil",
+          "role": "liquid",
+          "note": "flammable"
+        },
+        {
+          "name": "acid",
+          "role": "liquid",
+          "note": "melts diggable terrain"
+        },
+        {
+          "name": "blood",
+          "role": "liquid"
+        },
+        {
+          "name": "poison",
+          "role": "liquid"
+        },
+        {
+          "name": "radioactive_liquid",
+          "role": "liquid",
+          "note": "toxic sludge"
+        },
+        {
+          "name": "alcohol",
+          "role": "liquid"
+        },
+        {
+          "name": "swamp",
+          "role": "liquid"
+        }
+      ]
+    },
+    {
+      "group": "Gases & fire",
+      "materials": [
+        {
+          "name": "fire",
+          "role": "gas"
+        },
+        {
+          "name": "steam",
+          "role": "gas"
+        },
+        {
+          "name": "smoke",
+          "role": "gas"
+        },
+        {
+          "name": "acid_gas",
+          "role": "gas",
+          "note": "flammable gas"
+        },
+        {
+          "name": "acid_gas_static",
+          "role": "gas",
+          "note": "static acid gas cloud (Fungal Caverns): corrodes, flammable"
+        }
+      ]
+    },
+    {
+      "group": "Physics bodies (avoid: not synced by Entangled Worlds)",
+      "materials": [
+        {
+          "name": "wood",
+          "role": "box2d"
+        },
+        {
+          "name": "rock_box2d",
+          "role": "box2d"
+        },
+        {
+          "name": "brick",
+          "role": "box2d"
+        },
+        {
+          "name": "glass",
+          "role": "box2d"
+        },
+        {
+          "name": "tnt_static",
+          "role": "box2d",
+          "note": "explosive crate"
+        }
+      ]
+    }
   ]
 }

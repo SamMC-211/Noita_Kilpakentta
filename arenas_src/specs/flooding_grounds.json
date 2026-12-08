@@ -1,0 +1,3244 @@
+{
+  "id": "flooding_grounds",
+  "name": "Flooding Grounds",
+  "author": "user sketch, built by Claude",
+  "description": "A jungle floor under ornate temple pipes and a mine hanging from the ceiling. Ten seconds in, chaotic polymorphine gushes from the pipes and floods the bottom. Burn the tank's wooden columns and the mine's oil pours down; the hanging sea mines are the way up - and a bomb.",
+  "size": [
+    1400,
+    1000
+  ],
+  "seed": 4601,
+  "symmetry": "mirror_x",
+  "border": {
+    "material": "nk_arena_wall",
+    "thickness": 8
+  },
+  "fill": "air",
+  "backdrop": "data/weather_gfx/background_rainforest.png",
+  "background": {
+    "style": "slate",
+    "seed": 4621,
+    "region": "cells",
+    "region_erode": 4,
+    "game_texture": "data/weather_gfx/background_coalmine.png",
+    "frames": {
+      "region": [
+        170,
+        0,
+        530,
+        420
+      ],
+      "spacing": [
+        44,
+        96
+      ],
+      "width": [
+        30,
+        42
+      ],
+      "min_h": 34,
+      "max_h": 66,
+      "seed": 4622
+    }
+  },
+  "edge_textures": true,
+  "polymorph": true,
+  "ops": [
+    {
+      "op": "cells",
+      "x": 0,
+      "y": 0,
+      "cell": 10,
+      "rows": [
+        "                  ########################################################################################################                  ",
+        "                   ######################################################################################################                   ",
+        "                    #############..######################...####################...######################..#############                    ",
+        "                    ##########.......##################.........############.........##################.......##########                    ",
+        "                    ##########.......#################..........############..........#################.......##########                    ",
+        "                     ##########.....####################..#.##..############..##.#..####################.....##########                     ",
+        "                     ############..###########################..############..###########################..############                     ",
+        "                     ############..###########################................###########################..############                     ",
+        "                     ############..############################..............############################..############                     ",
+        "                      ##########....#.#############....########..............########....#############.#....##########                      ",
+        "                          #####........############....####......................####....############........#####                          ",
+        "                          ..###........######....#####................................#####....######........###..                          ",
+        "                          .............######..................................................######.............                          ",
+        "                          ..........................................#..#..........................................                          ",
+        "                          #............................#####...##############...#####............................#                          ",
+        "                          ##########.........##..###########...##############...###########..##.........##########                          ",
+        "                          #####################..###########...##############...###########..#####################                          ",
+        "                          #####################..###########...##############...###########..#####################                          ",
+        "                          #####################..###########...##############...###########..#####################                          ",
+        "                                           ####..###########...##############...###########..####                                           ",
+        "                                           ####..########.##...##############...##.########..####                                           ",
+        "                                           ..##..##...##.......##############.......##...##..##..                                           ",
+        "                                           ....#...............##############...............#....                                           ",
+        "                                           ....................##############....................                                           ",
+        "                                           #....#..###...###...##############...###...###..#....#                                           ",
+        "                                           ####.######..####...##############...####..######.####                                           ",
+        "                                           ###########..####...##############...####..###########                                           ",
+        "                                                   ......###....................###......                                                   ",
+        "                                                   ......###....................###......                                                   ",
+        "                                                   ......###....................###......                                                   ",
+        "                                                   ################      ################                                                   ",
+        "                                                    ###############      ###############                                                    ",
+        "                                                      #############      #############                                                      ",
+        "                                                        ###########      ###########                                                        ",
+        "                                                          #########      #########                                                          ",
+        "                                                            #######      #######                                                            ",
+        "                                                             ######      ######                                                             ",
+        "                                                               ####      ####                                                               ",
+        "                                                                ###      ###                                                                ",
+        "                                                                 ##      ##                                                                 ",
+        "                                                                                                                                            ",
+        "                                                                                                                                            "
+      ],
+      "material": "rock_static",
+      "blur": 4.2,
+      "lump": 92,
+      "lump_scale": 15,
+      "grain": 30,
+      "seed": 4642,
+      "_why": "the mine, generated like the game's Mines: a coarse map of 10 px cells made organic (blurred, lumpy edges)"
+    },
+    {
+      "op": "clear",
+      "shape": "rect",
+      "x": 600,
+      "y": 125,
+      "w": 27,
+      "h": 172,
+      "_why": "the shaft beside the tank: straight, timbered (the tank's oil runs down it)"
+    },
+    {
+      "op": "rect",
+      "x": 627,
+      "y": 136,
+      "w": 73,
+      "h": 18,
+      "material": "templebrick_static",
+      "_why": "tank roof: temple brick"
+    },
+    {
+      "op": "rect",
+      "x": 627,
+      "y": 242,
+      "w": 73,
+      "h": 31,
+      "material": "templebrick_static",
+      "_why": "tank floor: temple brick"
+    },
+    {
+      "op": "rect",
+      "x": 627,
+      "y": 139,
+      "w": 73,
+      "h": 3,
+      "material": "templebrick_thick_static",
+      "_why": "tank roof trim"
+    },
+    {
+      "op": "rect",
+      "x": 627,
+      "y": 266,
+      "w": 73,
+      "h": 3,
+      "material": "templebrick_thick_static",
+      "_why": "tank floor trim"
+    },
+    {
+      "op": "rect",
+      "x": 627,
+      "y": 154,
+      "w": 16,
+      "h": 88,
+      "material": "wood_static_vertical",
+      "_why": "wooden column: burn it (or blast it) and the oil pours into the shaft"
+    },
+    {
+      "op": "rect",
+      "x": 643,
+      "y": 154,
+      "w": 57,
+      "h": 88,
+      "material": "oil",
+      "_why": "the oil"
+    },
+    {
+      "op": "naturalize",
+      "preset": "mine",
+      "region": [
+        170,
+        0,
+        530,
+        420
+      ],
+      "seed": 4606,
+      "roots": 0.04,
+      "ceiling_plants": 0.02,
+      "patches": [
+        [
+          "coal_static",
+          12,
+          0.09,
+          2
+        ],
+        [
+          "rock_static_wet",
+          45,
+          0.18,
+          0
+        ],
+        [
+          "rock_hard",
+          35,
+          0.1,
+          3
+        ]
+      ],
+      "_why": "Mines dressing: soil on the floors, coal seams, wet and hard rock, roots"
+    },
+    {
+      "op": "spikes",
+      "material": "rock_static",
+      "down": 0.045,
+      "up": 0.0,
+      "down_len": [
+        4,
+        10
+      ],
+      "min_gap": 8,
+      "region": [
+        170,
+        0,
+        530,
+        420
+      ],
+      "seed": 4607,
+      "_why": "short stalactites in the mine"
+    },
+    {
+      "op": "rect",
+      "x": 600,
+      "y": 172,
+      "w": 11,
+      "h": 4,
+      "material": "wood_static",
+      "_why": "plank ledge in the shaft"
+    },
+    {
+      "op": "rect",
+      "x": 600,
+      "y": 222,
+      "w": 11,
+      "h": 4,
+      "material": "wood_static",
+      "_why": "plank ledge in the shaft"
+    },
+    {
+      "op": "rect",
+      "x": 600,
+      "y": 262,
+      "w": 11,
+      "h": 4,
+      "material": "wood_static",
+      "_why": "plank ledge in the shaft"
+    },
+    {
+      "op": "rect",
+      "x": 646,
+      "y": 96,
+      "w": 34,
+      "h": 4,
+      "material": "wood_static",
+      "_why": "plank perch in the hall over the tank"
+    },
+    {
+      "op": "rect",
+      "x": 648,
+      "y": 100,
+      "w": 3,
+      "h": 6,
+      "material": "wood_static_vertical"
+    },
+    {
+      "op": "polygon",
+      "material": "sand_static_rainforest",
+      "points": [
+        [
+          8.0,
+          812.0
+        ],
+        [
+          21.0,
+          810.7
+        ],
+        [
+          34.0,
+          812.0
+        ],
+        [
+          47.0,
+          812.5
+        ],
+        [
+          60.0,
+          813.0
+        ],
+        [
+          72.0,
+          813.2
+        ],
+        [
+          84.0,
+          812.0
+        ],
+        [
+          93.0,
+          810.9
+        ],
+        [
+          102.0,
+          812.0
+        ],
+        [
+          108.7,
+          805.6
+        ],
+        [
+          114.0,
+          798.0
+        ],
+        [
+          124.0,
+          788.0
+        ],
+        [
+          128.7,
+          797.2
+        ],
+        [
+          134.0,
+          806.0
+        ],
+        [
+          141.3,
+          813.0
+        ],
+        [
+          146.0,
+          822.0
+        ],
+        [
+          154.2,
+          812.3
+        ],
+        [
+          160.0,
+          801.0
+        ],
+        [
+          172.0,
+          794.0
+        ],
+        [
+          176.0,
+          804.7
+        ],
+        [
+          180.7,
+          815.1
+        ],
+        [
+          184.0,
+          826.0
+        ],
+        [
+          192.1,
+          835.2
+        ],
+        [
+          198.0,
+          846.0
+        ],
+        [
+          205.1,
+          839.1
+        ],
+        [
+          212.0,
+          832.0
+        ],
+        [
+          224.0,
+          822.0
+        ],
+        [
+          225.7,
+          831.2
+        ],
+        [
+          229.2,
+          839.7
+        ],
+        [
+          235.1,
+          847.2
+        ],
+        [
+          238.0,
+          856.0
+        ],
+        [
+          244.2,
+          865.3
+        ],
+        [
+          247.5,
+          875.9
+        ],
+        [
+          252.0,
+          886.0
+        ],
+        [
+          260.4,
+          880.4
+        ],
+        [
+          266.0,
+          872.0
+        ],
+        [
+          280.0,
+          866.0
+        ],
+        [
+          281.9,
+          876.3
+        ],
+        [
+          284.4,
+          886.5
+        ],
+        [
+          289.6,
+          895.8
+        ],
+        [
+          292.0,
+          906.0
+        ],
+        [
+          298.3,
+          917.9
+        ],
+        [
+          304.0,
+          930.0
+        ],
+        [
+          308.7,
+          921.0
+        ],
+        [
+          311.7,
+          911.2
+        ],
+        [
+          316.0,
+          902.0
+        ],
+        [
+          321.1,
+          891.1
+        ],
+        [
+          326.0,
+          880.0
+        ],
+        [
+          336.0,
+          874.0
+        ],
+        [
+          337.8,
+          883.7
+        ],
+        [
+          342.5,
+          892.6
+        ],
+        [
+          345.3,
+          902.0
+        ],
+        [
+          346.0,
+          912.0
+        ],
+        [
+          346.5,
+          921.5
+        ],
+        [
+          351.4,
+          930.1
+        ],
+        [
+          351.2,
+          939.8
+        ],
+        [
+          354.9,
+          948.6
+        ],
+        [
+          356.0,
+          958.0
+        ],
+        [
+          368.0,
+          960.5
+        ],
+        [
+          380.0,
+          963.0
+        ],
+        [
+          390.0,
+          962.4
+        ],
+        [
+          399.9,
+          960.4
+        ],
+        [
+          410.0,
+          962.2
+        ],
+        [
+          420.0,
+          961.0
+        ],
+        [
+          429.9,
+          963.2
+        ],
+        [
+          440.1,
+          960.7
+        ],
+        [
+          450.0,
+          962.5
+        ],
+        [
+          460.0,
+          962.6
+        ],
+        [
+          470.0,
+          964.0
+        ],
+        [
+          480.0,
+          962.5
+        ],
+        [
+          490.0,
+          962.3
+        ],
+        [
+          500.0,
+          963.6
+        ],
+        [
+          509.9,
+          961.0
+        ],
+        [
+          520.0,
+          962.0
+        ],
+        [
+          530.0,
+          962.5
+        ],
+        [
+          540.0,
+          963.4
+        ],
+        [
+          549.9,
+          965.5
+        ],
+        [
+          560.0,
+          964.0
+        ],
+        [
+          569.0,
+          962.3
+        ],
+        [
+          578.0,
+          963.7
+        ],
+        [
+          587.0,
+          965.0
+        ],
+        [
+          596.0,
+          963.0
+        ],
+        [
+          612.0,
+          958.0
+        ],
+        [
+          619.0,
+          951.0
+        ],
+        [
+          626.0,
+          944.0
+        ],
+        [
+          640.0,
+          950.0
+        ],
+        [
+          646.5,
+          940.3
+        ],
+        [
+          652.0,
+          930.0
+        ],
+        [
+          664.0,
+          934.0
+        ],
+        [
+          668.8,
+          923.3
+        ],
+        [
+          676.0,
+          914.0
+        ],
+        [
+          688.0,
+          918.0
+        ],
+        [
+          699,
+          905
+        ],
+        [
+          700,
+          999
+        ],
+        [
+          0,
+          999
+        ]
+      ],
+      "_why": "lush ground: hilltop spawn ledge at the side wall, jagged spires, the floor, the central mound"
+    },
+    {
+      "op": "polygon",
+      "material": "sand_static_rainforest",
+      "points": [
+        [
+          8.0,
+          290.0
+        ],
+        [
+          24.2,
+          290.2
+        ],
+        [
+          40.0,
+          294.0
+        ],
+        [
+          52.5,
+          297.1
+        ],
+        [
+          64.6,
+          301.9
+        ],
+        [
+          77.0,
+          305.1
+        ],
+        [
+          90.0,
+          306.0
+        ],
+        [
+          102.0,
+          311.9
+        ],
+        [
+          115.6,
+          313.3
+        ],
+        [
+          127.9,
+          318.4
+        ],
+        [
+          140.0,
+          324.0
+        ],
+        [
+          151.6,
+          331.6
+        ],
+        [
+          164.8,
+          335.6
+        ],
+        [
+          177.1,
+          341.4
+        ],
+        [
+          190.0,
+          346.0
+        ],
+        [
+          202.4,
+          352.1
+        ],
+        [
+          215.2,
+          357.0
+        ],
+        [
+          227.9,
+          362.3
+        ],
+        [
+          240.0,
+          369.0
+        ],
+        [
+          253.5,
+          372.6
+        ],
+        [
+          265.1,
+          380.3
+        ],
+        [
+          276.6,
+          388.2
+        ],
+        [
+          290.0,
+          392.0
+        ],
+        [
+          301.6,
+          399.6
+        ],
+        [
+          315.1,
+          403.3
+        ],
+        [
+          327.0,
+          410.4
+        ],
+        [
+          340.0,
+          415.0
+        ],
+        [
+          352.0,
+          421.6
+        ],
+        [
+          365.5,
+          424.4
+        ],
+        [
+          378.4,
+          428.5
+        ],
+        [
+          390.0,
+          436.0
+        ],
+        [
+          402.4,
+          440.2
+        ],
+        [
+          415.5,
+          442.5
+        ],
+        [
+          427.0,
+          449.6
+        ],
+        [
+          440.0,
+          452.0
+        ],
+        [
+          452.3,
+          455.7
+        ],
+        [
+          465.3,
+          456.5
+        ],
+        [
+          477.4,
+          461.6
+        ],
+        [
+          490.0,
+          464.0
+        ],
+        [
+          503.6,
+          464.7
+        ],
+        [
+          516.3,
+          470.9
+        ],
+        [
+          530.0,
+          471.0
+        ],
+        [
+          548,
+          474
+        ],
+        [
+          548,
+          475
+        ],
+        [
+          0,
+          475
+        ],
+        [
+          0,
+          284
+        ]
+      ],
+      "_why": "the jungle bank growing over the pipe (sketch: green line above the pipes)"
+    },
+    {
+      "op": "rect",
+      "x": 8,
+      "y": 475,
+      "w": 548,
+      "h": 12,
+      "material": "templebrick_static",
+      "_why": "pipe: top wall"
+    },
+    {
+      "op": "rect",
+      "x": 8,
+      "y": 475,
+      "w": 548,
+      "h": 3,
+      "material": "templebrick_moss_static",
+      "_why": "pipe: mossy top under the bank"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_static",
+      "points": [
+        [
+          8,
+          521
+        ],
+        [
+          556,
+          529
+        ],
+        [
+          556,
+          544
+        ],
+        [
+          8,
+          544
+        ]
+      ],
+      "_why": "pipe: bottom wall, its floor sloping down to the mouth"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_noedge_static",
+      "points": [
+        [
+          8,
+          521
+        ],
+        [
+          556,
+          529
+        ],
+        [
+          556,
+          532
+        ],
+        [
+          8,
+          524
+        ]
+      ],
+      "_why": "pipe: smooth floor"
+    },
+    {
+      "op": "rect",
+      "x": 8,
+      "y": 485,
+      "w": 524,
+      "h": 2,
+      "material": "templebrick_noedge_static",
+      "_why": "pipe: smooth lining under the roof"
+    },
+    {
+      "op": "rect",
+      "x": 8,
+      "y": 480,
+      "w": 524,
+      "h": 2,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: inlay band, top wall"
+    },
+    {
+      "op": "rect",
+      "x": 8,
+      "y": 538,
+      "w": 524,
+      "h": 2,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: inlay band, bottom wall"
+    },
+    {
+      "op": "rect",
+      "x": 24,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 24,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 47,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 47,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 93,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 93,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 116,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 116,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 139,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 139,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 162,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 162,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 185,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 185,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 208,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 208,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 231,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 231,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 254,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 254,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 277,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 277,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 323,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 323,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 346,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 346,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 369,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 369,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 392,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 392,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 415,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 415,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 438,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 438,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 461,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 461,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 484,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 484,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 507,
+      "y": 480,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 507,
+      "y": 538,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 469,
+      "w": 14,
+      "h": 18,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: flange (joint ring)"
+    },
+    {
+      "op": "rect",
+      "x": 70,
+      "y": 524,
+      "w": 14,
+      "h": 25,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 72,
+      "y": 550,
+      "w": 10,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 75,
+      "y": 552,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 73,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 79,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 73,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 79,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 162,
+      "y": 469,
+      "w": 14,
+      "h": 18,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: flange (joint ring)"
+    },
+    {
+      "op": "rect",
+      "x": 162,
+      "y": 526,
+      "w": 14,
+      "h": 23,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 164,
+      "y": 550,
+      "w": 10,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 167,
+      "y": 552,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 165,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 171,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 165,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 171,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 254,
+      "y": 469,
+      "w": 14,
+      "h": 18,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: flange (joint ring)"
+    },
+    {
+      "op": "rect",
+      "x": 254,
+      "y": 527,
+      "w": 14,
+      "h": 22,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 256,
+      "y": 550,
+      "w": 10,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 259,
+      "y": 552,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 257,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 263,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 257,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 263,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 346,
+      "y": 469,
+      "w": 14,
+      "h": 18,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: flange (joint ring)"
+    },
+    {
+      "op": "rect",
+      "x": 346,
+      "y": 528,
+      "w": 14,
+      "h": 21,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 348,
+      "y": 550,
+      "w": 10,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 351,
+      "y": 552,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 349,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 355,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 349,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 355,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 438,
+      "y": 469,
+      "w": 14,
+      "h": 18,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: flange (joint ring)"
+    },
+    {
+      "op": "rect",
+      "x": 438,
+      "y": 530,
+      "w": 14,
+      "h": 19,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 440,
+      "y": 550,
+      "w": 10,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 443,
+      "y": 552,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 441,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 447,
+      "y": 471,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 441,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 447,
+      "y": 547,
+      "w": 2,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 8,
+      "y": 544,
+      "w": 524,
+      "h": 2,
+      "material": "templebrick_thick_static",
+      "_why": "pipe: corbel table under it"
+    },
+    {
+      "op": "rect",
+      "x": 13,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 14,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 24,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 25,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 35,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 36,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 46,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 47,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 57,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 58,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 90,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 91,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 101,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 102,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 112,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 113,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 123,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 124,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 134,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 135,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 145,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 146,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 178,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 179,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 189,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 190,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 200,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 201,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 211,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 212,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 222,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 223,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 233,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 234,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 244,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 245,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 277,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 278,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 288,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 289,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 299,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 310,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 311,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 321,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 322,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 332,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 333,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 365,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 366,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 376,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 377,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 387,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 388,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 398,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 399,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 409,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 410,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 420,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 421,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 464,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 465,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 475,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 476,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 486,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 487,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 497,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 498,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 508,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 509,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 519,
+      "y": 546,
+      "w": 6,
+      "h": 3,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 520,
+      "y": 549,
+      "w": 4,
+      "h": 2,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_thick_static",
+      "points": [
+        [
+          530,
+          475
+        ],
+        [
+          548,
+          467
+        ],
+        [
+          561,
+          461
+        ],
+        [
+          561,
+          484
+        ],
+        [
+          530,
+          487
+        ]
+      ],
+      "_why": "pipe mouth: flared bell, upper half"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_thick_static",
+      "points": [
+        [
+          530,
+          544
+        ],
+        [
+          548,
+          552
+        ],
+        [
+          561,
+          558
+        ],
+        [
+          561,
+          530
+        ],
+        [
+          530,
+          528
+        ]
+      ],
+      "_why": "pipe mouth: flared bell, lower half (the stream pours over its lip)"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_static",
+      "points": [
+        [
+          535,
+          477
+        ],
+        [
+          550,
+          470
+        ],
+        [
+          558,
+          466
+        ],
+        [
+          558,
+          482
+        ],
+        [
+          535,
+          485
+        ]
+      ]
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_static",
+      "points": [
+        [
+          535,
+          542
+        ],
+        [
+          550,
+          549
+        ],
+        [
+          558,
+          553
+        ],
+        [
+          558,
+          532
+        ],
+        [
+          535,
+          530
+        ]
+      ]
+    },
+    {
+      "op": "rect",
+      "x": 553,
+      "y": 454,
+      "w": 9,
+      "h": 7,
+      "material": "templebrick_thick_static",
+      "_why": "keystone"
+    },
+    {
+      "op": "rect",
+      "x": 556,
+      "y": 456,
+      "w": 3,
+      "h": 3,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 553,
+      "y": 558,
+      "w": 9,
+      "h": 7,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 556,
+      "y": 560,
+      "w": 3,
+      "h": 3,
+      "material": "templerock_static"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_static",
+      "points": [
+        [
+          493,
+          660
+        ],
+        [
+          671,
+          660
+        ],
+        [
+          671,
+          666
+        ],
+        [
+          666.0,
+          666.0
+        ],
+        [
+          665.3,
+          673.0
+        ],
+        [
+          663.1,
+          680.0
+        ],
+        [
+          659.6,
+          686.7
+        ],
+        [
+          654.7,
+          693.0
+        ],
+        [
+          648.6,
+          698.9
+        ],
+        [
+          641.4,
+          704.2
+        ],
+        [
+          633.1,
+          708.8
+        ],
+        [
+          624.0,
+          712.8
+        ],
+        [
+          614.1,
+          715.9
+        ],
+        [
+          603.7,
+          718.2
+        ],
+        [
+          593.0,
+          719.5
+        ],
+        [
+          582.0,
+          720.0
+        ],
+        [
+          571.0,
+          719.5
+        ],
+        [
+          560.3,
+          718.2
+        ],
+        [
+          549.9,
+          715.9
+        ],
+        [
+          540.0,
+          712.8
+        ],
+        [
+          530.9,
+          708.8
+        ],
+        [
+          522.6,
+          704.2
+        ],
+        [
+          515.4,
+          698.9
+        ],
+        [
+          509.3,
+          693.0
+        ],
+        [
+          504.4,
+          686.7
+        ],
+        [
+          500.9,
+          680.0
+        ],
+        [
+          498.7,
+          673.0
+        ],
+        [
+          498.0,
+          666.0
+        ],
+        [
+          493,
+          666
+        ]
+      ],
+      "_why": "upper platform (sketch: the two upper brown cups)"
+    },
+    {
+      "op": "rect",
+      "x": 493,
+      "y": 660,
+      "w": 178,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 500,
+      "y": 669,
+      "w": 164,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 510,
+      "y": 674,
+      "w": 2,
+      "h": 18,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 524,
+      "y": 674,
+      "w": 2,
+      "h": 28,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 538,
+      "y": 674,
+      "w": 2,
+      "h": 34,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 552,
+      "y": 674,
+      "w": 2,
+      "h": 38,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 566,
+      "y": 674,
+      "w": 2,
+      "h": 41,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 580,
+      "y": 674,
+      "w": 2,
+      "h": 41,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 594,
+      "y": 674,
+      "w": 2,
+      "h": 41,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 608,
+      "y": 674,
+      "w": 2,
+      "h": 39,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 622,
+      "y": 674,
+      "w": 2,
+      "h": 35,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 636,
+      "y": 674,
+      "w": 2,
+      "h": 29,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 650,
+      "y": 674,
+      "w": 2,
+      "h": 20,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 573,
+      "y": 718,
+      "w": 18,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 577,
+      "y": 722,
+      "w": 10,
+      "h": 4,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 580,
+      "y": 726,
+      "w": 4,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_static",
+      "points": [
+        [
+          372,
+          800
+        ],
+        [
+          538,
+          800
+        ],
+        [
+          538,
+          806
+        ],
+        [
+          533.0,
+          806.0
+        ],
+        [
+          532.3,
+          813.3
+        ],
+        [
+          530.3,
+          820.5
+        ],
+        [
+          527.1,
+          827.4
+        ],
+        [
+          522.5,
+          834.0
+        ],
+        [
+          516.9,
+          840.1
+        ],
+        [
+          510.2,
+          845.6
+        ],
+        [
+          502.5,
+          850.4
+        ],
+        [
+          494.0,
+          854.5
+        ],
+        [
+          484.8,
+          857.7
+        ],
+        [
+          475.2,
+          860.1
+        ],
+        [
+          465.2,
+          861.5
+        ],
+        [
+          455.0,
+          862.0
+        ],
+        [
+          444.8,
+          861.5
+        ],
+        [
+          434.8,
+          860.1
+        ],
+        [
+          425.2,
+          857.7
+        ],
+        [
+          416.0,
+          854.5
+        ],
+        [
+          407.5,
+          850.4
+        ],
+        [
+          399.8,
+          845.6
+        ],
+        [
+          393.1,
+          840.1
+        ],
+        [
+          387.5,
+          834.0
+        ],
+        [
+          382.9,
+          827.4
+        ],
+        [
+          379.7,
+          820.5
+        ],
+        [
+          377.7,
+          813.3
+        ],
+        [
+          377.0,
+          806.0
+        ],
+        [
+          372,
+          806
+        ]
+      ],
+      "_why": "lower platform, side (sketch: the lower brown cups)"
+    },
+    {
+      "op": "rect",
+      "x": 372,
+      "y": 800,
+      "w": 166,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 379,
+      "y": 809,
+      "w": 152,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 389,
+      "y": 814,
+      "w": 2,
+      "h": 20,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 403,
+      "y": 814,
+      "w": 2,
+      "h": 31,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 417,
+      "y": 814,
+      "w": 2,
+      "h": 37,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 431,
+      "y": 814,
+      "w": 2,
+      "h": 41,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 445,
+      "y": 814,
+      "w": 2,
+      "h": 43,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 459,
+      "y": 814,
+      "w": 2,
+      "h": 43,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 473,
+      "y": 814,
+      "w": 2,
+      "h": 42,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 487,
+      "y": 814,
+      "w": 2,
+      "h": 39,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 501,
+      "y": 814,
+      "w": 2,
+      "h": 33,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 515,
+      "y": 814,
+      "w": 2,
+      "h": 24,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 446,
+      "y": 860,
+      "w": 18,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 450,
+      "y": 864,
+      "w": 10,
+      "h": 4,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 453,
+      "y": 868,
+      "w": 4,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "polygon",
+      "material": "templebrick_static",
+      "points": [
+        [
+          610.5,
+          796
+        ],
+        [
+          788.5,
+          796
+        ],
+        [
+          788.5,
+          802
+        ],
+        [
+          783.5,
+          802.0
+        ],
+        [
+          782.8,
+          809.6
+        ],
+        [
+          780.6,
+          817.0
+        ],
+        [
+          777.1,
+          824.2
+        ],
+        [
+          772.2,
+          831.0
+        ],
+        [
+          766.1,
+          837.3
+        ],
+        [
+          758.9,
+          843.0
+        ],
+        [
+          750.6,
+          848.0
+        ],
+        [
+          741.5,
+          852.2
+        ],
+        [
+          731.6,
+          855.6
+        ],
+        [
+          721.2,
+          858.0
+        ],
+        [
+          710.5,
+          859.5
+        ],
+        [
+          699.5,
+          860.0
+        ],
+        [
+          688.5,
+          859.5
+        ],
+        [
+          677.8,
+          858.0
+        ],
+        [
+          667.4,
+          855.6
+        ],
+        [
+          657.5,
+          852.2
+        ],
+        [
+          648.4,
+          848.0
+        ],
+        [
+          640.1,
+          843.0
+        ],
+        [
+          632.9,
+          837.3
+        ],
+        [
+          626.8,
+          831.0
+        ],
+        [
+          621.9,
+          824.2
+        ],
+        [
+          618.4,
+          817.0
+        ],
+        [
+          616.2,
+          809.6
+        ],
+        [
+          615.5,
+          802.0
+        ],
+        [
+          610.5,
+          802
+        ]
+      ],
+      "_why": "lower platform, middle"
+    },
+    {
+      "op": "rect",
+      "x": 610,
+      "y": 796,
+      "w": 178,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 617,
+      "y": 805,
+      "w": 164,
+      "h": 2,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 627,
+      "y": 810,
+      "w": 2,
+      "h": 20,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 641,
+      "y": 810,
+      "w": 2,
+      "h": 31,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 655,
+      "y": 810,
+      "w": 2,
+      "h": 38,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 669,
+      "y": 810,
+      "w": 2,
+      "h": 42,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 683,
+      "y": 810,
+      "w": 2,
+      "h": 45,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 697,
+      "y": 810,
+      "w": 2,
+      "h": 45,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 711,
+      "y": 810,
+      "w": 2,
+      "h": 45,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 725,
+      "y": 810,
+      "w": 2,
+      "h": 43,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 739,
+      "y": 810,
+      "w": 2,
+      "h": 39,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 753,
+      "y": 810,
+      "w": 2,
+      "h": 33,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 767,
+      "y": 810,
+      "w": 2,
+      "h": 23,
+      "material": "templerock_static"
+    },
+    {
+      "op": "rect",
+      "x": 690,
+      "y": 858,
+      "w": 18,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "rect",
+      "x": 694,
+      "y": 862,
+      "w": 10,
+      "h": 4,
+      "material": "templebrick_static"
+    },
+    {
+      "op": "rect",
+      "x": 697,
+      "y": 866,
+      "w": 4,
+      "h": 4,
+      "material": "templebrick_thick_static"
+    },
+    {
+      "op": "naturalize",
+      "preset": "jungle",
+      "region": [
+        0,
+        280,
+        700,
+        720
+      ],
+      "seed": 4608,
+      "base": [
+        "sand_static_rainforest"
+      ],
+      "patches": [
+        [
+          "rock_static_wet",
+          40,
+          0.12,
+          4
+        ]
+      ],
+      "_why": "Underground Jungle dressing: grass and lush soil on top, moss, roots, hanging plants"
+    },
+    {
+      "op": "bushes",
+      "chance": 0.12,
+      "radius": [
+        4,
+        9
+      ],
+      "gap": 11,
+      "region": [
+        0,
+        280,
+        548,
+        200
+      ],
+      "seed": 4609,
+      "_why": "undergrowth on the bank"
+    },
+    {
+      "op": "bushes",
+      "chance": 0.12,
+      "radius": [
+        4,
+        9
+      ],
+      "gap": 11,
+      "region": [
+        0,
+        640,
+        700,
+        360
+      ],
+      "seed": 4619,
+      "_why": "undergrowth on the platforms and the lush ground"
+    },
+    {
+      "op": "vines",
+      "count": 9,
+      "min_distance": 46,
+      "region": [
+        0,
+        542,
+        700,
+        400
+      ],
+      "seed": 4610,
+      "_why": "vines hanging under the pipes and the platforms"
+    },
+    {
+      "op": "clear",
+      "shape": "rect",
+      "x": 57,
+      "y": 788,
+      "w": 15,
+      "h": 24,
+      "_why": "spawn: room to stand"
+    },
+    {
+      "op": "clear",
+      "shape": "rect",
+      "x": 545,
+      "y": 938,
+      "w": 15,
+      "h": 24,
+      "_why": "spawn: room to stand"
+    },
+    {
+      "op": "stream",
+      "x": 14,
+      "y": 506,
+      "vx": 150,
+      "vy": 0,
+      "material": "magic_liquid_random_polymorph",
+      "start": 10,
+      "seconds": 60,
+      "fill": {
+        "x": 450,
+        "y": 950,
+        "level": 868
+      },
+      "margin": 0.12,
+      "_why": "chaotic polymorphine pours in at the pipe's outer end from 10 s after FIGHT! and fills the lush bottom by ~70 s"
+    },
+    {
+      "op": "seamine",
+      "x": 662,
+      "y": 474,
+      "_why": "hanging sea mine under the left tip (sketch: red circle on a dotted line)"
+    },
+    {
+      "op": "props",
+      "entities": [
+        "data/entities/props/physics_crate.xml"
+      ],
+      "count": 1,
+      "region": [
+        440,
+        200,
+        150,
+        60
+      ],
+      "away_from_spawns": 200,
+      "seed": 4611
+    },
+    {
+      "op": "props",
+      "entities": [
+        "data/entities/props/physics_minecart.xml"
+      ],
+      "count": 1,
+      "region": [
+        270,
+        100,
+        300,
+        60
+      ],
+      "away_from_spawns": 200,
+      "seed": 4612
+    }
+  ],
+  "spawns": [
+    [
+      64,
+      811
+    ],
+    [
+      552,
+      961
+    ]
+  ],
+  "tags": [
+    "XL",
+    "jungle",
+    "mine",
+    "gimmick",
+    "flood",
+    "polymorph"
+  ],
+  "players": [
+    2,
+    4
+  ],
+  "notes": "Layout from the user's sketch arenas_src/drawn_arena_mockups/Flooding Grounds.png (2026-12-05) at 1.5x (1400x1000; raises the old 1300x740 cap), mirror_x. User choices (CR-046): chaotic polymorphine, the game's full creature list, immunity lifted on this map only; the flood fills the lush bottom by ~60 s after it starts (10 s after FIGHT!) and stops; oil in the tank every fight, normal wood (fire, blasts, digging), temple brick above and below; 2 sea mines, one use; hollow pipes; Underground Jungle bottom; ordinary mine rock; crates and a minecart in the mine; one layout. CR-047: pipes narrowed (34-42 px inside) and their tops lowered with the bank (bigger gap under the mine); the mine's inside generated like the Mines (cells op), the Mines' own back wall painted in at mod start, timber frames. Geometry: tools/arena/sketches/flooding_grounds.py."
+}

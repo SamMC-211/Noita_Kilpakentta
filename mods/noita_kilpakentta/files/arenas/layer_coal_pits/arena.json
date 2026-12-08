@@ -1,0 +1,120 @@
+{
+  "id": "layer_coal_pits",
+  "name": "Coal Pits",
+  "author": "Claude",
+  "description": "Hiilikaivos: a big terraced excavation of grey rock and coal, wooden scaffolding, TNT powder seams in the walls and a flooded pit at the bottom with drifting sea mines.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      254,
+      330
+    ],
+    [
+      41,
+      188
+    ],
+    [
+      593,
+      330
+    ],
+    [
+      806,
+      188
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "coal_pits",
+    "explosive",
+    "water"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_coal_pits.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Hazards as in the vanilla Coal Pits (excavationsite): coal, gunpowder_tnt seams, water, explosive boxes, sea mines.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_excavationsite.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 374,
+      "y": 372
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 473,
+      "y": 372
+    },
+    {
+      "file": "data/entities/props/physics_seamine.xml",
+      "x": 386,
+      "y": 419
+    },
+    {
+      "file": "data/entities/props/physics_seamine.xml",
+      "x": 461,
+      "y": 419
+    }
+  ],
+  "build_stats": {
+    "flood#10": {
+      "pixels": 6622
+    },
+    "naturalize#11": {
+      "top": 2054,
+      "moss": 24,
+      "roots": 334,
+      "plants": 40,
+      "patch": 56165
+    }
+  },
+  "lights": [
+    [
+      250,
+      274
+    ],
+    [
+      58,
+      142
+    ],
+    [
+      598,
+      274
+    ],
+    [
+      790,
+      142
+    ],
+    [
+      454,
+      166
+    ],
+    [
+      442,
+      406
+    ],
+    [
+      298,
+      94
+    ],
+    [
+      610,
+      94
+    ]
+  ]
+}

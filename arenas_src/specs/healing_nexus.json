@@ -1,0 +1,70 @@
+{
+  "id": "healing_nexus",
+  "name": "The Healing Nexus",
+  "author": "Claude",
+  "description": "An overgrown sanctuary around an ancient stone font. Healing bolts rain from its spout onto the mound at the heart of the cavern: hold the stream to outlast your rival, or knock them out of the rain. Winding tunnels through the shelves link the high ground with the floor.",
+  "size": "XL",
+  "seed": 1401,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "backdrop": "data/weather_gfx/background_rainforest.png",
+  "edge_textures": true,
+  "ops": [
+    { "op": "terrain", "material": "sand_static_rainforest", "region": [8, 8, 1256, 704], "density": 0.16, "scale": 80, "seed": 1402,
+      "warp": 32, "edge_solid": 0.75, "edge_width": 44, "floor": 0.5, "ceiling": 0.45,
+      "open": [[636, 230, 560, 190, 1.0], [636, 470, 560, 110, 1.0]] },
+
+    { "op": "polygon", "material": "sand_static_rainforest",
+      "points": [[8, 572], [130, 566], [260, 548], [390, 520], [480, 492], [540, 465], [570, 440], [590, 418], [606, 408],
+                 [622, 405], [636, 404], [636, 712], [8, 712]] },
+
+    { "op": "polygon", "material": "sand_static_rainforest",
+      "points": [[8, 150], [60, 152], [110, 160], [150, 175], [178, 196], [200, 214], [250, 228], [320, 248], [400, 272],
+                 [470, 296], [530, 316], [560, 324], [568, 334], [566, 348], [558, 356], [500, 350], [420, 340], [340, 332],
+                 [290, 330], [230, 334], [180, 338], [130, 344], [80, 350], [8, 356]] },
+
+    { "op": "tunnel", "points": [[192, 194], [140, 232], [102, 262], [140, 284], [182, 300], [140, 326], [98, 344], [90, 370]],
+      "radius": 15, "wobble": 0.12, "drift": 3, "seed": 1403 },
+
+    { "op": "ledge", "x": 120, "y": 482, "w": 104, "thickness": 14, "taper": 0.75, "bump": 1.4, "drips": 3, "material": "sand_static_rainforest", "seed": 1404 },
+    { "op": "ledge", "x": 40, "y": 418, "w": 84, "thickness": 12, "taper": 0.8, "bump": 1.2, "drips": 2, "material": "sand_static_rainforest", "seed": 1405 },
+    { "op": "ledge", "x": 252, "y": 112, "w": 92, "thickness": 20, "taper": 0.85, "bump": 1.6, "drips": 4, "material": "sand_static_rainforest", "seed": 1410 },
+
+    { "op": "ellipse", "cx": 382, "cy": 264, "rx": 15, "ry": 11, "material": "sand_static_rainforest" },
+    { "op": "ellipse", "cx": 334, "cy": 530, "rx": 17, "ry": 12, "material": "rock_static_wet" },
+
+    { "op": "clear", "shape": "ellipse", "cx": 212, "cy": 556, "rx": 30, "ry": 12 },
+    { "op": "flood", "x": 212, "y": 563, "level": 559, "material": "water" },
+
+    { "op": "spikes", "material": "sand_static_rainforest", "down": 0.03, "up": 0.0, "down_len": [8, 26], "region": [8, 8, 400, 120], "seed": 1406 },
+    { "op": "naturalize", "preset": "jungle", "seed": 1407, "base": ["sand_static_rainforest", "rock_static_wet"],
+      "patches": [["rock_static_wet", 40, 0.25, 0], ["sand_static_rainforest_dark", 30, 0.18, 3]] },
+
+    { "op": "polygon", "material": "nk_temple_wall",
+      "points": [[416, 8], [420, 40], [428, 80], [440, 106], [470, 130], [510, 150], [550, 168], [575, 186], [590, 206],
+                 [600, 228], [607, 244], [614, 254], [622, 260], [626, 268], [636, 271], [636, 8]] },
+
+    { "op": "bushes", "chance": 0.08, "radius": [3, 7], "gap": 14, "seed": 1408 },
+
+    { "op": "clear", "shape": "line", "x1": 192, "y1": 194, "x2": 140, "y2": 232, "width": 18 },
+    { "op": "clear", "shape": "line", "x1": 140, "y1": 232, "x2": 102, "y2": 262, "width": 18 },
+    { "op": "clear", "shape": "line", "x1": 102, "y1": 262, "x2": 140, "y2": 284, "width": 18 },
+    { "op": "clear", "shape": "line", "x1": 140, "y1": 284, "x2": 182, "y2": 300, "width": 18 },
+    { "op": "clear", "shape": "line", "x1": 182, "y1": 300, "x2": 140, "y2": 326, "width": 18 },
+    { "op": "clear", "shape": "line", "x1": 140, "y1": 326, "x2": 98, "y2": 344, "width": 18 },
+    { "op": "clear", "shape": "line", "x1": 98, "y1": 344, "x2": 90, "y2": 378, "width": 20 },
+    { "op": "clear", "shape": "ellipse", "cx": 92, "cy": 368, "rx": 28, "ry": 15 },
+
+    { "op": "clear", "shape": "ellipse", "cx": 59, "cy": 130, "rx": 16, "ry": 20 },
+    { "op": "rect", "x": 46, "y": 150, "w": 27, "h": 5, "material": "rock_static_wet" },
+
+    { "op": "vines", "count": 14, "min_distance": 40, "seed": 1409 },
+
+    { "op": "fountain", "x": 636, "y": 275 }
+  ],
+  "spawns": [[59, 149], [56, 569]],
+  "tags": ["XL", "natural", "jungle", "fountain", "gimmick", "water"],
+  "players": [2, 4],
+  "notes": "Layout from the user's sketch arenas_src/drawn_arena_mockups/Healing Nexus.png (2026-12-03). The font (unbreakable nk_temple_wall) hangs from the ceiling; its heal fountain (op 'fountain', scripts/arena/fountains.lua) rains the game's healing bolts onto the central mound from FIGHT! until sudden death. Each side: a shelf from the wall with a zig-zag tunnel near the wall linking the upper and lower halves (cleared again after the dressing pass so a player fits); two stepping ledges lead from the floor to the tunnel's lower mouth; a floating island in the upper cave, a rock on the shelf and a boulder on the floor for cover; a spring pool on the floor puts out fires."
+}

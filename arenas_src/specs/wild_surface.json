@@ -1,0 +1,99 @@
+{
+  "id": "wild_surface",
+  "name": "Wild: Surface",
+  "author": "Claude",
+  "description": "Frame around ground level in the forest / desert / snowy surface far from the start: trees, grass, open sky.",
+  "kind": "wild",
+  "size": [
+    768,
+    448
+  ],
+  "seed": 1,
+  "symmetry": "mirror_x",
+  "border": {
+    "material": "nk_arena_wall",
+    "thickness": 8
+  },
+  "sites": {
+    "biomes": [
+      "@surface"
+    ],
+    "max": 24,
+    "min_distance": 1100
+  },
+  "ops": [
+    {
+      "op": "cavern",
+      "cx": 384,
+      "cy": 236,
+      "rx": 118,
+      "ry": 66,
+      "roughness": 0.28,
+      "seed": 5
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          150,
+          290
+        ],
+        [
+          250,
+          272
+        ],
+        [
+          384,
+          252
+        ]
+      ],
+      "radius": 13,
+      "seed": 6
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          270,
+          190
+        ],
+        [
+          320,
+          204
+        ],
+        [
+          384,
+          226
+        ]
+      ],
+      "radius": 12,
+      "seed": 7
+    },
+    {
+      "op": "pod",
+      "x": 150,
+      "y": 300
+    },
+    {
+      "op": "pod",
+      "x": 270,
+      "y": 200
+    },
+    {
+      "op": "gallery",
+      "x": 384,
+      "y": 34
+    }
+  ],
+  "tags": [
+    "M",
+    "wild",
+    "surface",
+    "open"
+  ],
+  "players": [
+    2,
+    4
+  ],
+  "notes": "EXPERIMENTAL. Black = keep the game's own terrain. Pods guarantee safe spawns; the cavern/tunnels guarantee some room. The host picks a site per fight; enemies and loose items inside the frame are removed. CR-044: a central cavern and tunnels join the pods (they could be buried in a hillside)."
+}

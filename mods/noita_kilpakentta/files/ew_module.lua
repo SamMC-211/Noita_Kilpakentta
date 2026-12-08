@@ -3,6 +3,13 @@
 -- Every function in the returned table whose name starts with "on_" becomes an EW hook (EW docs/hooks.md).
 -- Keep this file thin: it only forwards hooks to the shared app, so standalone mode and EW mode run the same code.
 
+-- EW loads extra modules even when it could not connect to its proxy - and then runs no hooks at all. In that case
+-- stay out of the way: init.lua's standalone callbacks pick the app up instead (solo testing keeps working).
+if net and net.connect_failed then
+	print("[noita_kilpakentta] Entangled Worlds is not connected to its proxy - running in standalone mode")
+	return {}
+end
+
 local ew_api = dofile_once("mods/quant.ew/files/api/ew_api.lua")
 local app = dofile_once("mods/noita_kilpakentta/files/scripts/core/app.lua")
 local adapter = dofile_once("mods/noita_kilpakentta/files/scripts/net/ew_adapter.lua")

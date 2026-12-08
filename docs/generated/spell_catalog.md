@@ -1,26 +1,26 @@
 # Spell catalog (generated)
 
-Generated 2026-12-02 by `tools/data/build_catalogs.py` from the installed game's `gun_actions.lua` and the rules in `tools/data/spell_rules.json`. Edit the rules, not this file.
+Generated 2026-12-07 by `tools/data/build_catalogs.py` from the installed game's `gun_actions.lua` and the rules in `tools/data/spell_rules.json`. Edit the rules, not this file.
 
 - Spells parsed: **422**; offered in drafts: **330**; banned: **64**; excluded (useless here): **28**.
 - *Tiers* are vanilla spawn levels (0 = earliest, 6 = deepest; 10 = special). *Uses* = vanilla limited charges (refilled every fight by default). *auto* = category picked by rule, not by hand. *review* = allowed, but watch it in playtests.
 
 | Category | Offered | of which review | auto-classified |
 |---|---|---|---|
-| Damage (`damage`) | 79 | 7 | 76 |
+| Damage (`damage`) | 63 | 7 | 60 |
 | Digging (`digging`) | 12 | 4 | 0 |
-| Spell modifiers (`modifier`) | 152 | 24 | 151 |
+| Spell modifiers (`modifier`) | 131 | 23 | 131 |
+| Triggers & multicasts (`combo`) | 39 | 1 | 39 |
 | Healing / Movement / Defence (`support`) | 25 | 8 | 2 |
-| Interactables & consumables (`world`) | 62 | 8 | 16 |
+| Interactables & consumables (`world`) | 60 | 8 | 16 |
 
-## Damage (`damage`) - 79 spells
+## Damage (`damage`) - 63 spells
 
 Projectiles whose main job is hurting the opponent.
 
 | ID | Name | Type | Tiers | Uses | Flags |
 |---|---|---|---|---|---|
 | `BOUNCY_ORB` | Energy sphere | projectile | 0,2,4 |  | auto |
-| `BOUNCY_ORB_TIMER` | Energy sphere with timer | projectile | 0,2,4 |  | auto |
 | `BUBBLESHOT` | Bubble spark | projectile | 0,1,2,3 |  | auto |
 | `BUCKSHOT` | Triplicate bolt | projectile | 0,1,2,3,4 |  | auto |
 | `CHAIN_BOLT` | Chain bolt | projectile | 0,4,5,6 |  | auto |
@@ -32,23 +32,18 @@ Projectiles whose main job is hurting the opponent.
 | `GRENADE` | Firebolt | projectile | 0,1,2,3,4 | 25 | auto |
 | `GRENADE_ANTI` | Odd Firebolt | projectile | 0,1,2,3,4,5 | 25 | auto |
 | `GRENADE_LARGE` | Dropper bolt | projectile | 0,1,2,3,4,5 | 35 | auto |
-| `GRENADE_TRIGGER` | Firebolt with trigger | projectile | 0,1,2,3,4,5 | 25 | auto |
 | `LIGHT_BULLET` | Spark bolt | projectile | 0,1,2 |  | auto |
-| `LIGHT_BULLET_TRIGGER` | Spark bolt with trigger | projectile | 0,1,2,3 |  | auto |
 | `POLLEN` | Pollen | projectile | 0,1,3,4 |  | auto |
 | `PURPLE_EXPLOSION_FIELD` | Glittering field | static_projectile | 0,1,2,4,5,6 | 20 |  |
 | `RUBBER_BALL` | Bouncing burst | projectile | 0,1,6 |  | auto |
 | `SLIMEBALL` | Slimeball | projectile | 0,3,4 |  | auto |
 | `SPITTER` | Spitter bolt | projectile | 0,1,2,3 |  | auto |
-| `SPITTER_TIMER` | Spitter bolt with timer | projectile | 0,1,2,3 |  | auto |
 | `ACIDSHOT` | Acid ball | projectile | 1,2,3,4 | 20 | auto |
 | `AIR_BULLET` | Burst of air | projectile | 1,2 |  | auto |
 | `ALCOHOL_BLAST` | Explosion of spirits | static_projectile | 1,2,4,6 |  | auto |
 | `ARROW` | Arrow | projectile | 1,2,4,5 |  | auto |
 | `BALL_LIGHTNING` | Ball Lightning | projectile | 1,2,4,5 |  | auto |
-| `BUBBLESHOT_TRIGGER` | Bubble spark with trigger | projectile | 1,2,3 |  | auto |
 | `BULLET` | Magic arrow | projectile | 1,2,3,4,5 |  | auto |
-| `BULLET_TRIGGER` | Magic arrow with trigger | projectile | 1,2,3,4,5 |  | auto |
 | `CURSED_ORB` | Cursed sphere | projectile | 1,2,3 |  | auto |
 | `DEATH_CROSS` | Death cross | projectile | 1,2,3,4,5,6 |  | auto |
 | `ELECTROCUTION_FIELD` | Circle of thunder | static_projectile | 1,3,5,6 | 15 |  |
@@ -62,42 +57,32 @@ Projectiles whose main job is hurting the opponent.
 | `LASER_EMITTER` | Plasma beam | projectile | 1,2,3,4 |  | auto |
 | `LASER_EMITTER_FOUR` | Plasma Beam Cross | projectile | 1,2,3,4,5 |  | review, auto |
 | `LIGHTNING` | Lightning bolt | projectile | 1,2,5,6 |  | auto |
-| `LIGHT_BULLET_TIMER` | Spark bolt with timer | projectile | 1,2,3 |  | auto |
 | `MISSILE` | Summon missile | projectile | 1,2,3,5 | 20 | auto |
 | `POISON_BLAST` | Explosion of poison | static_projectile | 1,2,4,6 |  | auto |
 | `ROCKET` | Magic missile | projectile | 1,2,3,4,5 | 10 | auto |
 | `SLOW_BULLET` | Energy orb | projectile | 1,2,3,4 |  | auto |
-| `SLOW_BULLET_TIMER` | Energy orb with a timer | projectile | 1,2,3,4,5,6 |  | auto |
-| `SLOW_BULLET_TRIGGER` | Energy orb with a trigger | projectile | 1,2,3,4,5 |  | auto |
 | `SPORE_POD` | Prickly Spore Pod | projectile | 1,2,3,4,5 |  | auto |
 | `THUNDER_BLAST` | Explosion of thunder | static_projectile | 1,3,5,6,10 |  | auto |
 | `ANTIHEAL` | Deadly heal | projectile | 2,3,4,5 | 20 |  |
-| `BULLET_TIMER` | Magic arrow with timer | projectile | 2,3,4,5,6 |  | auto |
 | `DEATH_CROSS_BIG` | Giga death cross | projectile | 2,3,4,5,6,10 | 8 | review, auto |
 | `EXPANDING_ORB` | Expanding Sphere | projectile | 2,3,4,5,6 |  | auto |
 | `EXPLOSION_LIGHT` | Magical Explosion | static_projectile | 2,3,5,6 |  | auto |
 | `FLAMETHROWER` | Flamethrower | projectile | 2,3,4,6 | 60 | review, auto |
 | `FREEZING_GAZE` | Freezing gaze | projectile | 2,3,4 | 20 | auto |
 | `GLUE_SHOT` | Glue Ball | projectile | 2,3,4,5 |  | auto |
-| `HEAVY_BULLET_TIMER` | Magic bolt with timer | projectile | 2,3,4,5,6 |  | auto |
-| `HEAVY_BULLET_TRIGGER` | Magic bolt with trigger | projectile | 2,3,4,5,6 |  | auto |
 | `ICEBALL` | Iceball | projectile | 2,3,4,6 | 15 | auto |
 | `INFESTATION` | Infestation | projectile | 2,3,4 |  | review, auto |
-| `LIGHT_BULLET_TRIGGER_2` | Spark bolt with double trigger | projectile | 2,3,5,6,10 |  | auto |
 | `ROCKET_TIER_2` | Large magic missile | projectile | 2,3,4,5,6 | 8 | auto |
 | `ROCKET_TIER_3` | Giant magic missile | projectile | 2,3,4,5,6 | 6 | auto |
 | `SPITTER_TIER_2` | Large spitter bolt | projectile | 2,3,4,5 |  | auto |
-| `SPITTER_TIER_2_TIMER` | Large spitter bolt with timer | projectile | 2,3,4,5 |  | auto |
 | `DARKFLAME` | Path of dark flame | projectile | 3,5,6 | 60 | review, auto |
 | `GLOWING_BOLT` | Pinpoint of light | projectile | 3,4,5,10 |  | auto |
 | `LANCE_HOLY` | Holy Lance | projectile | 3,5,6 |  | auto |
 | `MEGALASER` | Intense concentrated light | projectile | 3,4,5,6,10 |  | review, auto |
 | `SPITTER_TIER_3` | Giant spitter bolt | projectile | 3,4,5,6 |  | auto |
 | `TENTACLE` | Summon Tentacle | projectile | 3,4,5,6 |  | auto |
-| `TENTACLE_TIMER` | Summon Tentacle with timer | projectile | 3,4,5,6 |  | auto |
 | `METEOR` | Meteor | projectile | 4,5,6,10 | 10 | auto |
 | `SPIRAL_SHOT` | Spiral shot | projectile | 4,5,6 | 15 | auto |
-| `SPITTER_TIER_3_TIMER` | Giant spitter bolt with timer | projectile | 4,5,6 |  | auto |
 
 ## Digging (`digging`) - 12 spells
 
@@ -118,30 +103,22 @@ Spells that cut, drill or eat terrain.
 | `POWERDIGGER` | Digging blast | projectile | 2,3,4 |  |  |
 | `STATIC_TO_SAND` | Ground to sand | modifier | 2,3,4,10 | 8 |  |
 
-## Spell modifiers (`modifier`) - 152 spells
+## Spell modifiers (`modifier`) - 131 spells
 
-Modifiers, multicasts, triggers and casting tricks.
+Modifiers and other casting tricks (triggers and multicasts have their own column).
 
 | ID | Name | Type | Tiers | Uses | Flags |
 |---|---|---|---|---|---|
 | `BOUNCE_SMALL_EXPLOSION` | Sparkly bounce | modifier | 0,1,2 |  | auto |
-| `BURST_2` | Double spell | draw_many | 0,1,2,3,4,5,6 |  | auto |
-| `DELAYED_SPELL` | Delayed spellcast | static_projectile | 0,1,2,4,5,6 |  |  |
 | `HEAVY_SPREAD` | Heavy spread | modifier | 0,1,2,4,5,6 |  | auto |
 | `LIGHT` | Light | modifier | 0,1,2,3,4 |  | auto |
-| `LONG_DISTANCE_CAST` | Long-distance cast | utility | 0,1,2,4,5,6 |  | auto |
 | `ORBIT_FIREBALLS` | Fireball Orbit | modifier | 0,1,2,4,5 |  | auto |
-| `SCATTER_2` | Double scatter spell | draw_many | 0,1,2 |  | auto |
-| `SCATTER_3` | Triple scatter spell | draw_many | 0,1,2,3 |  | auto |
-| `Y_SHAPE` | Formation - bifurcated | draw_many | 0,1,2,3 |  | auto |
 | `ANTI_HOMING` | Anti Homing | modifier | 1,2,3,4,5,6 |  | auto |
 | `ARC_FIRE` | Fire Arc | modifier | 1,2,3,4,5 |  | auto |
 | `BLOODLUST` | Bloodlust | modifier | 1,3,4,5,6 |  | auto |
 | `BOUNCE_LIGHTNING` | Lightning bounce | modifier | 1,3,5 |  | auto |
 | `BOUNCE_SPARK` | Bubbly bounce | modifier | 1,2,3,4 |  | auto |
-| `BURST_3` | Triple spell | draw_many | 1,2,3,4,5,6 |  | auto |
 | `CHAOTIC_ARC` | Chaotic path | modifier | 1,3,5 |  | auto |
-| `CIRCLE_SHAPE` | Formation - hexagon | draw_many | 1,2,3,4,5,6 |  | auto |
 | `CLUSTERMOD` | Clusterbolt | modifier | 1,2,3 |  | auto |
 | `CRITICAL_HIT` | Critical Plus | modifier | 1,2,3,4,5 |  | auto |
 | `CURSE_WITHER_ELECTRICITY` | Weakening Curse - Electricity | modifier | 1,4,5,6,10 |  | auto |
@@ -167,7 +144,6 @@ Modifiers, multicasts, triggers and casting tricks.
 | `HOMING_SHORT` | Short-range Homing | modifier | 1,2,3,4,5,6 |  | review, auto |
 | `HOMING_WAND` | Wand Homing | modifier | 1,2,4,5,6,10 |  | auto |
 | `HORIZONTAL_ARC` | Horizontal path | modifier | 1,3,5 |  | auto |
-| `I_SHAPE` | Formation - behind your back | draw_many | 1,2,3 |  | auto |
 | `I_SHOT` | Iplicate Spell | utility | 1,2,3 | 30 | auto |
 | `LASER_EMITTER_RAY` | Plasma Beam Thrower | modifier | 1,2,3,4,5 | 16 | auto |
 | `LIGHTNING_RAY` | Lightning thrower | modifier | 1,2,3,4,5 | 16 | auto |
@@ -177,19 +153,15 @@ Modifiers, multicasts, triggers and casting tricks.
 | `ORBIT_DISCS` | Sawblade Orbit | modifier | 1,2,4,5 |  | auto |
 | `ORBIT_LASERS` | Plasma Beam Orbit | modifier | 1,2,4,5,10 |  | auto |
 | `ORBIT_SHOT` | Orbiting Arc | modifier | 1,2,3,4 |  | auto |
-| `PENTAGRAM_SHAPE` | Formation - pentagon | draw_many | 1,2,3,4,5 |  | auto |
 | `PINGPONG_PATH` | Ping-pong path | modifier | 1,3,5 |  | auto |
 | `QUAD_SHOT` | Quplicate Spell | utility | 1,2,4 | 20 | auto |
 | `RECHARGE` | Reduce recharge time | modifier | 1,2,3,4,5,6 |  | auto |
 | `ROCKET_DOWNWARDS` | Downwards bolt bundle | modifier | 1,2,3,4 |  | auto |
-| `SCATTER_4` | Quadruple scatter spell | draw_many | 1,2,3,4,5,6 |  | auto |
 | `SPEED` | Speed Up | modifier | 1,2,3 |  | auto |
 | `SPIRALING_SHOT` | Spiral Arc | modifier | 1,2,3,4 |  | auto |
 | `SPREAD_REDUCE` | Reduce spread | modifier | 1,2,3,4,5,6 |  | auto |
-| `TELEPORT_CAST` | Teleporting cast | utility | 1,2,4,5,6 |  | auto |
 | `TENTACLE_RAY` | Tentacler | modifier | 1,2,3,4,5 | 16 | auto |
 | `TENTACLE_RAY_ENEMY` | Personal tentacler | modifier | 1,2,3,4,5 | 20 | auto |
-| `T_SHAPE` | Formation - above and below | draw_many | 1,2,3,4 |  | auto |
 | `Y_SHOT` | Yplicate Spell | utility | 1,2,3 | 30 | auto |
 | `ACCELERATING_SHOT` | Accelerating shot | modifier | 2,3,4 |  | auto |
 | `ARC_ELECTRIC` | Electric Arc | modifier | 2,3,4,5,6 |  | auto |
@@ -198,7 +170,6 @@ Modifiers, multicasts, triggers and casting tricks.
 | `AVOIDING_ARC` | Avoiding arc | modifier | 2,4,6 |  | auto |
 | `BOUNCE` | Bounce | modifier | 2,3,4,6 |  | auto |
 | `BOUNCE_EXPLOSION` | Explosive bounce | modifier | 2,3,4,5 |  | auto |
-| `BURST_4` | Quadruple spell | draw_many | 2,3,4,5,6 |  | auto |
 | `CASTER_CAST` | Inner spell | utility | 2,4,5,6,10 |  | auto |
 | `CHAIN_SHOT` | Chain Spell | modifier | 2,4,5 |  | auto |
 | `CURSE` | Venomous Curse | modifier | 2,3,5,10 |  | review, auto |
@@ -232,15 +203,10 @@ Modifiers, multicasts, triggers and casting tricks.
 | `ROCKET_OCTAGON` | Octagonal bolt bundle | modifier | 2,3,4 |  | auto |
 | `SINEWAVE` | Slithering path | modifier | 2,4,6 |  | auto |
 | `SPELLS_TO_POWER` | Spells to Power | modifier | 2,3,4,5,6,10 |  | auto |
-| `SUPER_TELEPORT_CAST` | Warp cast | utility | 2,4,5,6 |  | auto |
 | `TRUE_ORBIT` | True Orbit | modifier | 2,3,4 |  | auto |
 | `T_SHOT` | Tiplicate Spell | utility | 2,3,5 | 25 | auto |
-| `W_SHAPE` | Formation - trifurcated | draw_many | 2,3,4,5,6 |  | auto |
 | `W_SHOT` | Wuplicate Spell | utility | 2,3,5,6 | 20 | auto |
 | `ZETA` | Zeta | other | 2,5,10 |  | review, auto |
-| `ADD_DEATH_TRIGGER` | Add expiration trigger | other | 3,4,5,10 |  | auto |
-| `ADD_TIMER` | Add timer | other | 3,4,5,10 |  | auto |
-| `ADD_TRIGGER` | Add trigger | other | 3,4,5,10 |  | auto |
 | `BOUNCE_LASER` | Concentrated light bounce | modifier | 3,4,5 |  | auto |
 | `BOUNCE_LASER_EMITTER` | Plasma Beam Bounce | modifier | 3,4,5 |  | auto |
 | `CURSE_WITHER_MELEE` | Weakening Curse - Melee | modifier | 3,4,5,6,10 |  | auto |
@@ -263,8 +229,6 @@ Modifiers, multicasts, triggers and casting tricks.
 | `DIVIDE_3` | Divide by 3 | other | 4,5,6,10 |  | review, auto |
 | `SIGMA` | Sigma | other | 4,5,10 |  | review, auto |
 | `ALPHA` | Alpha | other | 5,6,10 |  | review, auto |
-| `BURST_8` | Octuple spell | draw_many | 5,6,10 |  | auto |
-| `BURST_X` | Myriad Spell | draw_many | 5,6,10 | 30 | review, auto |
 | `DIVIDE_4` | Divide by 4 | other | 5,6,10 |  | review, auto |
 | `DUPLICATE` | Spell duplication | other | 5,6,10 |  | review, auto |
 | `GAMMA` | Gamma | other | 5,6,10 |  | review, auto |
@@ -276,6 +240,52 @@ Modifiers, multicasts, triggers and casting tricks.
 | `IF_HALF` | Requirement - Every Other | other | 10 |  | auto |
 | `IF_HP` | Requirement - Low Health | other | 10 |  | auto |
 | `IF_PROJECTILE` | Requirement - Projectile Spells | other | 10 |  | auto |
+
+## Triggers & multicasts (`combo`) - 39 spells
+
+Spells with a trigger, timer or expiration trigger, Add trigger / timer / expiration trigger, long-distance and teleporting casts, and every multicast and formation.
+
+| ID | Name | Type | Tiers | Uses | Flags |
+|---|---|---|---|---|---|
+| `BOUNCY_ORB_TIMER` | Energy sphere with timer | projectile | 0,2,4 |  | auto |
+| `BURST_2` | Double spell | draw_many | 0,1,2,3,4,5,6 |  | auto |
+| `DELAYED_SPELL` | Delayed spellcast | static_projectile | 0,1,2,4,5,6 |  | auto |
+| `GRENADE_TRIGGER` | Firebolt with trigger | projectile | 0,1,2,3,4,5 | 25 | auto |
+| `LIGHT_BULLET_TRIGGER` | Spark bolt with trigger | projectile | 0,1,2,3 |  | auto |
+| `LONG_DISTANCE_CAST` | Long-distance cast | utility | 0,1,2,4,5,6 |  | auto |
+| `SCATTER_2` | Double scatter spell | draw_many | 0,1,2 |  | auto |
+| `SCATTER_3` | Triple scatter spell | draw_many | 0,1,2,3 |  | auto |
+| `SPITTER_TIMER` | Spitter bolt with timer | projectile | 0,1,2,3 |  | auto |
+| `Y_SHAPE` | Formation - bifurcated | draw_many | 0,1,2,3 |  | auto |
+| `BUBBLESHOT_TRIGGER` | Bubble spark with trigger | projectile | 1,2,3 |  | auto |
+| `BULLET_TRIGGER` | Magic arrow with trigger | projectile | 1,2,3,4,5 |  | auto |
+| `BURST_3` | Triple spell | draw_many | 1,2,3,4,5,6 |  | auto |
+| `CIRCLE_SHAPE` | Formation - hexagon | draw_many | 1,2,3,4,5,6 |  | auto |
+| `I_SHAPE` | Formation - behind your back | draw_many | 1,2,3 |  | auto |
+| `LIGHT_BULLET_TIMER` | Spark bolt with timer | projectile | 1,2,3 |  | auto |
+| `PENTAGRAM_SHAPE` | Formation - pentagon | draw_many | 1,2,3,4,5 |  | auto |
+| `SCATTER_4` | Quadruple scatter spell | draw_many | 1,2,3,4,5,6 |  | auto |
+| `SLOW_BULLET_TIMER` | Energy orb with a timer | projectile | 1,2,3,4,5,6 |  | auto |
+| `SLOW_BULLET_TRIGGER` | Energy orb with a trigger | projectile | 1,2,3,4,5 |  | auto |
+| `TELEPORT_CAST` | Teleporting cast | utility | 1,2,4,5,6 |  | auto |
+| `T_SHAPE` | Formation - above and below | draw_many | 1,2,3,4 |  | auto |
+| `BULLET_TIMER` | Magic arrow with timer | projectile | 2,3,4,5,6 |  | auto |
+| `BURST_4` | Quadruple spell | draw_many | 2,3,4,5,6 |  | auto |
+| `HEAVY_BULLET_TIMER` | Magic bolt with timer | projectile | 2,3,4,5,6 |  | auto |
+| `HEAVY_BULLET_TRIGGER` | Magic bolt with trigger | projectile | 2,3,4,5,6 |  | auto |
+| `LIGHT_BULLET_TRIGGER_2` | Spark bolt with double trigger | projectile | 2,3,5,6,10 |  | auto |
+| `MINE_DEATH_TRIGGER` | Unstable crystal with trigger | projectile | 2,6 | 15 | auto |
+| `PIPE_BOMB_DEATH_TRIGGER` | Dormant crystal with trigger | projectile | 2,3,4,5 | 20 | auto |
+| `SPITTER_TIER_2_TIMER` | Large spitter bolt with timer | projectile | 2,3,4,5 |  | auto |
+| `SUPER_TELEPORT_CAST` | Warp cast | utility | 2,4,5,6 |  | auto |
+| `W_SHAPE` | Formation - trifurcated | draw_many | 2,3,4,5,6 |  | auto |
+| `ADD_DEATH_TRIGGER` | Add expiration trigger | other | 3,4,5,10 |  | auto |
+| `ADD_TIMER` | Add timer | other | 3,4,5,10 |  | auto |
+| `ADD_TRIGGER` | Add trigger | other | 3,4,5,10 |  | auto |
+| `TENTACLE_TIMER` | Summon Tentacle with timer | projectile | 3,4,5,6 |  | auto |
+| `SPITTER_TIER_3_TIMER` | Giant spitter bolt with timer | projectile | 4,5,6 |  | auto |
+| `BURST_8` | Octuple spell | draw_many | 5,6,10 |  | auto |
+| `BURST_X` | Myriad Spell | draw_many | 5,6,10 | 30 | review, auto |
 
 ## Healing / Movement / Defence (`support`) - 25 spells
 
@@ -309,7 +319,7 @@ Heals, shields, barriers, teleports and other utility.
 | `PROJECTILE_THUNDER_FIELD` | Projectile thunder field | static_projectile | 3,4,5,6 | 6 |  |
 | `RESET` | Wand Refresh | utility | 10 |  |  |
 
-## Interactables & consumables (`world`) - 62 spells
+## Interactables & consumables (`world`) - 60 spells
 
 Trails, rain, liquids, material spells and limited-use throwables (bombs, rocks...).
 
@@ -363,10 +373,8 @@ Trails, rain, liquids, material spells and limited-use throwables (bombs, rocks.
 | `LIQUID_TO_EXPLOSION` | Liquid Detonation | modifier | 2,3,4 |  |  |
 | `MATERIAL_ACID` | Acid | material | 2,3,4,5,6 |  | review, auto |
 | `MATERIAL_CEMENT` | Cement | material | 2,3,4,5,6 |  | auto |
-| `MINE_DEATH_TRIGGER` | Unstable crystal with trigger | projectile | 2,6 | 15 |  |
 | `OIL_TRAIL` | Oil trail | modifier | 2,3,4 |  |  |
 | `PIPE_BOMB` | Dormant crystal | projectile | 2,3,4 | 20 |  |
-| `PIPE_BOMB_DEATH_TRIGGER` | Dormant crystal with trigger | projectile | 2,3,4,5 | 20 |  |
 | `POISON_TRAIL` | Poison trail | modifier | 2,3,4 |  |  |
 | `PROPANE_TANK` | Propane tank | projectile | 2,3,4,5,6 | 10 |  |
 | `THUNDERBALL` | Thunder charge | projectile | 2,4,6,10 | 3 |  |

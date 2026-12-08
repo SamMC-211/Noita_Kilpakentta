@@ -1,0 +1,124 @@
+{
+  "id": "layer_snowy_depths",
+  "name": "Snowy Depths",
+  "author": "Claude",
+  "description": "Lumikuilu: two ice caverns stacked over a central drop, snow-capped snowrock, ice ledges, long icicles and a frozen pond you can break into. Propane tanks and oil barrels, as in the real Snowy Depths.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      326,
+      410
+    ],
+    [
+      32,
+      260
+    ],
+    [
+      521,
+      410
+    ],
+    [
+      815,
+      260
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "snowy_depths",
+    "ice",
+    "explosive"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_snowy_depths.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Snowy Depths (snowcave): snowrock, ice, snow, water; propane tanks and oil barrels from its spawn lists. The pond has a 3 px ice crust over water.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_snowcave.png",
+    "w": 512,
+    "h": 512
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 284,
+      "y": 230
+    },
+    {
+      "file": "data/entities/props/physics_propane_tank.xml",
+      "x": 563,
+      "y": 230
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 119,
+      "y": 282
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 728,
+      "y": 282
+    }
+  ],
+  "build_stats": {
+    "flood#8": {
+      "pixels": 5098
+    },
+    "naturalize#9": {
+      "top": 7470,
+      "moss": 0,
+      "roots": 0,
+      "plants": 0,
+      "patch": 55678
+    }
+  },
+  "lights": [
+    [
+      322,
+      358
+    ],
+    [
+      46,
+      214
+    ],
+    [
+      526,
+      358
+    ],
+    [
+      802,
+      214
+    ],
+    [
+      466,
+      130
+    ],
+    [
+      754,
+      406
+    ],
+    [
+      298,
+      166
+    ],
+    [
+      142,
+      418
+    ],
+    [
+      682,
+      70
+    ]
+  ]
+}

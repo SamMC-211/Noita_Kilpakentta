@@ -1,0 +1,107 @@
+{
+  "id": "wild_mines",
+  "name": "Wild: Mines & Coal Pits",
+  "author": "Claude",
+  "description": "Fight inside terrain the game generated: a frame is stamped around a random Mines / Coal Pits location (4 sites).",
+  "width": 768,
+  "height": 448,
+  "spawns": [
+    [
+      150,
+      330
+    ],
+    [
+      270,
+      170
+    ],
+    [
+      617,
+      330
+    ],
+    [
+      497,
+      170
+    ]
+  ],
+  "tags": [
+    "M",
+    "wild",
+    "mines"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\wild_mines.json",
+  "built_at": "2026-12-05 18:51",
+  "notes": "EXPERIMENTAL. Black = keep the game's own terrain. Pods guarantee safe spawns; the cavern/tunnels guarantee some room. The host picks a site per fight; enemies and loose items inside the frame are removed.",
+  "kind": "wild",
+  "edge_textures": true,
+  "decor": [],
+  "spectator": [
+    384,
+    34
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "sites": [
+    {
+      "x": 608,
+      "y": 320,
+      "biome": "coalmine"
+    },
+    {
+      "x": -32,
+      "y": 1856,
+      "biome": "excavationsite"
+    },
+    {
+      "x": 1120,
+      "y": 1856,
+      "biome": "excavationsite"
+    },
+    {
+      "x": -1184,
+      "y": 1856,
+      "biome": "excavationsite"
+    }
+  ],
+  "site_biomes": [
+    "@mines"
+  ],
+  "void_sites": [
+    {
+      "x": -4256,
+      "y": 2448,
+      "biome": "excavationsite"
+    },
+    {
+      "x": -6304,
+      "y": 2448,
+      "biome": "coalmine"
+    }
+  ],
+  "lights": [
+    [
+      154,
+      310
+    ],
+    [
+      274,
+      154
+    ],
+    [
+      586,
+      310
+    ],
+    [
+      502,
+      154
+    ],
+    [
+      382,
+      22
+    ]
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "id": "drowned_colosseum",
+  "name": "Drowned Colosseum",
+  "author": "Claude",
+  "description": "An ancient colosseum sunk into a vast cavern: stepped stands, ruined temple fronts, a great arch over the flooded pit. Oil chandeliers hang over the water and lava braziers crown the spire - spill one, light it with the other.",
+  "width": 1272,
+  "height": 720,
+  "spawns": [
+    [
+      72,
+      329
+    ],
+    [
+      372,
+      489
+    ],
+    [
+      1199,
+      329
+    ],
+    [
+      899,
+      489
+    ]
+  ],
+  "tags": [
+    "XL",
+    "natural",
+    "ruins",
+    "water",
+    "explosive",
+    "orbs",
+    "grand"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\drowned_colosseum.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "XL showpiece. Hazard combos: oil chandeliers (orbs) over the flooded pit - oil floats on water - and lava braziers (orbs) on the spire and the temple pediments to light it; explosive boxes and oil barrels on the stands (host-spawned, EW-synced props).",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 527,
+      "y": 72
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 295,
+      "y": 452
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 573,
+      "y": 402
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 141,
+      "y": 239
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 455,
+      "y": 491
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 207,
+      "y": 117
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 165,
+      "y": 103
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 321,
+      "y": 271
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 744,
+      "y": 72
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 976,
+      "y": 452
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 698,
+      "y": 402
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 1130,
+      "y": 239
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 816,
+      "y": 491
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 1064,
+      "y": 117
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 1106,
+      "y": 103
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 950,
+      "y": 271
+    }
+  ],
+  "orbs": [
+    {
+      "x": 129,
+      "y": 144,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 612,
+      "y": 191,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 300,
+      "y": 150,
+      "r": 8,
+      "t": 2,
+      "liquid": "oil"
+    },
+    {
+      "x": 505,
+      "y": 250,
+      "r": 9,
+      "t": 2,
+      "liquid": "oil"
+    },
+    {
+      "x": 1142,
+      "y": 144,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 659,
+      "y": 191,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 971,
+      "y": 150,
+      "r": 8,
+      "t": 2,
+      "liquid": "oil"
+    },
+    {
+      "x": 766,
+      "y": 250,
+      "r": 9,
+      "t": 2,
+      "liquid": "oil"
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_crypt.png",
+    "w": 512,
+    "h": 256
+  },
+  "props": [
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 260,
+      "y": 403
+    },
+    {
+      "file": "data/entities/props/physics_box_explosive.xml",
+      "x": 1011,
+      "y": 403
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 461,
+      "y": 564
+    },
+    {
+      "file": "data/entities/props/physics_barrel_oil.xml",
+      "x": 810,
+      "y": 564
+    }
+  ],
+  "build_stats": {
+    "naturalize#17": {
+      "top": 3375,
+      "moss": 149,
+      "roots": 487,
+      "plants": 97,
+      "patch": 57333
+    },
+    "naturalize#18": {
+      "top": 2052,
+      "moss": 90,
+      "roots": 394,
+      "plants": 50,
+      "patch": 66886
+    },
+    "orb#25": {
+      "liquid_px": 137,
+      "stem": 0
+    },
+    "orb#26": {
+      "liquid_px": 137,
+      "stem": 0
+    },
+    "orb#27": {
+      "liquid_px": 225,
+      "stem": 71
+    },
+    "orb#28": {
+      "liquid_px": 293,
+      "stem": 161
+    }
+  },
+  "lights": [
+    [
+      70,
+      274
+    ],
+    [
+      370,
+      442
+    ],
+    [
+      1198,
+      274
+    ],
+    [
+      898,
+      442
+    ],
+    [
+      550,
+      310
+    ],
+    [
+      658,
+      538
+    ],
+    [
+      622,
+      118
+    ],
+    [
+      382,
+      250
+    ],
+    [
+      874,
+      262
+    ],
+    [
+      1006,
+      154
+    ],
+    [
+      178,
+      142
+    ],
+    [
+      202,
+      382
+    ],
+    [
+      730,
+      382
+    ],
+    [
+      1066,
+      394
+    ],
+    [
+      826,
+      94
+    ],
+    [
+      430,
+      82
+    ]
+  ]
+}

@@ -4,8 +4,8 @@ Paint with the palette from vendor/palette/ (pencil tool, no anti-aliasing). Mar
 pixel of the spawn marker colour (#FF00FF) where the player's feet should stand. Fully transparent pixels become air.
 
 Usage (project root):
-  .venv\\Scripts\\python tools\\arena\\import_png.py arenas_src\\hand\\my_arena.png --name "My Arena" --author Sam
-  options: --id my_arena (default: file name)  --players 2 4  --tags small,caves  --keep-transparent  --dry
+  .venv\\Scripts\\python tools\\arena\\import_png.py arenas_src\\hand\\my_map.png --name "My Map" --author NAME
+  options: --id my_map (default: file name)  --players 2 4  --tags small,caves  --keep-transparent  --dry
 
 Writes mods/noita_kilpakentta/files/arenas/<id>/..., refreshes the index and renders arenas_src/previews/<id>.png.
 """

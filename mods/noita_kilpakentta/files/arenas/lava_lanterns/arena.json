@@ -1,0 +1,191 @@
+{
+  "id": "lava_lanterns",
+  "name": "Lava Lanterns",
+  "author": "Claude",
+  "description": "A wide volcanic hall of dense rock: glass lanterns of lava hang on steel chains over a stone arch, braziers smoulder on basalt columns. Break one over your rival and the floor turns to fire - the small pools on the mesas cool lava into rock.",
+  "width": 896,
+  "height": 480,
+  "spawns": [
+    [
+      110,
+      349
+    ],
+    [
+      270,
+      205
+    ],
+    [
+      785,
+      349
+    ],
+    [
+      625,
+      205
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "volcanic",
+    "open",
+    "lava",
+    "orbs"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\lava_lanterns.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Hazard orbs (op 'orb', glass nk_orb_glass): the first hole shatters the whole orb in game (scripts/arena/orbs.lua). Built from lava-proof rock (rock_hard, rock_hard_border, lavarock_static: none melts); lava meeting the mesa pools turns into rock.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "orbs": [
+    {
+      "x": 300,
+      "y": 110,
+      "r": 8,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 404,
+      "y": 158,
+      "r": 7,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 176,
+      "y": 294,
+      "r": 7,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 150,
+      "y": 118,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 252,
+      "y": 248,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 595,
+      "y": 110,
+      "r": 8,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 491,
+      "y": 158,
+      "r": 7,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 719,
+      "y": 294,
+      "r": 7,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 745,
+      "y": 118,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    },
+    {
+      "x": 643,
+      "y": 248,
+      "r": 6,
+      "t": 2,
+      "liquid": "lava"
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_cave_04_alt7.png",
+    "w": 512,
+    "h": 256
+  },
+  "build_stats": {
+    "naturalize#11": {
+      "top": 0,
+      "moss": 0,
+      "roots": 0,
+      "plants": 0,
+      "patch": 71756
+    },
+    "orb#12": {
+      "liquid_px": 225,
+      "stem": 28
+    },
+    "orb#13": {
+      "liquid_px": 177,
+      "stem": 87
+    },
+    "orb#14": {
+      "liquid_px": 177,
+      "stem": 0
+    },
+    "orb#15": {
+      "liquid_px": 137,
+      "stem": 10
+    },
+    "orb#16": {
+      "liquid_px": 137,
+      "stem": 17
+    }
+  },
+  "lights": [
+    [
+      106,
+      298
+    ],
+    [
+      274,
+      154
+    ],
+    [
+      790,
+      298
+    ],
+    [
+      622,
+      154
+    ],
+    [
+      94,
+      118
+    ],
+    [
+      370,
+      370
+    ],
+    [
+      826,
+      70
+    ],
+    [
+      454,
+      106
+    ],
+    [
+      586,
+      370
+    ]
+  ]
+}

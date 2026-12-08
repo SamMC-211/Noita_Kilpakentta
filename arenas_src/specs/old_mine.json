@@ -1,0 +1,302 @@
+{
+  "id": "old_mine",
+  "name": "Old Mine",
+  "author": "Claude",
+  "description": "Abandoned mine: shafts through solid rock with wooden supports, a mine-cart rail, coal seams, a flooded sump and a plank back wall.",
+  "size": "L",
+  "seed": 61,
+  "symmetry": "mirror_x",
+  "border": {
+    "material": "nk_arena_wall",
+    "thickness": 8
+  },
+  "fill": "air",
+  "backdrop": "data/weather_gfx/background_coalmine.png",
+  "edge_textures": true,
+  "ops": [
+    {
+      "op": "terrain",
+      "material": "rock_static",
+      "region": [
+        8,
+        8,
+        832,
+        464
+      ],
+      "density": 0.88,
+      "scale": 60,
+      "seed": 62
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          20,
+          150
+        ],
+        [
+          200,
+          156
+        ],
+        [
+          424,
+          150
+        ]
+      ],
+      "radius": 16,
+      "wobble": 0.15,
+      "drift": 3,
+      "seed": 63
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          20,
+          330
+        ],
+        [
+          220,
+          336
+        ],
+        [
+          424,
+          330
+        ]
+      ],
+      "radius": 17,
+      "wobble": 0.15,
+      "drift": 3,
+      "seed": 64
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          120,
+          60
+        ],
+        [
+          126,
+          150
+        ],
+        [
+          118,
+          250
+        ],
+        [
+          124,
+          330
+        ]
+      ],
+      "radius": 13,
+      "wobble": 0.2,
+      "drift": 4,
+      "seed": 65
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          330,
+          150
+        ],
+        [
+          336,
+          240
+        ],
+        [
+          330,
+          330
+        ]
+      ],
+      "radius": 14,
+      "wobble": 0.2,
+      "drift": 4,
+      "seed": 66
+    },
+    {
+      "op": "cavern",
+      "cx": 424,
+      "cy": 240,
+      "rx": 58,
+      "ry": 44,
+      "seed": 67
+    },
+    {
+      "op": "rect",
+      "x": 20,
+      "y": 168,
+      "w": 404,
+      "h": 3,
+      "material": "wood_static"
+    },
+    {
+      "op": "rect",
+      "x": 20,
+      "y": 351,
+      "w": 404,
+      "h": 3,
+      "material": "steel_static"
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 130,
+      "w": 4,
+      "h": 20,
+      "material": "wood_static",
+      "_why": "CR-044: no longer seals off part of the mine"
+    },
+    {
+      "op": "rect",
+      "x": 54,
+      "y": 128,
+      "w": 18,
+      "h": 4,
+      "material": "wood_static"
+    },
+    {
+      "op": "rect",
+      "x": 230,
+      "y": 132,
+      "w": 4,
+      "h": 18,
+      "material": "wood_static",
+      "_why": "CR-044: no longer seals off part of the mine"
+    },
+    {
+      "op": "rect",
+      "x": 224,
+      "y": 130,
+      "w": 18,
+      "h": 4,
+      "material": "wood_static"
+    },
+    {
+      "op": "rect",
+      "x": 60,
+      "y": 312,
+      "w": 4,
+      "h": 20,
+      "material": "wood_static",
+      "_why": "CR-044: no longer seals off part of the mine"
+    },
+    {
+      "op": "rect",
+      "x": 54,
+      "y": 310,
+      "w": 18,
+      "h": 4,
+      "material": "wood_static"
+    },
+    {
+      "op": "rect",
+      "x": 250,
+      "y": 314,
+      "w": 4,
+      "h": 18,
+      "material": "wood_static",
+      "_why": "CR-044: no longer seals off part of the mine"
+    },
+    {
+      "op": "rect",
+      "x": 244,
+      "y": 312,
+      "w": 18,
+      "h": 4,
+      "material": "wood_static"
+    },
+    {
+      "op": "rect",
+      "x": 100,
+      "y": 238,
+      "w": 16,
+      "h": 4,
+      "material": "wood_static",
+      "_why": "CR-044: no longer seals off part of the mine"
+    },
+    {
+      "op": "rect",
+      "x": 300,
+      "y": 236,
+      "w": 32,
+      "h": 4,
+      "material": "wood_static",
+      "_why": "CR-044: no longer seals off part of the mine"
+    },
+    {
+      "op": "clear",
+      "shape": "rect",
+      "x": 106,
+      "y": 166,
+      "w": 36,
+      "h": 8,
+      "_why": "CR-044: hatch where the west shaft crosses the wooden walkway"
+    },
+    {
+      "op": "clear",
+      "shape": "rect",
+      "x": 316,
+      "y": 166,
+      "w": 36,
+      "h": 8,
+      "_why": "CR-044: hatch where the inner shaft crosses the wooden walkway"
+    },
+    {
+      "op": "tunnel",
+      "points": [
+        [
+          424,
+          290
+        ],
+        [
+          424,
+          440
+        ]
+      ],
+      "radius": 12,
+      "wobble": 0.2,
+      "drift": 2,
+      "seed": 68
+    },
+    {
+      "op": "pool",
+      "x": 396,
+      "y": 440,
+      "w": 28,
+      "h": 10,
+      "material": "water",
+      "rim": 4,
+      "rim_material": "rock_static"
+    },
+    {
+      "op": "spikes",
+      "material": "rock_static",
+      "down": 0.02,
+      "up": 0.0,
+      "seed": 69
+    },
+    {
+      "op": "naturalize",
+      "preset": "mine",
+      "seed": 70
+    }
+  ],
+  "spawns": {
+    "auto": true,
+    "count": 4
+  },
+  "tags": [
+    "L",
+    "natural",
+    "mine",
+    "tunnels",
+    "water"
+  ],
+  "players": [
+    2,
+    4
+  ],
+  "notes": "Wooden beams burn; the steel rail does not. The sump connects the lower shaft to a small pool."
+}

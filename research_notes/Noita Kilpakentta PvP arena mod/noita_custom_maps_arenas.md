@@ -652,11 +652,28 @@ Entangled Worlds (EW) syncs terrain as material runs in 128×128 areas around ea
   - Physics-body pixels (`CELL_TYPE_SOLID`) are not synced as terrain. Box2D props need EW entity sync (or should be avoided) in a PvP arena.
 - **Spawn functions under EW.** Custom-named spawn functions (`spawn_point`, lamps and so on) run locally on every peer. That suits markers, but physics props spawned that way are created once per peer and are not shared entities. Spawn shared props via a host-authoritative path.
 - **Reset under EW.** The safest approach is a coordinated re-stamp on all peers, or on the host with EW sync propagating it. A `BiomeMapLoad_KeepPlayer` reload mid-session is untested with EW's chunk ownership and `world_num` checks.
+  - **Superseded 2026-12-04** (traced in the proxy source below, and seen in the second multiplayer session, CR-041): a re-stamp on all peers does **not** stick. EW's stored copy of a chunk overwrites the stamp whenever a peer takes authority of the chunk or starts listening to it, and that happens chunk by chunk as players move, also mid-fight. Only the chunk's current authority can change EW's copy, and a mod can't see or request authority. Hence D71: a fresh spot every fight, where EW has no copy yet.
 - **Map-pack API.** Noita Arena has no formal API. The workable pattern is `ModLuaFileAppend("mods/evaisa.arena/content/data.lua", "mods/<pack>/data_append.lua")` with a table shaped like the kasuron sample. This is inferred from the sample file and the `ModLuaFileAppend` semantics, not documented by Noita Arena.
 
 ### Gaps
 - No official Noita Arena documentation of third-party map packs was found. docs.evaisa.dev was mentioned in search results but not read.
-- How EW's proxy (Rust side) arbitrates chunk authority by the transmitted priority bytes was not traced.
+- ~~How EW's proxy (Rust side) arbitrates chunk authority by the transmitted priority bytes was not traced.~~ Traced
+  2026-12-04 in the proxy's `master` source (`noita_proxy/src/net/world.rs`, `world/world_model.rs`, `net.rs`; the
+  installed EW is 1.6.8, so details may differ):
+  - **Authority per 128-px chunk, arbitrated by the host** (`authority_map`). A peer that loads a chunk sends
+    `RequestAuthority { priority }`. Nobody holds it: granted. Otherwise it is taken over only by a lower (better)
+    priority byte, or the peer becomes a **listener** of the holder. Distance plays no part beyond unloading.
+  - **The host keeps a stored copy of every chunk** (`chunk_storage`, RLE). It is written to the save (`world_chunks`)
+    when the host's EW app shuts down and loaded again at start. It is refreshed only when the authority gives the
+    chunk up (`RelinquishAuthority`, `UpdateStorage` on transfer, `GetChunk`), not while it is held.
+  - **Overwrites:** `GotAuthority` carries the stored copy, if there is one, and `apply_chunk_data` writes it over the
+    new authority's game. A new listener gets the authority's full chunk (`ListenInitialResponse`), which overwrites its
+    own. An unstored chunk is granted with `None`: the peer keeps what its game has and reports it (`UpdateStorage`).
+  - **Only the authority's edits travel**, as per-chunk diffs to its listeners (`add_end`). A non-authority's local
+    edit is sent nowhere and is lost at the next full snapshot.
+  - **No region reset:** the `cut_through_world*` / `flush_exp` messages only edit the local proxy's storage. The only
+    "forget" is the whole world: `reset_world` (one local proxy), `StartGame { init: false }`, or `end_run` (game over:
+    reset plus `world_num + 1`). No message lets the game claim authority over a region or overwrite EW's copy of it.
 - Whether EW 1.6.2 handles `BiomeMapLoad_KeepPlayer` or custom `BIOME_MAP` mods gracefully is unknown.
 
 ---

@@ -30,8 +30,58 @@ FORBIDDEN = [
     (re.compile(r"(?<![\w.])loadfile\s*\("), "loadfile is unavailable in safe mods"),
     (re.compile(r"\bffi\b"), "LuaJIT ffi is unavailable in safe mods"),
 ]
+VANILLA_KEYS = ("no_progress_flags_",)   # vanilla run flags the mod sets on purpose
 PREFIX_CALLS = re.compile(r"\b(GameAddFlagRun|GameRemoveFlagRun|GlobalsSetValue|AddFlagPersistent)\s*\(\s*\"([^\"]+)\"")
 COMMENT = re.compile(r"--\[(=*)\[.*?\]\1\]|--[^\n]*", re.S)
+
+
+LONG_OPEN = re.compile(r"\[(=*)\[")
+
+
+def raw_newlines_in_strings(src: str) -> list[int]:
+    """Lines where a short string ("..." or '...') runs over a raw line break. Real Lua rejects that ("unfinished
+    string") but luaparser accepts it - settings.lua once shipped like that and the game refused to load it."""
+    bad, i, n, line = [], 0, len(src), 1
+    while i < n:
+        c = src[i]
+        if c == "\n":
+            line += 1
+            i += 1
+        elif src.startswith("--", i):
+            m = LONG_OPEN.match(src, i + 2)
+            if m:                                           # --[[ long comment ]]
+                end = src.find("]" + m.group(1) + "]", m.end())
+                end = n if end < 0 else end + len(m.group(1)) + 2
+            else:                                           # -- line comment
+                end = src.find("\n", i)
+                end = n if end < 0 else end
+            line += src.count("\n", i, end)
+            i = end
+        elif c == "[" and LONG_OPEN.match(src, i):          # [[ long string ]]
+            m = LONG_OPEN.match(src, i)
+            end = src.find("]" + m.group(1) + "]", m.end())
+            end = n if end < 0 else end + len(m.group(1)) + 2
+            line += src.count("\n", i, end)
+            i = end
+        elif c in "\"'":
+            j, broken = i + 1, False
+            while j < n and src[j] != c:
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == "\n":
+                    bad.append(line)
+                    broken = True
+                    break
+                j += 1
+            if broken:
+                return bad                                  # like Lua itself: stop at the first one
+            else:
+                line += src.count("\n", i, min(j, n))       # escaped line breaks inside the string
+                i = j + 1
+        else:
+            i += 1
+    return bad
 
 
 def check(path: Path) -> tuple[list[str], list[str]]:
@@ -41,13 +91,15 @@ def check(path: Path) -> tuple[list[str], list[str]]:
         ast.parse(src)
     except Exception as e:  # luaparser raises various exception types
         errors.append(f"syntax: {str(e).splitlines()[0][:200]}")
+    for line in raw_newlines_in_strings(src):
+        errors.append(f"line {line}: unfinished string (a raw line break inside quotes - use \\n)")
     code = COMMENT.sub("", src)
     for rx, msg in FORBIDDEN:
         for m in rx.finditer(code):
             line = code.count("\n", 0, m.start()) + 1
             errors.append(f"line {line}: {msg}")
     for m in PREFIX_CALLS.finditer(code):
-        if not m.group(2).startswith("nk_"):
+        if not m.group(2).startswith("nk_") and not m.group(2).startswith(VANILLA_KEYS):
             line = code.count("\n", 0, m.start()) + 1
             warnings.append(f"line {line}: {m.group(1)}(\"{m.group(2)}\") - prefix mod-owned keys with 'nk_'")
     return errors, warnings

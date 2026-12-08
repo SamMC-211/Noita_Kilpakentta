@@ -1,0 +1,227 @@
+{
+  "id": "healing_nexus",
+  "name": "The Healing Nexus",
+  "author": "Claude",
+  "description": "An overgrown sanctuary around an ancient stone font. Healing bolts rain from its spout onto the mound at the heart of the cavern: hold the stream to outlast your rival, or knock them out of the rain. Winding tunnels through the shelves link the high ground with the floor.",
+  "width": 1272,
+  "height": 720,
+  "spawns": [
+    [
+      59,
+      149
+    ],
+    [
+      56,
+      569
+    ],
+    [
+      1212,
+      149
+    ],
+    [
+      1215,
+      569
+    ]
+  ],
+  "tags": [
+    "XL",
+    "natural",
+    "jungle",
+    "fountain",
+    "gimmick",
+    "water"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\healing_nexus.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Layout from the user's sketch arenas_src/drawn_arena_mockups/Healing Nexus.png (2026-12-03). The font (unbreakable nk_temple_wall) hangs from the ceiling; its heal fountain (op 'fountain', scripts/arena/fountains.lua) rains the game's healing bolts onto the central mound from FIGHT! until sudden death. Each side: a shelf from the wall with a zig-zag tunnel near the wall linking the upper and lower halves (cleared again after the dressing pass so a player fits); two stepping ledges lead from the floor to the tunnel's lower mouth; a floating island in the upper cave, a rock on the shelf and a boulder on the floor for cover; a spring pool on the floor puts out fires.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 441,
+      "y": 343
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 153,
+      "y": 344
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 355,
+      "y": 45
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 141,
+      "y": 103
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 553,
+      "y": 356
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 379,
+      "y": 336
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 33,
+      "y": 397
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 247,
+      "y": 333
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 201,
+      "y": 495
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 830,
+      "y": 343
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 1118,
+      "y": 344
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 916,
+      "y": 45
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 1130,
+      "y": 103
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 718,
+      "y": 356
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 892,
+      "y": 336
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_short.xml",
+      "x": 1238,
+      "y": 397
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine_long.xml",
+      "x": 1024,
+      "y": 333
+    },
+    {
+      "file": "data/entities/verlet_chains/vines/verlet_vine.xml",
+      "x": 1070,
+      "y": 495
+    }
+  ],
+  "fountains": [
+    {
+      "x": 636,
+      "y": 275
+    }
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_rainforest.png",
+    "w": 512,
+    "h": 256
+  },
+  "build_stats": {
+    "flood#10": {
+      "pixels": 448
+    },
+    "naturalize#12": {
+      "top": 17748,
+      "moss": 822,
+      "roots": 2773,
+      "plants": 300,
+      "patch": 121933
+    }
+  },
+  "lights": [
+    [
+      58,
+      94
+    ],
+    [
+      58,
+      514
+    ],
+    [
+      1210,
+      94
+    ],
+    [
+      1210,
+      514
+    ],
+    [
+      670,
+      310
+    ],
+    [
+      838,
+      118
+    ],
+    [
+      982,
+      370
+    ],
+    [
+      310,
+      502
+    ],
+    [
+      478,
+      418
+    ],
+    [
+      1162,
+      262
+    ],
+    [
+      442,
+      142
+    ],
+    [
+      262,
+      202
+    ],
+    [
+      838,
+      478
+    ],
+    [
+      118,
+      346
+    ],
+    [
+      1042,
+      130
+    ],
+    [
+      1030,
+      538
+    ]
+  ]
+}

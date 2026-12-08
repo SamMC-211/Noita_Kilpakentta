@@ -1,0 +1,33 @@
+{
+  "id": "layer_snowy_depths",
+  "name": "Snowy Depths",
+  "author": "Claude",
+  "description": "Lumikuilu: two ice caverns stacked over a central drop, snow-capped snowrock, ice ledges, long icicles and a frozen pond you can break into. Propane tanks and oil barrels, as in the real Snowy Depths.",
+  "size": "L",
+  "seed": 301,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "backdrop": "data/weather_gfx/background_snowcave.png",
+  "edge_textures": true,
+  "ops": [
+    { "op": "terrain", "material": "snowrock_static", "region": [8, 8, 832, 464], "density": 0.47, "scale": 66, "seed": 302,
+      "edge_solid": 0.6, "edge_width": 44, "floor": 0.5, "ceiling": 0.35,
+      "open": [[424, 128, 170, 58, 1.0], [424, 330, 220, 68, 1.0], [122, 232, 74, 52, 0.8]] },
+    { "op": "tunnel", "points": [[424, 150], [420, 240], [424, 320]], "radius": 22, "seed": 303 },
+    { "op": "tunnel", "points": [[26, 252], [140, 240], [300, 300]], "radius": 14, "seed": 304 },
+    { "op": "tunnel", "points": [[150, 100], [280, 120], [330, 130]], "radius": 13, "seed": 305 },
+    { "op": "ledge", "x": 76, "y": 172, "w": 74, "thickness": 7, "material": "ice_static", "seed": 306 },
+    { "op": "ledge", "x": 270, "y": 236, "w": 70, "thickness": 8, "material": "snowrock_static", "seed": 307 },
+    { "op": "cavern", "cx": 424, "cy": 440, "rx": 112, "ry": 22, "roughness": 0.12, "seed": 308 },
+    { "op": "spikes", "material": "ice_static", "down": 0.06, "up": 0.006, "down_len": [6, 30], "seed": 309 },
+    { "op": "flood", "x": 424, "y": 452, "level": 432, "material": "water", "freeze": 3, "max_pixels": 9000 },
+    { "op": "naturalize", "preset": "frost", "seed": 310 },
+    { "op": "props", "entities": ["data/entities/props/physics_propane_tank.xml"], "count": 1, "seed": 311 },
+    { "op": "props", "entities": ["data/entities/props/physics_barrel_oil.xml"], "count": 1, "seed": 312 }
+  ],
+  "spawns": { "auto": true, "count": 4 },
+  "tags": ["L", "natural", "layer", "snowy_depths", "ice", "explosive"],
+  "players": [2, 4],
+  "notes": "Snowy Depths (snowcave): snowrock, ice, snow, water; propane tanks and oil barrels from its spawn lists. The pond has a 3 px ice crust over water."
+}

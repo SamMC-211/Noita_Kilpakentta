@@ -1,0 +1,27 @@
+{
+  "id": "sky_isles",
+  "name": "Sky Isles",
+  "author": "Claude",
+  "description": "Grassy floating islands in open sky (no back wall, so the real sky shows), ragged rock undersides with hanging roots and vines, a wide meadow island at the bottom.",
+  "size": "L",
+  "seed": 51,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "edge_textures": true,
+  "ops": [
+    { "op": "ledge", "x": 60, "y": 400, "w": 728, "thickness": 44, "taper": 0.25, "bump": 3, "drips": 10, "seed": 52 },
+    { "op": "ledge", "x": 50, "y": 286, "w": 150, "thickness": 34, "taper": 0.8, "bump": 2.5, "drips": 6, "seed": 53 },
+    { "op": "ledge", "x": 250, "y": 220, "w": 120, "thickness": 30, "taper": 0.8, "bump": 2.5, "drips": 5, "seed": 54 },
+    { "op": "ledge", "x": 110, "y": 140, "w": 110, "thickness": 26, "taper": 0.9, "bump": 2, "drips": 4, "seed": 55 },
+    { "op": "ledge", "x": 360, "y": 110, "w": 128, "thickness": 30, "taper": 0.9, "bump": 2, "drips": 5, "seed": 56 },
+    { "op": "ledge", "x": 380, "y": 318, "w": 88, "thickness": 18, "taper": 0.9, "bump": 2, "drips": 3, "seed": 57 },
+    { "op": "spikes", "material": "rock_static", "down": 0.06, "up": 0.0, "down_len": [8, 30], "seed": 58 },
+    { "op": "naturalize", "preset": "sky", "seed": 59 },
+    { "op": "vines", "count": 10, "seed": 60 }
+  ],
+  "spawns": { "auto": true, "count": 4 },
+  "tags": ["L", "natural", "open", "sky"],
+  "players": [2, 4],
+  "notes": "No background on purpose: arenas sit in the sky (y ~ -3400), so the real Noita sky and clouds show behind."
+}

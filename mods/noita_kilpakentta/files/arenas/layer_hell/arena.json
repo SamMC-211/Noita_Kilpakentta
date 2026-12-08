@@ -1,0 +1,97 @@
+{
+  "id": "layer_hell",
+  "name": "The Work (Hell)",
+  "author": "Claude",
+  "description": "Helvetti: twisted hell rock studded with skull rock and green end slime, red hell-plants, stalactites dripping over a wide lake of lava. One wrong step is final.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      95,
+      434
+    ],
+    [
+      347,
+      238
+    ],
+    [
+      752,
+      434
+    ],
+    [
+      500,
+      238
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "layer",
+    "hell",
+    "lava"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\layer_hell.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "The Work / Hell (the_end biome): the_end rock, skull rock, end slime, red plants, lava lake.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_the_end.png",
+    "w": 256,
+    "h": 256
+  },
+  "build_stats": {
+    "flood#8": {
+      "pixels": 9322
+    },
+    "naturalize#9": {
+      "top": 0,
+      "moss": 0,
+      "roots": 0,
+      "plants": 0,
+      "patch": 38614
+    }
+  },
+  "lights": [
+    [
+      118,
+      406
+    ],
+    [
+      346,
+      190
+    ],
+    [
+      730,
+      406
+    ],
+    [
+      502,
+      190
+    ],
+    [
+      670,
+      142
+    ],
+    [
+      142,
+      94
+    ],
+    [
+      370,
+      418
+    ],
+    [
+      550,
+      406
+    ]
+  ]
+}

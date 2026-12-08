@@ -1,0 +1,28 @@
+<Biome>
+  <!--
+    Noita Kilpakentta arena world (Phase 2b): an empty void. No wang template, the coarse map is "not terrain"
+    everywhere (like the vanilla sky biome), no materials, no vegetation, and a biome script where nothing spawns.
+    Registered by init.lua (appended to data/biome/_biomes_all.xml); placed by files/world/biome_map.lua.
+  -->
+  <Topology
+    name="Kilpakentta"
+    type="BIOME_WANG_TILE"
+    background_image=""
+    limit_background_image="0"
+    wang_template_file=""
+    lua_script="mods/noita_kilpakentta/files/world/biomes/nk_void.lua"
+    wang_map_width="256"
+    wang_map_height="256"
+    coarse_map_not_terrain="1"
+    coarse_map_cell_count_always_zero="1"
+    noise_biome_edges="0"
+    skip_edge_textures="1"
+    audio_ambience="snowcave"
+    >
+  </Topology>
+
+  <Materials
+    name="nk_void"
+    >
+  </Materials>
+</Biome>

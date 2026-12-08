@@ -76,6 +76,13 @@ def resolve(mats: list[dict], en: dict) -> dict[str, dict]:
             return look(by_name[m["parent"]], depth + 1)
         return None
 
+    def texture(m: dict, depth: int = 0):
+        if m["texture"]:
+            return m["texture"]
+        if m["parent"] and m["parent"] in by_name and depth < 20:
+            return texture(by_name[m["parent"]], depth + 1)
+        return None
+
     out = {}
     for m in mats:
         wang_raw = m["attrs"].get("wang_color")
@@ -89,6 +96,7 @@ def resolve(mats: list[dict], en: dict) -> dict[str, dict]:
             "wang_raw": wang_raw,
             "rgb": wang[2:] if wang else None,
             "look": look(m),
+            "texture": texture(m),         # path inside data.wak; previews tile it (local only, never shipped)
             "tags": tags,
             "cell_type": get(m, "cell_type"),
             "liquid_static": get(m, "liquid_static"),

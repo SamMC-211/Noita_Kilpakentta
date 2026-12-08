@@ -1,7 +1,7 @@
 """Generate arenas from JSON specs (arenas_src/specs/*.json) into the mod.
 
 Usage (project root):
-  .venv\\Scripts\\python tools\\arena\\generate.py arenas_src\\specs\\twin_spires.json
+  .venv\\Scripts\\python tools\\arena\\generate.py arenas_src\\specs\\layer_mines.json
   .venv\\Scripts\\python tools\\arena\\generate.py --all            # every spec in arenas_src/specs
   .venv\\Scripts\\python tools\\arena\\generate.py spec.json --dry   # validate + preview only, don't write into the mod
 
@@ -17,7 +17,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from arenalib import ARENAS_SRC, build_from_spec, load_palette, rebuild_index, render_preview, validate, write_arena  # noqa: E402
+from arenalib import (ARENAS_SRC, build_from_spec, load_palette, rebuild_index, render_preview, validate,  # noqa: E402
+                      write_arena, write_shared_assets)
 
 
 def main() -> int:
@@ -50,6 +51,7 @@ def main() -> int:
             out = write_arena(arena, pal)
             print(f"   wrote  : {out}")
     if not args.dry:
+        print(f"shared : {write_shared_assets()}")
         print(f"index  : {rebuild_index()}")
     return 1 if failed else 0
 

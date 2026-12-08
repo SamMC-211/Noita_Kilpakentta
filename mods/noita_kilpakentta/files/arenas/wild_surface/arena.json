@@ -1,0 +1,137 @@
+{
+  "id": "wild_surface",
+  "name": "Wild: Surface",
+  "author": "Claude",
+  "description": "Frame around ground level in the forest / desert / snowy surface far from the start: trees, grass, open sky.",
+  "width": 768,
+  "height": 448,
+  "spawns": [
+    [
+      150,
+      300
+    ],
+    [
+      270,
+      200
+    ],
+    [
+      617,
+      300
+    ],
+    [
+      497,
+      200
+    ]
+  ],
+  "tags": [
+    "M",
+    "wild",
+    "surface",
+    "open"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\wild_surface.json",
+  "built_at": "2026-12-05 18:51",
+  "notes": "EXPERIMENTAL. Black = keep the game's own terrain. Pods guarantee safe spawns; the cavern/tunnels guarantee some room. The host picks a site per fight; enemies and loose items inside the frame are removed. CR-044: a central cavern and tunnels join the pods (they could be buried in a hillside).",
+  "kind": "wild",
+  "edge_textures": true,
+  "decor": [],
+  "spectator": [
+    384,
+    34
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "sites": [
+    {
+      "x": 3552,
+      "y": 0,
+      "biome": "hills"
+    },
+    {
+      "x": 4640,
+      "y": -192,
+      "biome": "hills"
+    },
+    {
+      "x": -5088,
+      "y": 0,
+      "biome": "winter"
+    },
+    {
+      "x": 5728,
+      "y": 0,
+      "biome": "desert"
+    },
+    {
+      "x": -6240,
+      "y": 0,
+      "biome": "winter"
+    },
+    {
+      "x": 6880,
+      "y": 0,
+      "biome": "desert"
+    },
+    {
+      "x": -7392,
+      "y": 0,
+      "biome": "winter"
+    },
+    {
+      "x": -8544,
+      "y": 0,
+      "biome": "winter"
+    },
+    {
+      "x": -10720,
+      "y": 0,
+      "biome": "winter"
+    },
+    {
+      "x": -11808,
+      "y": -192,
+      "biome": "winter"
+    },
+    {
+      "x": 12256,
+      "y": 0,
+      "biome": "desert"
+    },
+    {
+      "x": 14816,
+      "y": 0,
+      "biome": "desert"
+    }
+  ],
+  "site_biomes": [
+    "@surface"
+  ],
+  "void_sites": [],
+  "lights": [
+    [
+      154,
+      286
+    ],
+    [
+      274,
+      190
+    ],
+    [
+      622,
+      286
+    ],
+    [
+      502,
+      190
+    ],
+    [
+      382,
+      22
+    ]
+  ]
+}

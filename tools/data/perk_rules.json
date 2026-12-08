@@ -3,10 +3,11 @@
     "Curation rules for the perk pick (Holy Mountain perks). EDIT THIS FILE, then run: .venv\\Scripts\\python tools\\data\\build_catalogs.py",
     "Output: mods/noita_kilpakentta/files/data/perk_catalog.lua (generated) + docs/generated/perk_catalog.md",
     "Perks with not_in_default_perk_pool=true in vanilla are excluded automatically.",
+    "off_by_default: allowed, but out of the draft pool until the host switches them on in the pool editor (Perks tab).",
     "Also check EW's docs/perks_that_dont_work_properly.md (GitHub) before shipping a perk - see IMPLEMENTATION_PLAN Phase 7."
   ],
   "banned": {
-    "PEACE_WITH_GODS": "PvE only", "ATTRACT_ITEMS": "PvE/economy", "NO_WAND_EDITING": "breaks the edit window",
+    "PEACE_WITH_GODS": "PvE only", "ATTRACT_ITEMS": "PvE/economy", "NO_WAND_EDITING": "takes away wand editing, which every player has at all times (0.3.19)",
     "GOLD_IS_FOREVER": "no economy", "EXPLODING_GOLD": "no economy", "EXTRA_MONEY": "no economy",
     "EXTRA_MONEY_TRICK_KILL": "no economy", "TRICK_BLOOD_MONEY": "no economy", "EXPLODING_CORPSES": "PvE only",
     "INVISIBILITY": "unfair in PvP", "GLOBAL_GORE": "cosmetic", "REMOVE_FOG_OF_WAR": "visibility is handled by the mode",
@@ -18,7 +19,7 @@
     "DEATH_GHOST": "companion (entity sync risk)", "ANGRY_GHOST": "companion (entity sync risk)",
     "HUNGRY_GHOST": "companion (entity sync risk)", "LUKKI_MINION": "companion (entity sync risk)",
     "CORDYCEPS": "fungal spread", "FUNGAL_DISEASE": "fungal spread",
-    "EDIT_WANDS_EVERYWHERE": "wand editing is limited to the edit window", "EXTRA_PERK": "breaks fixed pick counts",
+    "EDIT_WANDS_EVERYWHERE": "every player can edit wands anywhere already (0.3.19, Mod Settings > Match & fights > Wand editing)", "EXTRA_PERK": "breaks fixed pick counts",
     "PERKS_LOTTERY": "breaks fixed pick counts", "EXTRA_SHOP_ITEM": "no shop", "GAMBLE": "can roll banned perks (patch first)",
     "ALWAYS_CAST": "can roll banned spells (patch to use the draft pool first)",
     "SAVING_GRACE": "conflicts with the mode's death handling (re-implement first)",
@@ -26,6 +27,11 @@
     "TELEPORTITIS": "random teleports", "TELEPORTITIS_DODGE": "random teleports",
     "MEGA_BEAM_STONE": "spawns an item", "HEARTS_MORE_EXTRA_HP": "no heart pickups", "ADVENTURER": "PvE exploration perk",
     "ABILITY_ACTIONS_MATERIALIZED": "odd interaction with spell handling (verify first)"
+  },
+  "off_by_default": {
+    "GLASS_CANNON": "out of the default draft pool (user 2026-12-06) - switch it on in the pool editor",
+    "PROJECTILE_HOMING": "out of the default draft pool (user 2026-12-06: every cast homing) - switch it on in the pool editor",
+    "BREATH_UNDERWATER": "out of the default draft pool (user 2026-12-07): the mod's own water perk (Child of the Deep) replaces it - switch it on in the pool editor"
   },
   "review": [
     "UNLIMITED_SPELLS", "PROJECTILE_HOMING", "CRITICAL_HIT", "RISKY_CRITICAL", "VAMPIRISM", "GLASS_CANNON",

@@ -1,0 +1,11 @@
+<Entity tags="nk_arena_light,ew_no_enemy_sync">
+  <!-- Warm lamp placed on a grid inside arenas (lighting mode "no_fog"); local-only cosmetics. -->
+  <LightComponent
+    _enabled="1"
+    radius="260"
+    r="255"
+    g="236"
+    b="210"
+    fade_out_time="0" >
+  </LightComponent>
+</Entity>

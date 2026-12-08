@@ -33,15 +33,44 @@ function M.get(id)
 	return nil
 end
 
--- Arenas whose tags contain any of `tags` (nil/empty = all).
+function M.is_wild(a)
+	return a ~= nil and a.kind == "wild"
+end
+
+-- usable in this run's world? (wild arenas need sites there: e.g. the surface one has none in the arena world)
+function M.usable(a)
+	if not M.is_wild(a) then return true end
+	local world_mode = dofile_once("mods/noita_kilpakentta/files/scripts/world/world_mode.lua")
+	local sites = a.sites
+	if world_mode.is_arena() then sites = a.void_sites end
+	return sites ~= nil and #sites > 0
+end
+
+-- Arenas whose tags contain any of `tags` (case-insensitive). nil/empty = every DESIGNED arena: wild arenas
+-- (experimental, they teleport everyone across the world) join the random pool only when asked for by tag ("wild").
 function M.filter(tags)
-	if not tags or #tags == 0 then return M.list() end
+	if not tags or #tags == 0 then
+		local out = {}
+		for _, a in ipairs(M.list()) do
+			if not M.is_wild(a) then table.insert(out, a) end
+		end
+		return out
+	end
+	local out = {}
+	for _, a in ipairs(M.filter_tags(tags)) do
+		if M.usable(a) then table.insert(out, a) end
+	end
+	return out
+end
+
+-- arenas carrying any of `tags` (case-insensitive), usable or not
+function M.filter_tags(tags)
 	local out = {}
 	for _, a in ipairs(M.list()) do
 		local hit = false
 		for _, t in ipairs(a.tags or {}) do
 			for _, want in ipairs(tags) do
-				if t == want then hit = true end
+				if string.lower(t) == string.lower(want) then hit = true end
 			end
 		end
 		if hit then table.insert(out, a) end

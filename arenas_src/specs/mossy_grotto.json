@@ -1,0 +1,33 @@
+{
+  "id": "mossy_grotto",
+  "name": "Mossy Grotto",
+  "author": "Claude",
+  "description": "Natural cave in the style of the Mines: flowing rock, grassy soil tops, moss, hanging roots and vines, stalactites, a cave back wall and a small spring at the bottom.",
+  "size": "L",
+  "seed": 11,
+  "symmetry": "mirror_x",
+  "border": { "material": "nk_arena_wall", "thickness": 8 },
+  "fill": "air",
+  "backdrop": "data/weather_gfx/background_coalmine.png",
+  "edge_textures": true,
+  "ops": [
+    { "op": "terrain", "material": "rock_static", "region": [8, 8, 832, 464], "density": 0.44, "scale": 72, "seed": 7,
+      "edge_solid": 0.55, "edge_width": 46, "floor": 0.45, "ceiling": 0.25,
+      "open":  [[424, 236, 190, 110, 1.0], [170, 300, 95, 60, 0.8], [230, 120, 90, 46, 0.7], [70, 210, 40, 70, 0.6]],
+      "solid": [[424, 120, 34, 46, 1.0], [150, 120, 30, 18, 0.7]] },
+    { "op": "tunnel", "points": [[30, 336], [150, 318], [290, 300], [424, 286]], "radius": 15, "seed": 3 },
+    { "op": "ledge", "x": 96, "y": 214, "w": 110, "thickness": 9, "seed": 21 },
+    { "op": "ledge", "x": 286, "y": 150, "w": 86, "thickness": 8, "seed": 22 },
+    { "op": "ledge", "x": 250, "y": 252, "w": 56, "thickness": 16, "taper": 0.9, "drips": 4, "seed": 24 },
+    { "op": "ledge", "x": 360, "y": 330, "w": 64, "thickness": 7, "seed": 23 },
+    { "op": "spikes", "material": "rock_static", "down": 0.035, "up": 0.004, "seed": 8 },
+    { "op": "pool", "x": 390, "y": 448, "w": 34, "h": 8, "material": "water", "rim": 4, "rim_material": "rock_static" },
+    { "op": "naturalize", "preset": "grotto", "seed": 12,
+      "patches": [["rock_static_wet", 50, 0.22, 0], ["rock_hard", 30, 0.06, 4], ["coal_static", 12, 0.04, 3]] },
+    { "op": "vines", "count": 6, "seed": 2 }
+  ],
+  "spawns": { "auto": true, "count": 4 },
+  "tags": ["L", "natural", "caves", "water"],
+  "players": [2, 4],
+  "notes": "Natural-style showcase (tools/arena/natural.py). Tweak terrain density/scale/open areas for variations."
+}

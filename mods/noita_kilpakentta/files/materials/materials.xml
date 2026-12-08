@@ -6,13 +6,17 @@
     Entangled Worlds syncs material ids by position, so every peer must run the same mod set.
   -->
 
-  <!-- Unbreakable arena border: a rock_static child with absurd durability/hp (vanilla max durability is 14). -->
+  <!-- Unbreakable arena border: a rock_static child with absurd durability/hp (vanilla max durability is 14).
+       [indestructible] (0.3.13, all three walls): the tag the game's black hole and white hole skip when they eat
+       cells - durability doesn't stop them. (Their giga versions, the worm and the disc spells eat even this; the
+       borders are 176-288 px thick.) -->
+
   <CellDataChild
     _parent="rock_static"
     _inherit_reactions="0"
     name="nk_arena_wall"
     ui_name="Arena wall"
-    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list]"
+    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list],[indestructible]"
     wang_color="ff2a1f3d"
     durability="120000"
     hp="2000000"
@@ -26,13 +30,29 @@
     </Graphics>
   </CellDataChild>
 
+  <!-- The waiting room's stone: the Holy Mountain's own temple brick (texture, edges and colours inherited from
+       templebrick_static) but unbreakable and inert. Fills everything around the room, plugs the exit shaft. -->
+  <CellDataChild
+    _parent="templebrick_static"
+    _inherit_reactions="0"
+    name="nk_temple_wall"
+    ui_name="Temple wall"
+    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list],[indestructible]"
+    wang_color="ff786c4b"
+    durability="120000"
+    hp="2000000"
+    burnable="0"
+    show_in_creative_mode="1"
+    >
+  </CellDataChild>
+
   <!-- Same strength, plain dark-rock look (for interior pillars that must never break). -->
   <CellDataChild
     _parent="rock_static"
     _inherit_reactions="0"
     name="nk_arena_wall_dark"
     ui_name="Arena rock"
-    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list]"
+    tags="[static],[solid],[matter_eater_ignore_list],[sunbaby_ignore_list],[indestructible]"
     wang_color="ff1d2a33"
     durability="120000"
     hp="2000000"
@@ -42,6 +62,29 @@
     <Graphics
       texture_file="data/materials_gfx/rock.png"
       color="ff202a30"
+      >
+    </Graphics>
+  </CellDataChild>
+
+  <!-- Glass of the hazard orbs (arena op "orb"; scripts/arena/orbs.lua). Vanilla's tank glass - glass_static, what the
+       acid tanks, the Vault labs and the Crypt's lava tank are made of: acid can't corrode it, lava can't melt it -
+       made brittle: durability 2, so any shot that touches terrain chips it (spark bolt and bullets dig durability
+       <= 8), hp 100 so any explosion breaks it. The orb watcher shatters the whole shell at the first hole. -->
+  <CellDataChild
+    _parent="glass_static"
+    _inherit_reactions="0"
+    name="nk_orb_glass"
+    ui_name="Brittle glass"
+    tags="[static],[alchemy],[solid],[earth]"
+    wang_color="ff9edcf0"
+    durability="2"
+    hp="100"
+    burnable="0"
+    show_in_creative_mode="1"
+    >
+    <Graphics
+      texture_file="data/materials_gfx/glass.png"
+      color="ff9edcf0"
       >
     </Graphics>
   </CellDataChild>

@@ -1,0 +1,15 @@
+<Entity name="nk_stream_anchor" tags="nk_anchor,ew_no_enemy_sync">
+  <!-- 0.3.12 (CR-044): keeps the world around a spot streamed in while nobody is near it - a sparring enemy's spawn
+       point far from the player's camera, or a turret's platform. StreamingKeepAliveComponent is what keeps the
+       world around the player, the bosses and the sun items loaded; the hitbox gives the area (the same pair
+       Noita Arena uses to stream in an arena). Invisible, never hit (no hittable tag), local to this game. Placed
+       and removed through scripts/arena/anchors.lua (sparring spawn points, turret platforms, fountain nozzles, a
+       whole saw arena); each carries its fight number. -->
+  <StreamingKeepAliveComponent />
+  <HitboxComponent
+    aabb_min_x="-96"
+    aabb_max_x="96"
+    aabb_min_y="-96"
+    aabb_max_y="64" >
+  </HitboxComponent>
+</Entity>

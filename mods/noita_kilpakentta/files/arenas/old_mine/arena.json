@@ -1,0 +1,86 @@
+{
+  "id": "old_mine",
+  "name": "Old Mine",
+  "author": "Claude",
+  "description": "Abandoned mine: shafts through solid rock with wooden supports, a mine-cart rail, coal seams, a flooded sump and a plank back wall.",
+  "width": 848,
+  "height": 480,
+  "spawns": [
+    [
+      338,
+      346
+    ],
+    [
+      80,
+      166
+    ],
+    [
+      509,
+      346
+    ],
+    [
+      767,
+      166
+    ]
+  ],
+  "tags": [
+    "L",
+    "natural",
+    "mine",
+    "tunnels",
+    "water"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\old_mine.json",
+  "built_at": "2026-12-05 18:50",
+  "notes": "Wooden beams burn; the steel rail does not. The sump connects the lower shaft to a small pool.",
+  "kind": "designed",
+  "edge_textures": true,
+  "decor": [],
+  "pad": [
+    288,
+    176
+  ],
+  "backdrop": {
+    "file": "data/weather_gfx/background_coalmine.png",
+    "w": 512,
+    "h": 256
+  },
+  "build_stats": {
+    "naturalize#23": {
+      "top": 4655,
+      "moss": 4,
+      "roots": 263,
+      "plants": 0,
+      "patch": 110701
+    }
+  },
+  "lights": [
+    [
+      334,
+      286
+    ],
+    [
+      94,
+      118
+    ],
+    [
+      514,
+      286
+    ],
+    [
+      754,
+      106
+    ],
+    [
+      718,
+      334
+    ],
+    [
+      118,
+      334
+    ]
+  ]
+}

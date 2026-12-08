@@ -1,0 +1,16 @@
+<Entity name="Acid Reflux">
+  <!-- "Acid Reflux" (0.3.29, scripts/perks/reflux.lua): what follows a player while they throw up acid - the game's own
+       throwing-up sound (the food-poisoning event its vomit uses, data/entities/particles/vomit.xml), for the stream's
+       length (reflux.lua sets the lifetime). The acid itself is poured by reflux.lua along the player's aim. -->
+  <InheritTransformComponent>
+  </InheritTransformComponent>
+
+  <LifetimeComponent
+    lifetime="180" >
+  </LifetimeComponent>
+
+  <AudioComponent
+    file="data/audio/Desktop/misc.bank"
+    event_root="game_effect/food_poisoning" >
+  </AudioComponent>
+</Entity>

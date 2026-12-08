@@ -1,0 +1,10 @@
+# Per-song settings for the arena music (tools/audio/build_music.py reads this file).
+# Songs without a line here play as they are. One line per song:
+#
+#   <file name> = <volume change in dB> [| <title shown in game>]
+#   <file name> = off
+#
+# Examples (remove the # to use one):
+#   loud_song.mp3 = -4
+#   quiet_song.ogg = 3 | Night Run
+#   not_this_one.wav = off

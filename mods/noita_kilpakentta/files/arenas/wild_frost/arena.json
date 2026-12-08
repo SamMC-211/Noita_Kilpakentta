@@ -1,0 +1,202 @@
+{
+  "id": "wild_frost",
+  "name": "Wild: Snowy Depths",
+  "author": "Claude",
+  "description": "Frame around real Snowy Depths terrain: ice, snow, icicles, frozen structures.",
+  "width": 768,
+  "height": 448,
+  "spawns": [
+    [
+      150,
+      330
+    ],
+    [
+      270,
+      170
+    ],
+    [
+      617,
+      330
+    ],
+    [
+      497,
+      170
+    ]
+  ],
+  "tags": [
+    "M",
+    "wild",
+    "ice"
+  ],
+  "players_min": 2,
+  "players_max": 4,
+  "source": "spec",
+  "source_file": "arenas_src\\specs\\wild_frost.json",
+  "built_at": "2026-12-05 18:51",
+  "notes": "EXPERIMENTAL. Black = keep the game's own terrain. Pods guarantee safe spawns; the cavern/tunnels guarantee some room. The host picks a site per fight; enemies and loose items inside the frame are removed.",
+  "kind": "wild",
+  "edge_textures": true,
+  "decor": [],
+  "spectator": [
+    384,
+    34
+  ],
+  "pad": [
+    288,
+    176
+  ],
+  "sites": [
+    {
+      "x": -32,
+      "y": 3392,
+      "biome": "snowcave"
+    },
+    {
+      "x": 1120,
+      "y": 3392,
+      "biome": "snowcave"
+    },
+    {
+      "x": -1184,
+      "y": 3392,
+      "biome": "snowcave"
+    },
+    {
+      "x": 2080,
+      "y": 3968,
+      "biome": "snowcave"
+    },
+    {
+      "x": -2080,
+      "y": 4032,
+      "biome": "snowcave"
+    },
+    {
+      "x": -6624,
+      "y": 832,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6112,
+      "y": 1856,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6112,
+      "y": 3008,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7200,
+      "y": 2048,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6112,
+      "y": 4160,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7200,
+      "y": 3200,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7200,
+      "y": 4352,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6624,
+      "y": 5952,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7776,
+      "y": 5952,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6624,
+      "y": 7104,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -8928,
+      "y": 5952,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7776,
+      "y": 7104,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6112,
+      "y": 9024,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -8928,
+      "y": 7104,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7264,
+      "y": 9024,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -6112,
+      "y": 10176,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -8416,
+      "y": 9024,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -7264,
+      "y": 10176,
+      "biome": "winter_caves"
+    },
+    {
+      "x": -9568,
+      "y": 9024,
+      "biome": "winter_caves"
+    }
+  ],
+  "site_biomes": [
+    "@frost"
+  ],
+  "void_sites": [
+    {
+      "x": -2208,
+      "y": 2448,
+      "biome": "snowcave"
+    }
+  ],
+  "lights": [
+    [
+      154,
+      310
+    ],
+    [
+      274,
+      154
+    ],
+    [
+      586,
+      310
+    ],
+    [
+      502,
+      154
+    ],
+    [
+      382,
+      22
+    ]
+  ]
+}
