@@ -524,8 +524,10 @@ In the perk pick like the game's perks (and synced by Entangled Worlds like them
 Settings → Custom perks, or the pool editor: right click the perk), fresh at every fight.
 
 - **Monstrous Return:** once per fight, when you would be eliminated, you rise again as a random creature from the
-  host's pool - the game's own polymorph: the creature's HP, its attacks, no time limit. When it dies you are out (the
-  kill goes to whoever killed it). The pool (right click): the game's creatures with HP and a picture, the strongest in
+  host's pool - the game's own polymorph: the creature's HP, its attacks. **The clock (0.3.31, D138):** the creature has
+  **30 s** to take a life, and every player it knocks out of the fight adds **30 s** (host settings); when the time runs
+  out you are out. When it dies you are out (the kill goes to whoever killed it). The creature counts as alive: if
+  everyone else falls, it wins the fight; two creatures fight on until one is left. The pool (right click): the game's creatures with HP and a picture, the strongest in
   by default (`tools/data/creature_rules.json`); **Try** turns you into one for 10 s in the waiting room.
   The creature moves like you (your speed, jump, gravity and upgrades). If it flies (wizards, ghosts, skulls,
   drones...) you fly freely; otherwise you have your normal levitation (D129, for every polymorph). A comeback creature

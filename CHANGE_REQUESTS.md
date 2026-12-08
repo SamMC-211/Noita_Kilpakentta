@@ -47,6 +47,45 @@ Tests are described in [TESTING.md](TESTING.md). Logs and screenshots help a lot
 
 ## Done
 
+Items CR-105 and CR-106 come from the 2026-12-07 multiplayer playtest. **Done in 0.3.31-dev, untested:** T53, T54. The
+third item of that message (perks you unchecked off by default) waits: you'll send the perk pool later.
+
+### CR-106 · Two players spawned inside terrain (Mossy Grotto, 2026-12-07 playtest)
+- **Type:** bug · **What you said:** "not sure why but 2 of us spawned inside terrain during one of the rounds" - on
+  Mossy Grotto.
+- **What the logs show** (`debugging/logger20261207.txt`, Kirby's5thDUI's game, fight 18): the arena loaded and was
+  cleaned up (3 stamps) in 0.1 s as usual, then FIGHT! was held because the floor under that player's spawn was no
+  longer there; after 20 s the game started anyway. Brian's game started on time. The host's own log was gone
+  (Noita rewrites `logger.txt` at every launch). The most likely cause is the one from CR-041: Entangled Worlds wrote an
+  older copy of those chunks over the freshly stamped arena in some games - the floor vanished, and the arena's rock came
+  back later around players who had moved in the meantime. The old log line also blamed "the floor" whatever the cause.
+- **Done (D139):**
+  - **The arena is stamped again before FIGHT!** whenever, after the clean-up, the floor under your spawn is gone or
+    there is rock in it (twice at most).
+  - **Stuck inside rock in the first 5 s after FIGHT!:** you are put back on your spawn if it is clear, or a small pocket
+    is cleared around you (up to 3 times a fight). Message "You were stuck inside the rock - freed".
+  - **The log says why FIGHT! waits:** ground loaded, floor under the spawn, rock in the spawn, the fade, the stamps.
+- **Re-test:** T54 (a multiplayer session; send everyone's logs - copy `logger.txt` into `debugging\` before
+  relaunching Noita).
+
+### CR-105 · Monstrous Return: 30 s to take a life, +30 s per kill (2026-12-07)
+- **Type:** feature · **What you asked:** "the player has 30 seconds to kill another player upon killing another player
+  their timer for staying as a monster gets extended another 30 seconds, if their timer runs out they die, if all
+  players die while the monster is still alive then the player that is the monster wins the round".
+- **Your answers:** eliminations count (a Divine Intervention victim counts; a blow that only turns someone into their
+  own creature doesn't, killing that creature later does; solo: sparring enemies count); two monsters fight on.
+- **Done (D138):**
+  - the clock starts when the creature appears (its 3 s grace bubble is part of it): **30 s**; every player it knocks
+    out of the fight adds **30 s** (both host settings: Mod Settings > Custom perks, or right click Monstrous Return in
+    the pool editor - the two numbers are at the top of its creature window);
+  - the creature's player sees "MONSTROUS RETURN: N s to take a life" under the fight timer (red and blinking for the
+    last 10 s); everyone's kill feed says when someone becomes a creature, gets more time, or runs out;
+  - time up: the creature goes and the player is out of the fight ("Monstrous Return: time ran out" - a holy bomb
+    drops if they have Divine Intervention);
+  - winning: the creature counts as alive, so when everyone else has fallen it wins the fight - this already worked
+    that way; two creatures fight on, the last one left wins (both out at the same moment: a draw).
+- **Re-test:** T53.
+
 Item CR-104 is a bug (2026-12-07). **Done in 0.3.30-dev, untested:** T52.
 
 ### CR-104 · Only the Q shield takes shots over - the shield spells work as normal (2026-12-07)

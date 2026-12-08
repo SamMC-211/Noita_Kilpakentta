@@ -87,7 +87,7 @@ How it plays
   Shield (block) > Shield key. Right click throws flasks and wands as usual.
 - For 3 s after FIGHT! you are in a bubble and take no damage - your first shot ends it.
 - Six perks are the mod's own: Monstrous Return (die once per fight and come back as a strong
-  creature), Child of the Deep (fast in water, tentacles), Mending Sigil (stand still to heal),
+  creature, with 30 s to take a life; each kill adds 30 s), Child of the Deep (fast in water, tentacles), Mending Sigil (stand still to heal),
   Divine Intervention (a holy bomb goes off where you fall - if it kills someone, you come back),
   Duck you! (when an enemy hurts you, homing ducks fly at the nearest enemy), Acid Reflux (every
   10 s you throw up acid where you aim; acid can't hurt you).

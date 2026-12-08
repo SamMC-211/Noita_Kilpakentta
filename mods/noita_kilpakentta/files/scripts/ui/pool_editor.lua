@@ -730,7 +730,8 @@ local function perk_numbers()
 				dv_hp = math.floor((p.divine_hp or 0.5) * 100 + 0.5), dv_fuse = math.floor((p.divine_fuse or 120) / 6 + 0.5),
 				dk_cd = math.floor((p.ducks_cooldown or 420) / 60 + 0.5), dk_dmg = math.floor((p.ducks_damage or 1) * 100 + 0.5),
 				rf_every = math.floor((p.reflux_every or 600) / 60 + 0.5), rf_secs = math.floor((p.reflux_frames or 180) / 60 + 0.5),
-				rf_rate = p.reflux_rate or 5 }
+				rf_rate = p.reflux_rate or 5,
+				cb_secs = math.floor((p.comeback_frames or 1800) / 60 + 0.5), cb_kill = math.floor((p.comeback_bonus or 1800) / 60 + 0.5) }
 		end
 	end
 	local d = config.defaults
@@ -749,6 +750,8 @@ local function perk_numbers()
 		rf_every = tonumber(config.setting("reflux_every", d.reflux_every)) or d.reflux_every,
 		rf_secs = tonumber(config.setting("reflux_seconds", d.reflux_seconds)) or d.reflux_seconds,
 		rf_rate = tonumber(config.setting("reflux_rate", d.reflux_rate)) or d.reflux_rate,
+		cb_secs = tonumber(config.setting("comeback_seconds", d.comeback_seconds)) or d.comeback_seconds,            -- 0.3.31
+		cb_kill = tonumber(config.setting("comeback_kill_seconds", d.comeback_kill_seconds)) or d.comeback_kill_seconds,
 	}
 end
 
@@ -912,7 +915,7 @@ local function draw_overlay(gui, app, px, py, w, h)
 	if p.cfg == "creatures" then
 		-- 0.3.21: as big as the screen allows (bigger cards: three rows of up to nine)
 		local sw, sh = GuiGetScreenDimensions(gui)
-		ow, oh = math.min(sw - 16, 620), math.min(sh - 12, 3 * (CARD_H + CARD_GAP) + 70)
+		ow, oh = math.min(sw - 16, 620), math.min(sh - 12, 3 * (CARD_H + CARD_GAP) + 70 + W.BUTTON_H + 4)
 		ox, oy = math.floor((sw - ow) / 2), math.floor((sh - oh) / 2)
 	else
 		ow, oh = 300, (p.cfg == "aquatic" or p.cfg == "divine") and 140 or (p.cfg == "reflux") and 115
@@ -933,7 +936,13 @@ local function draw_overlay(gui, app, px, py, w, h)
 	W.rule(gui, 5006, x, y + 13, iw)
 	y = y + 18
 	if p.cfg == "creatures" then
-		W.text(gui, x, y, "The creatures a player can come back as (once per fight, until the creature dies). Try one here first.", W.C.dim, 0.8, OVERLAY_Z.text)
+		-- 0.3.31: the creature's clock - how long it has to take a life, and the time each one adds
+		local n = perk_numbers()
+		number_row(gui, 7500, x, y, "Time to kill", n.cb_secs, 10, 120, 5, n.cb_secs .. " s", "comeback_seconds",
+			"How long a player's creature has to knock another player out of the fight.\nWhen it runs out, the player is out. Your choice: 30 s.")
+		y = number_row(gui, 7520, x + math.floor(iw / 2), y, "Time per kill", n.cb_kill, 0, 120, 5, "+" .. n.cb_kill .. " s",
+			"comeback_kill_seconds", "Added to the creature's time for every player it knocks out of the fight. Your choice: 30 s.")
+		W.text(gui, x, y, "The creatures a player can come back as (once per fight, until its time runs out or it dies). Try one here first.", W.C.dim, 0.8, OVERLAY_Z.text)
 		draw_creatures(gui, app, x, y + 11, iw, oh - (y + 11 - oy) - W.PAD)
 	elseif p.cfg == "aquatic" then
 		draw_aquatic(gui, x, y)

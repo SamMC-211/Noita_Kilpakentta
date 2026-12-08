@@ -10,6 +10,16 @@
 --     killing blow then eliminates the player as usual, with the kill to whoever struck it.
 --   * the pool editor's "Try" turns you into a creature of the list in the waiting room, for the game's normal
 --     polymorph time (10 s): M.preview.
+--   * 0.3.31, the clock (user: "the player has 30 seconds to kill another player upon killing another player their timer
+--     for staying as a monster gets extended another 30 seconds, if their timer runs out they die, if all players die
+--     while the monster is still alive then the player that is the monster wins the round"; answers: eliminations count,
+--     two monsters fight on): from the moment the creature appears it has comeback_frames (host's, 30 s). Every player
+--     it knocks out of the fight adds comeback_bonus (30 s) - this game hears of it from the "died" message (its killer
+--     is us). A Divine Intervention victim counts (it was knocked out, even if its bomb brings it back); a blow that only
+--     turns someone into their own creature is no elimination, so it doesn't. Solo: a sparring enemy's death counts.
+--     When the time is up the creature goes and the player is eliminated (their holy bomb drops, if they have one). The
+--     win needs nothing new: the creature is still "alive" for the host (fight_controller), so if everyone else falls
+--     it is the last one standing; two creatures fight on until one is left (or both run out: a draw).
 -- Child of the Deep (NK_AQUATIC):
 --   * the perk itself (perk_list_append.lua) stops drowning and lowers the swim drag (about twice as fast in water);
 --     in water this game pushes its player on in the direction held (host's speed setting);
@@ -28,9 +38,15 @@ local putil = dofile_once("mods/noita_kilpakentta/files/scripts/player/player_ut
 local polymorph = dofile_once("mods/noita_kilpakentta/files/scripts/player/polymorph.lua")
 local pools = dofile_once("mods/noita_kilpakentta/files/scripts/progression/pools.lua")
 local offers = dofile_once("mods/noita_kilpakentta/files/scripts/progression/offers.lua")
+local sparring = dofile_once("mods/noita_kilpakentta/files/scripts/match/sparring.lua")   -- 0.3.31: solo kills
 
 local M = {
 	fight = nil,           -- fight_client's fight this frame (nil outside fights)
+	-- 0.3.31 Monstrous Return's clock: { n, until_frame, kills, id, spar_left } while this game's player is the creature
+	monster = nil,
+	timeout = nil,         -- { n, since }: the time ran out - eliminate the player once they are back in their body
+	quiet_n = nil,         -- the fight whose "no comeback" note is not shown (the clock ran out: said already)
+	feed = nil,            -- function(text): the fight's kill feed (app.lua sets it: match/fight_client.lua)
 	remote = {},           -- peer -> { water = frame of the last "on" | nil, sigil = { t0, dur, ent, shield } | nil,
 	                       --           next_lash = frame }
 	sigil = nil,           -- this game's own channel: { t0, dur, ent, shield }
@@ -162,7 +178,7 @@ function M.try_comeback(app, player, killer, desc)
 	if f.phase ~= "live" then return no("the fight is " .. tostring(f.phase)) end
 	if f.watching then return no("watching this fight") end
 	if polymorph.comeback_n == f.n then                       -- once per fight
-		if M.failed_n == f.n then return false end            -- it failed just now: said on screen already
+		if M.failed_n == f.n or M.quiet_n == f.n then return false end   -- failed just now / time ran out: said already
 		return no("used already this fight")
 	end
 	if not putil.alive(player) then return no("no player body (a creature already?)") end
@@ -179,7 +195,9 @@ function M.try_comeback(app, player, killer, desc)
 		id = id, file = c.pe, tries = 0, next_try = 0, since = now }
 	M.turning_until = M.pending.until_frame               -- 0.3.25: see M.turning
 	local name = offers.creature_name(id)
-	GamePrintImportant("Monstrous Return", "You rise again as " .. name .. " - fight on until it falls")
+	local t = tuning(f)
+	GamePrintImportant("Monstrous Return", string.format("You rise again as %s - %d s to take a life (+%d s for each)",
+		name, math.floor((t.comeback_frames or 1800) / 60 + 0.5), math.floor((t.comeback_bonus or 1800) / 60 + 0.5)))
 	log.info("Monstrous Return: %s (instead of %s) - %s", id, tostring(desc), body_report(player))
 	return true
 end
@@ -207,6 +225,101 @@ function M.preview(app, id)
 	end
 	log.info("creature preview: %s for %d s", id, M.PREVIEW_FRAMES / 60)
 	return true
+end
+
+-- ------------------------------------------------------------------------------------------- Monstrous Return's clock (0.3.31)
+local function secs(frames) return math.max(0, math.ceil((frames or 0) / 60)) end
+
+-- the creature has appeared: its clock starts (the others hear of it - their kill feed)
+local function clock_start(app, f, now, id, t)
+	local dur = t.comeback_frames or 1800
+	M.monster = { n = f.n, until_frame = now + dur, kills = 0, id = id, bonus = t.comeback_bonus or 1800,
+		spar_left = f.solo and sparring.remaining() or nil }
+	log.info("Monstrous Return: the clock runs - %d s to take a life (+%d s for each)", secs(dur), secs(M.monster.bonus))
+	app.net.send(protocol.PERK_FX, { k = "monster", n = f.n, left = dur, id = id })
+end
+
+-- a kill of the creature's: more time
+local function clock_add(app, why, now)
+	local m = M.monster
+	if not m then return end
+	m.kills = m.kills + 1
+	m.until_frame = m.until_frame + m.bonus
+	local left = m.until_frame - now
+	log.info("Monstrous Return: %s - +%d s, %d s left (%d kill(s))", why, secs(m.bonus), secs(left), m.kills)
+	if m.bonus > 0 then GamePrint(string.format("Monstrous Return: +%d s (%s) - %d s left", secs(m.bonus), why, secs(left))) end
+	app.net.send(protocol.PERK_FX, { k = "monster", n = m.n, left = left, kill = true })
+end
+
+-- protocol "died" (every game hears every elimination, with the killer the victim's game saw): ours? More time.
+function M.on_died(app, p, sender)
+	local m = M.monster
+	if not m or type(p) ~= "table" or p.n ~= m.n then return end
+	local me = app.net.my_peer_id()
+	if sender == me or not p.killer or p.killer ~= me then return end
+	clock_add(app, "you took " .. tostring(app.net.peer_name(sender)), GameGetFrameNum())
+end
+
+-- every frame (M.update): the clock of this game's creature, and the elimination once its time is up
+local function clock_update(app, player, now, ctx)
+	local f = ctx.fight
+	local m = M.monster
+	if m then
+		local creature = putil.get_polymorphed()
+		if not f or f.n ~= m.n or f.phase ~= "live" or ctx.eliminated then
+			M.monster = nil                                    -- the fight is over (a win, if it was the last one standing)
+		elseif not creature then
+			M.monster = nil                                    -- the creature fell: its killing blow eliminates as usual
+			log.info("Monstrous Return: the creature fell with %d s left (%d kill(s))", secs(m.until_frame - now), m.kills)
+		else
+			-- solo test fights: a sparring enemy's death counts as a kill
+			if m.spar_left then
+				local r = sparring.remaining()
+				while r < m.spar_left do
+					m.spar_left = m.spar_left - 1
+					clock_add(app, "a sparring enemy fell", now)
+				end
+				m.spar_left = r
+			end
+			if now >= m.until_frame then
+				M.monster = nil
+				M.timeout = { n = m.n, since = now }
+				log.info("Monstrous Return: time ran out (%d kill(s)) - out of the fight", m.kills)
+				GamePrintImportant("Time's up", "Your creature ran out of time - you are out of this fight")
+				app.net.send(protocol.PERK_FX, { k = "monster", n = m.n, out = true })
+				polymorph.end_now(creature, "Monstrous Return: time ran out", now)
+			end
+		end
+	end
+	local to = M.timeout
+	if to then
+		if not f or f.n ~= to.n or f.phase ~= "live" or ctx.eliminated then
+			M.timeout = nil
+		elseif putil.alive(player) then
+			-- back in the body: out of the fight (death.lua: the holy bomb of Divine Intervention drops as for any fall)
+			M.timeout = nil
+			M.quiet_n = to.n
+			dofile_once("mods/noita_kilpakentta/files/scripts/player/death.lua").eliminate(player, false,
+				"Monstrous Return: time ran out")
+		elseif now - to.since > 30 then
+			polymorph.end_now(nil, "Monstrous Return: time ran out", now)   -- still a creature: ask the game again
+		end
+	end
+end
+
+-- the HUD's second line while this game's player is the creature: text, colour (nil = nothing to show)
+function M.monster_line(now)
+	local m = M.monster
+	if not m then return nil end
+	local left = m.until_frame - (now or GameGetFrameNum())
+	local s = secs(left)
+	local text = string.format("MONSTROUS RETURN: %d s to take a life", s)
+	if m.bonus > 0 then text = text .. string.format("  (+%d s each)", secs(m.bonus)) end
+	if s <= 10 then
+		local blink = math.floor((now or 0) / 15) % 2 == 0
+		return text, { 1, blink and 0.3 or 0.55, blink and 0.3 or 0.45 }
+	end
+	return text, { 1, 0.75, 0.35 }
 end
 
 -- ------------------------------------------------------------------------------------------- Mending Sigil (visuals)
@@ -392,7 +505,22 @@ function M.on_message(app, p, sender)
 	local r = M.remote[sender] or { next_lash = {} }
 	M.remote[sender] = r
 	local now = GameGetFrameNum()
-	if p.k == "water" then
+	if p.k == "monster" then
+		-- 0.3.31: another player's Monstrous Return clock (their game keeps it): the kill feed says so
+		local f = M.fight
+		if not f or p.n ~= f.n then return end
+		local who = app.net.peer_name(sender)
+		local left = math.ceil((tonumber(p.left) or 0) / 60)
+		local text
+		if p.out then
+			text = who .. ": the creature's time ran out"
+		else
+			text = p.kill and string.format("%s: more time as a creature (%d s left)", who, left)
+				or string.format("%s is a creature: %d s to take a life", who, left)
+		end
+		if M.feed then M.feed(text) end
+		return
+	elseif p.k == "water" then
 		r.water = p.on and now or nil
 	elseif p.k == "sigil" then
 		sigil_free(r.sigil)
@@ -442,6 +570,7 @@ function M.update(app, player, now, ctx)
 			log.info("Monstrous Return: you are %s now (%d frames after the blow, %d load(s))", tostring(pend.id),
 				now - pend.since, pend.tries)
 			dofile_once("mods/noita_kilpakentta/files/scripts/player/grace.lua").comeback(app, ctx.fight, now)
+			if ctx.fight then clock_start(app, ctx.fight, now, pend.id, t) end   -- 0.3.31: the clock (grace included)
 		elseif now > pend.until_frame then
 			M.pending = nil
 			M.turning_until = nil
@@ -475,6 +604,7 @@ function M.update(app, player, now, ctx)
 	elseif GlobalsGetValue("nk_turning_until", "-1") ~= "-1" then
 		GlobalsSetValue("nk_turning_until", "-1")             -- left over (a game saved mid-turn)
 	end
+	clock_update(app, player, now, ctx)                        -- 0.3.31: the creature's clock
 	if putil.alive(player) then
 		aquatic_update(app, player, now, ctx, t)
 		stillness_update(app, player, now, ctx, t)
@@ -501,6 +631,11 @@ function M.status_line()
 	end
 	local f = M.fight
 	local comeback = not M.has("NK_COMEBACK") and "-" or ((f and polymorph.comeback_n == f.n) and "used this fight" or "ready")
+	if M.monster then   -- 0.3.31: the creature's clock
+		comeback = string.format("creature: %d s left, %d kill(s)", secs(M.monster.until_frame - GameGetFrameNum()), M.monster.kills)
+	elseif M.timeout then
+		comeback = "time ran out"
+	end
 	return string.format("Custom perks: %s; comeback %s, sigil %s, heals %d, in water %s, lashes %d",
 		(#own > 0) and table.concat(own, ",") or "none", comeback, M.sigil and "drawing" or "-", M.heals,
 		M.water_on and "yes" or "no", M.lashes)

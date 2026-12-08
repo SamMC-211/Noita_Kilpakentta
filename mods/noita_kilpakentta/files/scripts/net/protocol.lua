@@ -63,6 +63,8 @@
 --                    the others must see or feel - the Mending Sigil being drawn (every game draws it on its copy of
 --                    the sender), Child of the Deep in water (every game's copy of the sender lashes out at the local
 --                    player with tentacles). perks/custom_perks.lua
+--                    0.3.31: k = "monster" { n, left = frames, id | kill = true | out = true } - the sender's Monstrous
+--                    Return creature and its clock (started, more time for a kill, ran out): the others' kill feed
 --   [x] grace        { on, d = frames left }             any->all (0.3.23): the sender's grace bubble (player/grace.lua)
 --   [x] divine       { k = "bomb"|"result"|"revive", n, ... }   (0.3.24): Divine Intervention's holy bomb - see M.DIVINE
 --   [x] ducks        { n, t, x, y, tx, ty, m }                 any->all (0.3.25): "Duck you!" - see M.DUCKS

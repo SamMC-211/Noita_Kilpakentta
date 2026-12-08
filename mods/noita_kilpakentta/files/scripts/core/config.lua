@@ -4,7 +4,7 @@
 local M = {}
 
 M.MOD_ID = "noita_kilpakentta"
-M.MOD_VERSION = "0.3.30-dev"  -- bump on every build you hand to other players
+M.MOD_VERSION = "0.3.31-dev"  -- bump on every build you hand to other players
 -- When the zip for other players was made (tools/setup/package_mod.ps1 writes build.lua; "dev" = not packaged yet).
 -- VERSION_LABEL is what the game shows and what players compare, so a friend on an older zip gets a mismatch warning.
 M.BUILD = dofile_once("mods/noita_kilpakentta/files/scripts/core/build.lua") or "dev"
@@ -105,6 +105,10 @@ M.defaults = {
 	aquatic_every = 1.2,              -- s between two lashes at the same enemy (Mod Setting in tenths of a second)
 	aquatic_damage_pct = 100,         -- the tentacle's damage (the game's own Tentacles perk: 25 a hit)
 	stillness_seconds = 8,            -- Mending Sigil: standing still this long heals to full (user: 8 s)
+	-- 0.3.31 Monstrous Return's clock (user: "the player has 30 seconds to kill another player upon killing another player
+	-- their timer for staying as a monster gets extended another 30 seconds, if their timer runs out they die")
+	comeback_seconds = 30,            -- s the creature has, from the moment it appears
+	comeback_kill_seconds = 30,       -- s added for every player it knocks out of the fight
 	-- 0.3.24 Divine Intervention (perks/divine.lua): the game's own holy bomb (data/entities/projectiles/bomb_holy.xml:
 	-- explosion damage 8 = 200 HP, radius 180 px; user: "Real holy bomb"), and the health a kill brings you back with
 	divine_damage = 200,              -- displayed HP of damage at the blast
@@ -293,6 +297,8 @@ function M.read_perk_tuning()
 		aquatic_every = num("aquatic_every_ds", math.floor(d.aquatic_every * 10 + 0.5), 2, 100, true) * 6,   -- frames
 		aquatic_damage = num("aquatic_damage_pct", d.aquatic_damage_pct, 0, 1000, true) / 100,
 		stillness_frames = num("stillness_seconds", d.stillness_seconds, 1, 60, true) * 60,
+		comeback_frames = num("comeback_seconds", d.comeback_seconds, 5, 300, true) * 60,                -- 0.3.31, frames
+		comeback_bonus = num("comeback_kill_seconds", d.comeback_kill_seconds, 0, 300, true) * 60,       -- 0.3.31, frames
 		divine_damage = num("divine_damage", d.divine_damage, 0, 2000, true) / 25,   -- internal HP units (the explosion's)
 		divine_radius = num("divine_radius", d.divine_radius, 20, 400, true),
 		divine_hp = num("divine_hp_pct", d.divine_hp_pct, 1, 100, true) / 100,

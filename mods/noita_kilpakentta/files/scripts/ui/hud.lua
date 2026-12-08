@@ -39,9 +39,13 @@ end
 local draw_lines
 
 -- inventory_open (0.3.20): the open inventory covers the top centre - the lines go to the top right
-function M.draw(gui, app, client, now, inventory_open)
+-- monster_text, monster_color (0.3.31): a Monstrous Return creature's clock (perks/custom_perks.lua monster_line), on the
+-- second line while the fight is live (that line is free then unless you spectate)
+local monster = nil
+function M.draw(gui, app, client, now, inventory_open, monster_text, monster_color)
 	if not client.fight then return end
 	side = inventory_open == true
+	monster = monster_text and { monster_text, monster_color or W.C.warn } or nil
 	GuiIdPushString(gui, "nk_hud_lines")           -- its own ids (the closing zone draws in the same scope)
 	draw_lines(gui, app, client, now)
 	GuiIdPop(gui)
@@ -70,6 +74,8 @@ draw_lines = function(gui, app, client, now)
 		if client.spectating then
 			centered(gui, 2, M.Y2, f.watching and "You watch this one - you join the match at the next round"
 				or "Eliminated - spectating until the next fight", W.C.bad)
+		elseif monster then
+			centered(gui, 2, M.Y2, monster[1], monster[2])
 		end
 		-- FIGHT!, big, under the orb rows (they show for a few seconds after it)
 		local t = f.live_frame and (now - f.live_frame) or M.BANNER_TIME

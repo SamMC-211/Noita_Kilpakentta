@@ -12,7 +12,8 @@ local M = {}
 M.LIST = {
 	{
 		id = "NK_COMEBACK", name = "Monstrous Return",
-		desc = "When you would die in a fight, you rise again as one of the strongest creatures of the depths and fight on as it - until it dies. Once per fight.",
+		-- 0.3.31: the clock (30 s to take a life, +30 s for each - host's settings)
+		desc = "When you would die in a fight, you rise again as one of the strongest creatures of the depths, with 30 seconds to take a life. Every life it takes adds 30 seconds; when the time runs out, you fall. Once per fight.",
 		icon = "mods/noita_kilpakentta/files/ui_gfx/perk_icons/nk_comeback.png", status = "ok", cfg = "creatures",
 		-- user: "A perk that allows a player to come back chaotic polymorphed as a possibly enemy that exists in the chaotic
 		-- polymorph pool but only one of the stronger possible enemies"; answer: the creature until it dies

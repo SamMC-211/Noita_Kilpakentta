@@ -176,6 +176,7 @@ function App.init(mode)
 	App.net.on(protocol.HIT, function(p, sender) hit_markers.on_message(App, p, sender) end)   -- 0.3.17
 	App.net.on(protocol.POOLS, function(p) host_pools.on_message(App, p) end)                   -- 0.3.20
 	App.net.on(protocol.PERK_FX, function(p, sender) custom_perks.on_message(App, p, sender) end)   -- 0.3.20
+	custom_perks.feed = client.feed_line                         -- 0.3.31: the creatures' clocks in the kill feed
 	App.net.on(protocol.GRACE, function(p, sender) grace.on_message(App, p, sender) end)             -- 0.3.23
 	-- 0.3.24 Divine Intervention: the bombs (every game), what they did (the host acts), the owner's return
 	App.net.on(protocol.DIVINE, function(p, sender)
@@ -213,6 +214,7 @@ function App.init(mode)
 	App.net.on(protocol.DIED, function(p, sender)
 		client.on_died_message(App, p, sender)
 		controller.on_died(App, p, sender)
+		custom_perks.on_died(App, p, sender)   -- 0.3.31: a kill of a Monstrous Return creature's adds to its time
 	end)
 	App.net.on(protocol.FIGHT_END, function(p)
 		client.on_fight_end(App, p)
@@ -486,7 +488,8 @@ end
 local function draw_hud(now, player)
 	if client.fight.phase == "live" then zone.draw(App.gui, client.fight, now) end
 	local inv = inventory_open(player)
-	hud.draw(App.gui, App, client, now, inv)          -- 0.3.20: the timer moves to the side while the inventory is open
+	-- 0.3.20: the timer moves to the side while the inventory is open; 0.3.31: a Monstrous Return creature's clock
+	hud.draw(App.gui, App, client, now, inv, custom_perks.monster_line(now))
 	-- match fights: everyone's round orbs - at the top centre for a moment at the start of each fight, and as a
 	-- scoreboard while Tab is held / the inventory is open (0.3.18, ui/orb_hud.lua; 0.3.20: at the right then)
 	if mclient.in_match() and mclient.match then

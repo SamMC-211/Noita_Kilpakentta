@@ -1,0 +1,12 @@
+<!-- 0.3.31 (match/fight_client.lua rescue): clears a small pocket of rock around a player who is stuck inside it in the
+     first seconds after FIGHT!. Eats cells for a few frames, then goes; physics props are left alone. -->
+<Entity name="nk_spawn_clear" tags="nk_spawn_clear">
+	<CellEaterComponent
+		radius="9"
+		eat_probability="100"
+		eat_dynamic_physics_bodies="0" >
+	</CellEaterComponent>
+	<LifetimeComponent
+		lifetime="4" >
+	</LifetimeComponent>
+</Entity>

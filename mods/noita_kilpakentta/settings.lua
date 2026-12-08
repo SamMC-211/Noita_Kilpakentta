@@ -289,6 +289,11 @@ mod_settings =
 		category_id = "custom_perks", ui_name = "Custom perks", ui_description = "The mod's own perks (host's values, for everyone; they apply from the next fight).\nAlso in the pool editor: Perks tab, right click a modded perk. Monstrous Return's creatures are chosen there.",
 		foldable = true, _folded = true,
 		settings = {
+			-- 0.3.31: Monstrous Return's clock (the creatures themselves: pool editor only)
+			{ id = "comeback_seconds", ui_name = "Monstrous Return: time to kill", ui_description = "Seconds a player's creature has to knock another player out of the fight.\nWhen the time runs out, the player is out. Applies from the next fight.",
+			  value_default = 30, value_min = 10, value_max = 120, value_display_formatting = " $0 s", scope = MOD_SETTING_SCOPE_RUNTIME },
+			{ id = "comeback_kill_seconds", ui_name = "Monstrous Return: time per kill", ui_description = "Seconds added to the creature's time for every player it knocks out of the fight.",
+			  value_default = 30, value_min = 0, value_max = 120, value_display_formatting = " $0 s", scope = MOD_SETTING_SCOPE_RUNTIME },
 			{ id = "aquatic_speed_pct", ui_name = "Child of the Deep: speed in water", ui_description = "How much faster a player with the perk moves in water.",
 			  value_default = 100, value_min = 0, value_max = 300, value_display_formatting = " +$0 %", scope = MOD_SETTING_SCOPE_RUNTIME },
 			{ id = "aquatic_range", ui_name = "Child of the Deep: tentacle reach", ui_description = "Enemies this close to a player in water get lashed.",

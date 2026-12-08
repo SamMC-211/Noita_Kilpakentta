@@ -1027,6 +1027,33 @@ friend for step 3.
    an unused Monstrous Return gets caught by your bomb. **Expect:** they turn into their creature, and you still come
    back. Send the `Divine Intervention:` and `host:` lines from both logs.
 
+**T54 · Spawning inside rock** (0.3.31-dev) - a multiplayer session (it happened with 4 players).
+1. Play a normal match. **Expect:** nobody starts a fight inside rock; FIGHT! comes on time for everyone.
+2. If FIGHT! is held for someone: their log shows `FIGHT! still held after 5 s (ground loaded ..., floor under the
+   spawn ..., spawn inside rock ..., fade ..., stamps ...)` - that line says which check failed. A line `the arena
+   changed under your spawn after it was cleaned up - stamping it again` means the repair ran.
+3. If someone still starts inside rock: within a moment they are put back on their spawn or freed ("You were stuck
+   inside the rock - freed"; log `you were inside rock at x,y ...`).
+4. Right after the session, before anyone starts Noita again: everyone copies `<Noita>\logger.txt` into
+   `debugging\` (Noita rewrites it at every launch). Say which map and who was stuck.
+
+**T53 · Monstrous Return's clock** (0.3.31-dev) - solo with sparring enemies, then with friends.
+1. Pool editor → Perks → right click *Monstrous Return*. **Expect:** two numbers at the top: *Time to kill* 30 s, *Time
+   per kill* +30 s.
+2. Dev panel → *Monstrous Return*. Start a test fight with sparring shotgunners; let one kill you. **Expect:** you
+   become a creature, "You rise again as ... - 30 s to take a life (+30 s for each)", and under the fight timer
+   `MONSTROUS RETURN: 30 s to take a life (+30 s each)` counting down. Log: `Monstrous Return: the clock runs - 30 s`.
+3. Kill a shotgunner as the creature. **Expect:** "Monstrous Return: +30 s (a sparring enemy fell) - N s left"; the
+   count goes up by 30.
+4. Then stay away from them. **Expect:** the last 10 s blink red; at 0 "Time's up", you turn back and are out of the
+   fight (kill feed: "Monstrous Return: time ran out"; no "no comeback - used already" message). With *Divine
+   Intervention* too: its holy bomb drops where you were.
+5. With friends: one takes Monstrous Return and dies. **Expect:** everyone's kill feed "<name> is a creature: 30 s to
+   take a life". The creature kills someone: "<name>: more time as a creature (N s left)" and the creature's own count
+   goes up. If the creature kills the last other player it wins the fight. If its time runs out first: "<name>: the
+   creature's time ran out", and the fight goes on without it.
+Send the `Monstrous Return` lines (and a screenshot of Info → Recent log if anything is off).
+
 **T52 · Shield spells bounce shots but don't take them over** (0.3.30-dev) - solo with sparring enemies, then
 with a friend.
 1. Mod Settings > Spells > Test spells: `ENERGY_SHIELD,ENERGY_SHIELD_SHOT,HOMING,LIGHT_BULLET`. Dev panel → *Give test
@@ -1103,7 +1130,7 @@ Send the `shields:` lines and, if anything is off, a screenshot of Info → Rece
 ### Multiplayer tests (need a second player: EW ON for both)
 
 **M1 · Handshake.** Both join an EW lobby and start a New Game.
-**Expect:** each console shows `hello from <name> (Kilpakentta 0.3.30-dev)`. The Info tab lists both players.
+**Expect:** each console shows `hello from <name> (Kilpakentta 0.3.31-dev)`. The Info tab lists both players.
 
 **M2 · S1 hostility.**
 1. Host: game mode **PvP** without friendly fire → shoot each other.

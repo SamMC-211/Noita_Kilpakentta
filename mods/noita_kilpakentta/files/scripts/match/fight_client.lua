@@ -31,6 +31,10 @@ local C = {
 	READY_TIMEOUT = 300,  -- frames: after this, FIGHT! as soon as there is floor under your spawn
 	HARD_TIMEOUT = 1200,  -- frames: never hang a match - FIGHT! anyway (logged; should not happen)
 	PLACE_TIMEOUT = 900,  -- frames: place the remaining decor/props anyway
+	REPAIRS = 2,          -- 0.3.31: more stamps when the floor under your spawn is gone after the clean-up (C.update)
+	RESCUE_FRAMES = 300,  -- 0.3.31: frames after FIGHT! in which a player stuck inside rock is freed (rescue)
+	RESCUES = 3,          -- 0.3.31: at most this many per fight
+	CLEAR_FILE = "mods/noita_kilpakentta/files/entities/nk_spawn_clear.xml",
 	fight = nil,          -- { n, arena, ox, oy, spawn, t, solo, phase, start_frame, countdown_end, live_frame, sd_start, sd_end }
 	dead = {},            -- peer -> true for this fight (from 'died' messages)
 	result = nil, scores = nil,
@@ -60,10 +64,54 @@ function C.stamps_done(f, now)
 	return (f.restamps or 0) >= C.RESTAMPS and now >= (f.next_restamp or 0)
 end
 
+-- 0.3.31 (user, 2026-12-07 playtest: "2 of us spawned inside terrain" - Mossy Grotto; one game's log: the floor under
+-- its spawn was gone after the clean-up stamps, FIGHT! held 20 s, then "starting anyway"): a body at x, y overlaps solid
+-- ground (rock, sand...) - two of three short rays through it (left, middle, right; the player's collision box spans
+-- y -4.5..+2.1 around its origin) hit something
+function C.embedded(x, y)
+	local hits = 0
+	for _, dx in ipairs({ -2, 0, 2 }) do
+		if RaytraceSurfaces(x + dx, y - 4, x + dx, y + 1) then hits = hits + 1 end
+	end
+	return hits >= 2
+end
+
+-- why FIGHT! is still held - the log says which check fails
+local function wait_report(f, now)
+	local sx, sy = f.spawn[1], f.spawn[2]
+	return string.format("ground loaded %s, floor under the spawn %s, spawn inside rock %s, fade %s, stamps %d + %d repair(s)",
+		tostring(loader.is_ready(f.arena, f.ox, f.oy, sx, sy)), tostring(loader.ground_under(sx, sy)),
+		tostring(C.embedded(sx, sy)), transition.can_go_live(now) and "done" or "running", f.restamps or 0, f.repairs or 0)
+end
+
+-- the first seconds after FIGHT!: a player inside rock is put back on their spawn (when it is clear) or freed where
+-- they stand (a small pocket is eaten out around them; Entangled Worlds passes the hole on to the others)
+local function rescue(player, f, now)
+	if f.watching or death.eliminated or C.spectating or not putil.alive(player) or not f.live_frame then return end
+	local since = now - f.live_frame
+	if since > C.RESCUE_FRAMES or (f.rescues or 0) >= C.RESCUES or since % 10 ~= 0 then return end
+	local x, y = EntityGetTransform(player)
+	if not C.embedded(x, y) then return end
+	f.rescues = (f.rescues or 0) + 1
+	local sx, sy = f.spawn[1], f.spawn[2]
+	local how
+	if (math.abs(x - sx) > 3 or math.abs(y - sy) > 3) and not C.embedded(sx, sy) then
+		putil.teleport(player, sx, sy)
+		how = "put back on your spawn"
+	else
+		EntityLoad(C.CLEAR_FILE, x, y - 1)
+		how = "the rock around you was cleared"
+	end
+	log.warn("fight %s: you were inside rock at %d,%d %.1f s after FIGHT! - %s (spawn %d,%d; %s)", f.n, x, y, since / 60,
+		how, sx, sy, wait_report(f, now))
+	GamePrint("You were stuck inside the rock - freed")
+end
+
 local function feed(text)
 	table.insert(C.feed, { text = text, frame = GameGetFrameNum() })
 	if #C.feed > 4 then table.remove(C.feed, 1) end
 end
+C.feed_line = feed   -- 0.3.31: other modules' lines (perks/custom_perks.lua: the creatures' clocks)
 
 function C.leave_spectator(player)
 	if C.spectating then GameSetCameraFree(false) end
@@ -491,20 +539,36 @@ function C.update(app, player)
 			f.next_restamp = now + C.RESTAMP_EVERY
 			if f.restamps >= C.RESTAMPS then log.info("fight %s: arena cleaned up (%d stamps)", f.n, f.restamps) end
 		end
+		-- 0.3.31: the clean-up is done, the ground around the spawn is loaded - and yet no floor under it, or rock in it.
+		-- Something was written over the arena after its stamps (Entangled Worlds relaying an older copy of these chunks):
+		-- stamp it again, a couple of times at most, before anyone can move.
+		local sx, sy = f.spawn[1], f.spawn[2]
+		if f.decorated and cleaned and not f.watching and not f.late and (f.repairs or 0) < C.REPAIRS
+			and now >= (f.next_restamp or 0) and loader.is_ready(f.arena, f.ox, f.oy, sx, sy)
+			and (not loader.ground_under(sx, sy) or C.embedded(sx, sy)) then
+			log.warn("fight %s: the arena changed under your spawn after it was cleaned up - stamping it again (%s)", f.n,
+				wait_report(f, now))
+			loader.restamp_terrain(f.arena, f.ox, f.oy)
+			f.repairs = (f.repairs or 0) + 1
+			f.next_restamp = now + C.RESTAMP_EVERY
+		end
 		if now >= f.countdown_end then
 			if ready and cleaned and transition.can_go_live(now) then  -- shown for a moment after the fade-in
 				go_live(player)
 			elseif now - f.start_frame > C.HARD_TIMEOUT then
-				log.warn("the floor under your spawn had still not loaded after %d s - starting anyway", C.HARD_TIMEOUT / 60)
+				log.warn("fight %s: FIGHT! held %d s - starting anyway (%s)", f.n, C.HARD_TIMEOUT / 60, wait_report(f, now))
 				go_live(player)
 			elseif now - f.start_frame > C.READY_TIMEOUT and not f.waiting_note then
 				f.waiting_note = true
 				GamePrint("Waiting for the arena to load...")
-				log.warn("fight %s: still waiting for the floor under your spawn after %d s", f.n, C.READY_TIMEOUT / 60)
+				log.warn("fight %s: FIGHT! still held after %d s (%s)", f.n, C.READY_TIMEOUT / 60, wait_report(f, now))
 			end
 		end
 	elseif f.phase == "live" then
-		if not death.eliminated and not f.watching then zone.update(player, f, now, f.t.zone_dps) end
+		if not death.eliminated and not f.watching then
+			zone.update(player, f, now, f.t.zone_dps)
+			rescue(player, f, now)                         -- 0.3.31: stuck inside rock in the first seconds
+		end
 	end
 	if C.spectating then
 		local x, y = loader.spectator_pos(f.arena, f.ox, f.oy)
